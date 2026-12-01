@@ -32,7 +32,7 @@ export function unreadCount(feed: NotificationFeed, seenAt: string | null = feed
 /** Where tapping a notification goes: the conversation it is about, or the
  *  overview when it is about the business as a whole. */
 export function noticeHref(base: string, notice: Notice): string {
-  return notice.contactId ? `${base}/inbox?c=${notice.contactId}` : base
+  return notice.contactId ? `${base}/calls?c=${notice.contactId}` : base
 }
 
 /** Believable notifications for the demo, built from the demo's own people so

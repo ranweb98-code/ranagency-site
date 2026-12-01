@@ -29,12 +29,6 @@ function internationalDigits(raw: string): string | null {
   return digits.length >= 8 && digits.length <= 15 ? digits : null
 }
 
-/** A wa.me chat link for a phone number, or null when there is no usable number. */
-export function whatsappLink(raw: string): string | null {
-  const digits = internationalDigits(raw)
-  return digits ? `https://wa.me/${digits}` : null
-}
-
 /** A tel: link, or null when there is no usable number. */
 export function telLink(raw: string): string | null {
   const digits = internationalDigits(raw)

@@ -1,19 +1,18 @@
 "use client"
 
-import { Flame, Search, Users, Wallet } from "lucide-react"
+import { Flame, Phone, Search, Users, Wallet } from "lucide-react"
 import Link from "next/link"
 import { useMemo, useState } from "react"
 
 import { Avatar } from "@/components/crm/ui/avatar"
-import { CHANNELS, ChannelDot } from "@/components/crm/ui/channel"
 import { Glass } from "@/components/crm/ui/glass"
 import { PageHeader } from "@/components/crm/ui/page-header"
 import { Pill } from "@/components/crm/ui/pill"
 import { Segmented } from "@/components/crm/ui/segmented"
 import { Select } from "@/components/crm/ui/select"
 import { StatTile } from "@/components/crm/ui/stat-tile"
-import { formatMoney, formatMoneyCompact, formatRelative } from "@/lib/crm/format"
-import type { Channel, Contact, CrmData, Temperature } from "@/lib/crm/types"
+import { formatDuration, formatMoney, formatMoneyCompact, formatRelative } from "@/lib/crm/format"
+import type { Contact, CrmData, Temperature } from "@/lib/crm/types"
 import { cn } from "@/lib/utils"
 
 type TempFilter = "all" | Temperature
@@ -28,22 +27,20 @@ export function ContactsView({ data, initialTemp, initialStage, initialSort }: {
 
   const [temp, setTemp] = useState<TempFilter>(initialTemp === "hot" || initialTemp === "warm" || initialTemp === "cold" ? initialTemp : "all")
   const [stage, setStage] = useState(initialStage && pack.stages.some((s) => s.id === initialStage) ? initialStage : "all")
-  const [channel, setChannel] = useState<Channel | "all">("all")
   const [sort, setSort] = useState<Sort>(initialSort === "value" ? "value" : "recent")
   const [query, setQuery] = useState("")
 
   const rows = useMemo(() => {
     const q = query.trim()
     return data.contacts
-      .filter((c) => (temp === "all" || c.temperature === temp) && (stage === "all" || c.stageId === stage) && (channel === "all" || c.channel === channel))
-      .filter((c) => !q || c.name.includes(q) || c.phone.replace(/-/g, "").includes(q.replace(/-/g, "")) || c.instagram.includes(q.replace(/^@/, "").toLowerCase()))
+      .filter((c) => (temp === "all" || c.temperature === temp) && (stage === "all" || c.stageId === stage))
+      .filter((c) => !q || c.name.includes(q) || c.phone.replace(/-/g, "").includes(q.replace(/-/g, "")))
       .sort((a, b) => (sort === "value" ? b.value - a.value : Date.parse(b.lastContactAt) - Date.parse(a.lastContactAt)))
-  }, [data.contacts, temp, stage, channel, sort, query])
+  }, [data.contacts, temp, stage, sort, query])
 
   const resetFilters = () => {
     setTemp("all")
     setStage("all")
-    setChannel("all")
     setQuery("")
   }
 
@@ -83,13 +80,6 @@ export function ContactsView({ data, initialTemp, initialStage, initialSort }: {
               onChange={setStage}
               options={[{ value: "all", label: "כל השלבים" }, ...pack.stages.map((s) => ({ value: s.id, label: s.label }))]}
             />
-            <Select
-              variant="pill"
-              label="סינון לפי ערוץ"
-              value={channel}
-              onChange={(v) => setChannel(v as Channel | "all")}
-              options={[{ value: "all", label: "כל הערוצים" }, ...data.tenant.agents.map((a) => ({ value: a, label: CHANNELS[a].label }))]}
-            />
             <Segmented<Sort> label="מיון" value={sort} onChange={setSort} options={[{ value: "recent", label: "אחרונים" }, { value: "value", label: "לפי שווי" }]} />
           </div>
         </div>
@@ -99,7 +89,7 @@ export function ContactsView({ data, initialTemp, initialStage, initialSort }: {
           <span>שלב</span>
           <span>{pack.vocab.catalogItem}</span>
           <span>שווי</span>
-          <span>ערוץ</span>
+          <span>שיחה</span>
           <span>קשר אחרון</span>
         </div>
 
@@ -127,7 +117,7 @@ function ContactRow({ contact, stageLabel, itemTitle, href, now }: { contact: Co
             {contact.temperature === "hot" ? <Flame className="size-3.5 shrink-0 text-[#ff5b2e]" aria-label="ליד חם" /> : null}
           </span>
           <span className="block text-[11px] text-crm-muted">
-            <bdi dir="ltr">{contact.phone || (contact.instagram ? `@${contact.instagram}` : "")}</bdi>
+            <bdi dir="ltr">{contact.phone}</bdi>
           </span>
         </span>
       </span>
@@ -139,8 +129,8 @@ function ContactRow({ contact, stageLabel, itemTitle, href, now }: { contact: Co
       <span className="truncate text-[12.5px] text-crm-ink/75">{itemTitle}</span>
       <span className="text-[14px] font-semibold tabular-nums">{formatMoney(contact.value)}</span>
       <span className="flex items-center gap-1.5">
-        <ChannelDot channel={contact.channel} className="size-5 [&_svg]:size-3" />
-        <span className="hidden text-xs text-crm-ink/70 lg:inline">{CHANNELS[contact.channel].label}</span>
+        <Phone className="size-3.5 text-crm-muted" aria-hidden />
+        <span className="text-xs tabular-nums text-crm-ink/70">{contact.callSeconds ? formatDuration(contact.callSeconds) : "—"}</span>
       </span>
       <span className="text-[11.5px] text-crm-muted">
         {formatRelative(contact.lastContactAt, now)}

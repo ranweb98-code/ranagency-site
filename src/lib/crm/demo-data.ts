@@ -69,12 +69,6 @@ const FEMALE_ONLY = new Set(["makeup", "nails", "bridal"])
 // Interleave so a mixed list never shows three of one gender in a row.
 const MIXED_NAMES = FEMALE_NAMES.flatMap((f, i) => (MALE_NAMES[i] ? [f, MALE_NAMES[i]] : [f]))
 
-const CHANNEL_LABEL: Record<Channel, string> = {
-  whatsapp: "וואטסאפ",
-  instagram: "אינסטגרם",
-  voice: "טלפון",
-}
-
 const FOLLOW_UPS = ["אחשוב על זה ואחזור אליכם", "אפשר עוד קצת פרטים?", "תודה, אחזור אליכם"]
 const AGREEMENTS = ["מתאים לי, קבעו", "סגור, תודה!", "מעולה, אשמח"]
 const ACKS = ["וואו, מעולה", "מובן, תודה על ההסבר", "יופי, זה בדיוק מה שחיפשתי", "מעולה, זה מרגיע", "אוקיי, נשמע טוב"]
@@ -169,7 +163,6 @@ export function generateCrmData(tenant: Tenant, now: Date = new Date()): CrmData
 
   const catalog: CatalogItem[] = pack.catalog.map((seed, i) => ({ ...seed, id: `${tenant.slug}-c${i}` }))
   const openCatalog = catalog.filter((c) => c.status !== "sold")
-  const firstName = tenant.ownerName.replace(/^ד״ר\s+/, "").split(" ")[0]
 
   const plan = stagePlan(pack)
   // What a catalog item is worth when it is sold (a per-person price counts a typical party of 19).
@@ -188,7 +181,8 @@ export function generateCrmData(tenant: Tenant, now: Date = new Date()): CrmData
   plan.forEach(({ index, won }, i) => {
     const id = `${tenant.slug}-${i + 1}`
     const person = NAMES[(i + nameOffset) % NAMES.length]
-    const channel = tenant.agents[Math.floor(rand() * tenant.agents.length)]
+    // Every business here sells a phone agent. The draw stays so the rest of the random stream is unchanged.
+    const channel: Channel = tenant.agents[Math.floor(rand() * tenant.agents.length)] ?? "voice"
     const stage = pack.stages[index]
     const isWon = index === last
     // Won deals are drawn from the price-ranked catalog at fixed ranks, so the
@@ -228,7 +222,7 @@ export function generateCrmData(tenant: Tenant, now: Date = new Date()): CrmData
       closedMs = nowMs - (RECENT_AGES[recentSeen - 1] + (recentSeen === 1 ? rand() * 0.22 : rand() * 1.2)) * DAY
       lastMs = closedMs
     } else if (index === 0) {
-      // Fresh leads: the first two are minutes old so the inbox feels alive.
+      // Fresh leads: the first two are minutes old so the call log feels alive.
       const age = i < 2 ? (i === 0 ? 14 : 58) * MIN : (3 + rand() * 66) * HOUR
       createdMs = nowMs - age
       lastMs = nowMs - Math.min(age, (8 + rand() * 60) * MIN)
@@ -293,8 +287,9 @@ export function generateCrmData(tenant: Tenant, now: Date = new Date()): CrmData
       messages.push({ id: `${id}-m${messages.length + 1}`, from, text, at: toIso(Math.min(atMs, nowMs)), attachmentItemId })
 
     push("customer", fill(pick(pack.openers), vars), createdMs)
-    const sendsMedia = item.photos > 0 && (pack.mode === "listings" || rand() > 0.35)
-    push("agent", fill(pack.reply, vars), createdMs + firstReplySeconds * 1000, sendsMedia ? item.id : undefined)
+    // A phone agent shows no photos; the draw stays so the rest of the random stream is unchanged.
+    void (item.photos > 0 && (pack.mode === "listings" || rand() > 0.35))
+    push("agent", fill(pack.reply, vars), createdMs + firstReplySeconds * 1000)
 
     // The questions a real customer asks before deciding, each answered with specifics, so the
     // thread reads like talking to the owner. Deterministic from the lead's position (no rand()
@@ -327,18 +322,12 @@ export function generateCrmData(tenant: Tenant, now: Date = new Date()): CrmData
         push("agent", "בטח, אני כאן לכל שאלה. אפשר גם להשאיר טלפון ונחזור אליכם.", createdMs + faqSpan + (4 + rand() * 30) * MIN)
       }
     }
-    if (handledBy === "human") {
-      push("human", `היי, כאן ${firstName}. ראיתי שהתעניינת — אשמח לדבר 🙂`, Math.max(lastMs, createdMs + faqSpan + 10 * MIN))
-    }
 
     // ── timeline ─────────────────────────────────────────────────────────
     const timeline: TimelineEvent[] = [
-      { id: `${id}-t1`, at: toIso(createdMs), kind: "lead", text: `פנייה ראשונה התקבלה ב${CHANNEL_LABEL[channel]}` },
-      { id: `${id}-t2`, at: toIso(createdMs + firstReplySeconds * 1000), kind: "agent", text: `הסוכן ענה תוך ${firstReplySeconds} שניות` },
+      { id: `${id}-t1`, at: toIso(createdMs), kind: "lead", text: "שיחה נכנסת נענתה על ידי הסוכן" },
+      { id: `${id}-t2`, at: toIso(createdMs + firstReplySeconds * 1000), kind: "agent", text: `הסוכן ענה אחרי ${firstReplySeconds} שניות` },
     ]
-    if (sendsMedia) {
-      timeline.push({ id: `${id}-t3`, at: toIso(createdMs + (firstReplySeconds + 2) * 1000), kind: "media", text: `נשלחו תמונות: ${item.title}` })
-    }
     if (appointmentAt) {
       timeline.push({
         id: `${id}-t4`,
@@ -362,14 +351,11 @@ export function generateCrmData(tenant: Tenant, now: Date = new Date()): CrmData
           ? `${item.title} · ${pack.vocab.booking} ${formatSlot(toIso(appointmentAt), nowIso)}`
           : `התעניינות ב${item.title}`
 
-    // Not every lead has left a number: many who write on Instagram never do.
     const number = `05${pick([0, 2, 3, 4, 8])}-${100 + Math.floor(rand() * 900)}-${1000 + Math.floor(rand() * 9000)}`
-    const noNumber = channel === "instagram" && i % 2 === 0
     contacts.push({
       id,
       name: person.he,
-      phone: noNumber ? "" : number,
-      instagram: channel === "instagram" ? `${person.en.toLowerCase()}_${10 + ((i * 7) % 89)}` : "",
+      phone: number,
       email: `${person.en}@gmail.com`,
       channel,
       temperature,
@@ -387,7 +373,7 @@ export function generateCrmData(tenant: Tenant, now: Date = new Date()): CrmData
       messages,
       timeline,
       firstReplySeconds,
-      callSeconds: channel === "voice" ? 90 + Math.floor(rand() * 310) : undefined,
+      callSeconds: 90 + Math.floor(rand() * 310),
     })
   })
 

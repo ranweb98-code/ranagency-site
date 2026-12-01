@@ -7,7 +7,6 @@ import { useMemo, useState, useTransition } from "react"
 
 import { useToast } from "@/components/crm/shell/toast"
 import { Avatar } from "@/components/crm/ui/avatar"
-import { ChannelDot } from "@/components/crm/ui/channel"
 import { IconButton } from "@/components/crm/ui/icon-button"
 import { PageHeader } from "@/components/crm/ui/page-header"
 import { Pill } from "@/components/crm/ui/pill"
@@ -155,7 +154,6 @@ export function PipelineBoard({ data, moveStage }: { data: CrmData; moveStage?: 
                             </Link>
                             <p className="truncate text-[11px] text-crm-muted">{item?.title}</p>
                           </div>
-                          <ChannelDot channel={contact.channel} className="size-5 [&_svg]:size-3" />
                         </div>
                         <div className="mt-3 flex items-center justify-between">
                           <span className="text-[17px] font-semibold tabular-nums">{formatMoney(contact.value)}</span>

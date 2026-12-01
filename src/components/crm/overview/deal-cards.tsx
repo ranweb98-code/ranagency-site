@@ -6,7 +6,6 @@ import { useRef } from "react"
 
 import { AvatarStack } from "@/components/crm/ui/avatar"
 import { useAutoScroll } from "@/components/crm/ui/auto-scroll"
-import { ChannelDot } from "@/components/crm/ui/channel"
 import { formatDateLabel, formatMoney } from "@/lib/crm/format"
 import type { Contact, CatalogItem, Stage } from "@/lib/crm/types"
 import { cn } from "@/lib/utils"
@@ -84,7 +83,6 @@ export function DealCards({
                 </p>
                 <span className="flex items-center gap-1.5">
                   <AvatarStack names={[deal.name]} size="xs" ring={i === 2 ? "ring-crm-ink" : "ring-white/90"} />
-                  <ChannelDot channel={deal.channel} className="size-5 [&_svg]:size-3" />
                 </span>
               </div>
               <Link

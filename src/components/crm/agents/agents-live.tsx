@@ -1,27 +1,26 @@
-import { Info } from "lucide-react"
+import { Info, Phone } from "lucide-react"
 
-import { CHANNELS } from "@/components/crm/ui/channel"
 import { Glass } from "@/components/crm/ui/glass"
 import { PageHeader } from "@/components/crm/ui/page-header"
 import { Pill } from "@/components/crm/ui/pill"
 import type { Channel, CrmData } from "@/lib/crm/types"
 
-const AGENT_NAME: Record<Channel, string> = { whatsapp: "סוכן וואטסאפ", instagram: "סוכן אינסטגרם", voice: "סוכן טלפוני" }
+const AGENT_NAME: Record<Channel, string> = { voice: "הסוכן הקולי" }
 
 /** The real workspace's agents screen. No dials that don't do anything yet:
- *  each agent the business bought, whether conversations from its channel have
- *  started to arrive, and what it has done so far. */
+ *  the voice agent the business bought, whether calls have started to
+ *  arrive, and what it has done so far. */
 export function AgentsLive({ data }: { data: CrmData }) {
   const { pack, tenant, contacts, appointments } = data
 
   return (
     <div>
-      <PageHeader title="הסוכנים" eyebrow="מה כל סוכן עשה עד היום" />
+      <PageHeader title="הסוכנים" eyebrow="מה הסוכן עשה עד היום" />
 
       <Glass className="mb-3 flex items-start gap-3 p-4 md:mb-4 md:items-center md:p-5">
         <Info className="mt-0.5 size-5 shrink-0 md:mt-0" aria-hidden />
         <p className="text-[13px] leading-relaxed text-crm-ink/80">
-          הסוכנים מתחברים אליכם בהקמה אישית: חשבון הערוץ, הקטלוג, שעות הפעילות והטון. כשערוץ מתחיל להעביר שיחות, הסטטוס כאן עובר ל״פעיל״ והמספרים מתעדכנים לבד. לשינוי הגדרות כתבו לנו ונטפל.
+          הסוכן הקולי מתחבר אליכם בהקמה אישית: מספר הטלפון, הקטלוג, שעות הפעילות והטון. כשהקו מתחיל להעביר שיחות, הסטטוס כאן עובר ל״פעיל״ והמספרים מתעדכנים לבד. לשינוי הגדרות כתבו לנו ונטפל.
         </p>
       </Glass>
 
@@ -34,7 +33,8 @@ export function AgentsLive({ data }: { data: CrmData }) {
             const booked = appointments.filter((a) => mine.some((c) => c.id === a.contactId)).length
             const replies = mine.map((c) => c.firstReplySeconds).filter((s) => s > 0)
             const avg = replies.length ? Math.round(replies.reduce((s, v) => s + v, 0) / replies.length) : null
-            const { icon: Icon, color } = CHANNELS[channel]
+            const Icon = Phone
+            const color = "#334155"
             const live = mine.length > 0
             return (
               <li key={channel}>
@@ -45,7 +45,7 @@ export function AgentsLive({ data }: { data: CrmData }) {
                     </span>
                     <div className="min-w-0 flex-1">
                       <h2 className="text-[17px] font-medium">{AGENT_NAME[channel]}</h2>
-                      <p className="text-xs text-crm-muted">{CHANNELS[channel].label}</p>
+                      <p className="text-xs text-crm-muted">טלפון</p>
                     </div>
                     <Pill tone={live ? "ink" : "soft"}>{live ? "פעיל" : "ממתין לחיבור"}</Pill>
                   </div>

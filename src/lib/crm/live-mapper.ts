@@ -33,7 +33,7 @@ export interface LiveRows {
   catalog: Tables<"catalog_items">[]
 }
 
-const CHANNELS: readonly Channel[] = ["whatsapp", "instagram", "voice"]
+const CHANNELS: readonly Channel[] = ["voice"]
 const TEMPERATURES: readonly Temperature[] = ["hot", "warm", "cold"]
 const ITEM_STATUS: readonly CatalogItem["status"][] = ["available", "hot", "reserved", "sold"]
 const TIMELINE_KINDS: readonly TimelineEvent["kind"][] = ["lead", "agent", "stage", "media", "appointment", "money"]
@@ -129,9 +129,8 @@ export function buildCrmData(rows: LiveRows, ctx: { now: Date; photoUrl: (path: 
     id: c.id,
     name: c.name,
     phone: c.phone ?? "",
-    instagram: c.instagram_handle ?? "",
     email: c.email ?? "",
-    channel: oneOf(c.channel, CHANNELS, "whatsapp"),
+    channel: "voice",
     temperature: oneOf(c.temperature, TEMPERATURES, "warm"),
     // a stage that left the pack would otherwise break the pipeline and the card
     stageId: stageIds.has(c.stage_id) ? c.stage_id : firstStage,
@@ -152,7 +151,6 @@ export function buildCrmData(rows: LiveRows, ctx: { now: Date; photoUrl: (path: 
           from: m.author === "agent" || m.author === "human" ? m.author : "customer",
           text: m.body,
           at: m.at,
-          attachmentItemId: m.attachment_item_id ?? undefined,
         }),
       )
       .sort(byAt),

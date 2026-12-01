@@ -4,62 +4,62 @@ import { Phone, Search } from "lucide-react"
 import { useMemo, useState } from "react"
 
 import { Avatar } from "@/components/crm/ui/avatar"
-import { CHANNELS, ChannelDot, ChannelTag } from "@/components/crm/ui/channel"
 import { Glass } from "@/components/crm/ui/glass"
 import { PageHeader } from "@/components/crm/ui/page-header"
+import { Pill } from "@/components/crm/ui/pill"
 import { Segmented } from "@/components/crm/ui/segmented"
 import { TEMPERATURE, TemperatureTag } from "@/components/crm/ui/temperature"
-import { formatRelative } from "@/lib/crm/format"
-import type { Channel, Contact, CrmData, Temperature } from "@/lib/crm/types"
+import { callOutcome, type CallOutcomeId } from "@/lib/crm/calls"
+import { formatDuration, formatRelative } from "@/lib/crm/format"
+import type { Contact, CrmData, Temperature } from "@/lib/crm/types"
 import { cn } from "@/lib/utils"
-import { ThreadPanel } from "./thread-panel"
+import { CallPanel } from "./call-panel"
 
-type Filter = "all" | "unread" | "mine" | Temperature | Channel
+type Filter = "all" | "unread" | CallOutcomeId | Temperature
 type Sort = "recent" | "hot"
 
 const FILTERS: { value: Filter; label: string }[] = [
   { value: "all", label: "הכול" },
-  { value: "unread", label: "לא נקראו" },
-  { value: "mine", label: "בטיפולי" },
+  { value: "callback", label: "ממתינות לחזרה" },
+  { value: "booked", label: "נקבעו" },
+  { value: "unread", label: "לא נבדקו" },
 ]
 const TEMPERATURES: Temperature[] = ["hot", "warm", "cold"]
 const RANK: Record<Temperature, number> = { hot: 0, warm: 1, cold: 2 }
 
-export function InboxView({ data, initialId }: { data: CrmData; initialId?: string }) {
+export function CallsView({ data, initialId }: { data: CrmData; initialId?: string }) {
   const lastStage = data.pack.stages[data.pack.stages.length - 1].id
-  // Conversations about deals that already closed are history, not inbox.
-  const threads = useMemo(() => data.contacts.filter((c) => c.stageId !== lastStage), [data.contacts, lastStage])
+  // Calls about deals that already closed are history, not the log you work from.
+  const calls = useMemo(() => data.contacts.filter((c) => c.stageId !== lastStage), [data.contacts, lastStage])
 
-  // One chip per channel the business actually runs, and only when there is more than one to tell apart.
-  const channelFilters: { value: Filter; label: string }[] = data.tenant.agents.length > 1 ? data.tenant.agents.map((a) => ({ value: a, label: CHANNELS[a].label })) : []
   const [filter, setFilter] = useState<Filter>("all")
   const [sort, setSort] = useState<Sort>("recent")
   const [query, setQuery] = useState("")
-  const [selectedId, setSelectedId] = useState(() => (threads.some((c) => c.id === initialId) ? (initialId as string) : threads[0]?.id))
-  const [threadOpen, setThreadOpen] = useState(Boolean(initialId))
+  const [selectedId, setSelectedId] = useState(() => (calls.some((c) => c.id === initialId) ? (initialId as string) : calls[0]?.id))
+  const [panelOpen, setPanelOpen] = useState(Boolean(initialId))
 
-  const count = (t: Temperature) => threads.filter((c) => c.temperature === t).length
-  const visible = threads
+  const count = (t: Temperature) => calls.filter((c) => c.temperature === t).length
+  const visible = calls
     .filter((c) => {
       if (filter === "unread" && !c.unread) return false
-      if (filter === "mine" && c.handledBy !== "human") return false
+      if ((filter === "callback" || filter === "booked") && callOutcome(c, data.pack).id !== filter) return false
       if (filter in TEMPERATURE && c.temperature !== filter) return false
-      if (filter in CHANNELS && c.channel !== filter) return false
       const q = query.trim()
-      return !q || c.name.includes(q) || c.phone.replace(/-/g, "").includes(q.replace(/-/g, "")) || c.instagram.includes(q.replace(/^@/, "").toLowerCase())
+      return !q || c.name.includes(q) || c.phone.replace(/-/g, "").includes(q.replace(/-/g, ""))
     })
-    // "hottest first" keeps the newest conversation on top within each temperature
+    // "hottest first" keeps the newest call on top within each temperature
     .sort((a, b) => (sort === "hot" ? RANK[a.temperature] - RANK[b.temperature] : 0) || Date.parse(b.lastContactAt) - Date.parse(a.lastContactAt))
-  const selected = threads.find((c) => c.id === selectedId) ?? threads[0]
-  const unreadTotal = threads.reduce((s, c) => s + c.unread, 0)
+  const selected = calls.find((c) => c.id === selectedId) ?? calls[0]
+  const unreviewed = calls.filter((c) => c.unread).length
+  const waiting = calls.filter((c) => c.handledBy === "human").length
 
   return (
     <div>
-      <PageHeader title="שיחות" eyebrow={`${unreadTotal} הודעות שלא נקראו · כל הערוצים במקום אחד`} />
+      <PageHeader title="שיחות" eyebrow={`${calls.length} שיחות · ${waiting} ממתינות לחזרה שלך · ${unreviewed} לא נבדקו`} />
 
       <div className="grid h-[calc(100dvh-250px)] min-h-[540px] gap-3 md:h-[calc(100dvh-220px)] md:gap-4 lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)_300px]">
-        {/* ── conversation list ───────────────────────────────────── */}
-        <Glass className={cn("flex min-h-0 flex-col p-3", threadOpen && "max-lg:hidden")}>
+        {/* ── call log ────────────────────────────────────────────── */}
+        <Glass className={cn("flex min-h-0 flex-col p-3", panelOpen && "max-lg:hidden")}>
           <label className="mb-2.5 flex items-center gap-2 rounded-full bg-black/[0.06] px-4 py-2.5 text-sm">
             <Search className="size-4 text-crm-muted" aria-hidden />
             <input
@@ -71,7 +71,7 @@ export function InboxView({ data, initialId }: { data: CrmData; initialId?: stri
             />
           </label>
           <div role="radiogroup" aria-label="סינון שיחות" className="crm-hide-scrollbar mb-2.5 flex gap-1.5 overflow-x-auto">
-            {[...FILTERS, ...channelFilters].map((f) => (
+            {FILTERS.map((f) => (
               <button
                 key={f.value}
                 type="button"
@@ -85,8 +85,8 @@ export function InboxView({ data, initialId }: { data: CrmData; initialId?: stri
             ))}
           </div>
 
-          {/* How warm they are: a row of its own, with how many in each, because
-              it is the question the owner opens this screen to answer. */}
+          {/* How warm the caller was: a row of its own, with how many in each,
+              because it is the question the owner opens this screen to answer. */}
           <div role="radiogroup" aria-label="סינון לפי חום הליד" className="mb-2.5 grid grid-cols-3 gap-1.5">
             {TEMPERATURES.map((t) => {
               const { label, icon: Icon, tag } = TEMPERATURE[t]
@@ -125,13 +125,13 @@ export function InboxView({ data, initialId }: { data: CrmData; initialId?: stri
             {visible.length === 0 ? <li className="px-4 py-10 text-center text-sm text-crm-muted">אין שיחות שמתאימות לסינון</li> : null}
             {visible.map((c) => (
               <li key={c.id}>
-                <ConversationRow
+                <CallRow
                   contact={c}
-                  now={data.now}
+                  data={data}
                   active={c.id === selected?.id}
                   onSelect={() => {
                     setSelectedId(c.id)
-                    setThreadOpen(true)
+                    setPanelOpen(true)
                   }}
                 />
               </li>
@@ -139,19 +139,15 @@ export function InboxView({ data, initialId }: { data: CrmData; initialId?: stri
           </ul>
         </Glass>
 
-        {/* ── thread + context ────────────────────────────────────── */}
-        {selected ? (
-          <ThreadPanel key={selected.id} data={data} contact={selected} className={cn(!threadOpen && "max-lg:hidden")} onBack={() => setThreadOpen(false)} />
-        ) : null}
+        {/* ── call + context ──────────────────────────────────────── */}
+        {selected ? <CallPanel key={selected.id} data={data} contact={selected} className={cn(!panelOpen && "max-lg:hidden")} onBack={() => setPanelOpen(false)} /> : null}
       </div>
     </div>
   )
 }
 
-function ConversationRow({ contact, now, active, onSelect }: { contact: Contact; now: string; active: boolean; onSelect: () => void }) {
-  const last = [...contact.messages].sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0]
-  // A lead added by hand has no messages yet: show its summary instead.
-  const who = !last || last.from === "customer" ? "" : last.from === "human" ? "את/ה: " : "הסוכן: "
+function CallRow({ contact, data, active, onSelect }: { contact: Contact; data: CrmData; active: boolean; onSelect: () => void }) {
+  const outcome = callOutcome(contact, data.pack)
   return (
     <button
       type="button"
@@ -161,30 +157,25 @@ function ConversationRow({ contact, now, active, onSelect }: { contact: Contact;
     >
       {/* the same colour as the tag, as a stripe down the edge: scanning a long list by hue */}
       <span aria-hidden className="absolute inset-y-3.5 end-1 w-1 rounded-full" style={{ backgroundColor: TEMPERATURE[contact.temperature].edge }} />
-      <span className="relative shrink-0">
-        <Avatar name={contact.name} size="md" />
-        <ChannelDot channel={contact.channel} className="absolute -bottom-0.5 -end-0.5 size-4 ring-2 ring-white [&_svg]:size-2.5" />
-      </span>
+      <Avatar name={contact.name} size="md" />
       <span className="min-w-0 flex-1">
         <span className="flex items-center justify-between gap-2">
-          <span className="flex min-w-0 items-center gap-1.5">
-            <span className={cn("truncate text-[13.5px]", contact.unread ? "font-semibold" : "font-medium")}>{contact.name}</span>
-          </span>
-          <span className="shrink-0 text-[10.5px] text-crm-muted">{formatRelative(last?.at ?? contact.lastContactAt, now)}</span>
+          <span className={cn("truncate text-[13.5px]", contact.unread ? "font-semibold" : "font-medium")}>{contact.name}</span>
+          <span className="shrink-0 text-[10.5px] text-crm-muted">{formatRelative(contact.lastContactAt, data.now)}</span>
         </span>
         <span className="mt-1 flex flex-wrap items-center gap-1.5">
+          <Pill tone={outcome.tone} className="text-[10px]">{outcome.label}</Pill>
           <TemperatureTag temperature={contact.temperature} className="py-0 text-[10px]" />
-          <ChannelTag channel={contact.channel} className="py-0 text-[10px]" />
-          {contact.handledBy === "human" ? <span className="text-[10px] font-semibold text-crm-accent">ממתין לך</span> : null}
-          {contact.phone || contact.instagram ? null : <span className="inline-flex items-center gap-0.5 text-[10px] text-crm-muted"><Phone className="size-2.5" aria-hidden />אין טלפון</span>}
+          {contact.callSeconds ? (
+            <span className="inline-flex items-center gap-0.5 text-[10px] text-crm-muted">
+              <Phone className="size-2.5" aria-hidden />
+              {formatDuration(contact.callSeconds)}
+            </span>
+          ) : null}
         </span>
         <span className="mt-0.5 flex items-center justify-between gap-2 pe-2.5">
-          <span className={cn("truncate text-xs", contact.unread ? "text-crm-ink" : "text-crm-muted")}>
-            {who}
-            {last?.attachmentItemId ? "📎 " : ""}
-            {last ? last.text : contact.summary || "עוד אין הודעות"}
-          </span>
-          {contact.unread ? <span className="grid min-w-4 shrink-0 place-items-center rounded-full bg-crm-accent px-1 text-[10px] leading-4 text-white">{contact.unread}</span> : null}
+          <span className={cn("truncate text-xs", contact.unread ? "text-crm-ink" : "text-crm-muted")}>{contact.summary || "אין סיכום לשיחה"}</span>
+          {contact.unread ? <span aria-label="לא נבדקה" className="size-2 shrink-0 rounded-full bg-crm-accent" /> : null}
         </span>
       </span>
     </button>
