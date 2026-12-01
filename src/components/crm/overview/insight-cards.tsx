@@ -2,33 +2,38 @@ import { ArrowUpLeft, Clock, Moon, Zap } from "lucide-react"
 import Link from "next/link"
 
 import { Avatar } from "@/components/crm/ui/avatar"
-import { CHANNELS } from "@/components/crm/ui/channel"
 import { Ltr } from "@/components/crm/ui/ltr"
 import { SectionCard } from "@/components/crm/ui/section-card"
+import { callOutcome, type CallOutcomeId } from "@/lib/crm/calls"
 import { formatMoney, formatRelative } from "@/lib/crm/format"
 import { cn } from "@/lib/utils"
 import type { Metrics } from "@/lib/crm/metrics"
-import type { Channel, CrmData } from "@/lib/crm/types"
+import type { CrmData } from "@/lib/crm/types"
+
+const OUTCOME_COLOR: Record<CallOutcomeId, string> = { booked: "#3b5bdb", callback: "#1f2937", hot: "#f59f00", info: "#9ca3af" }
 
 /** What the agents did while the owner was busy — the "why am I paying" card. */
 export function AgentWorkCard({ data, metrics, className }: { data: CrmData; metrics: Metrics; className?: string }) {
-  const counts = new Map<Channel, number>()
-  for (const c of data.contacts) counts.set(c.channel, (counts.get(c.channel) ?? 0) + 1)
+  const counts = new Map<CallOutcomeId, { label: string; n: number }>()
+  for (const c of data.contacts) {
+    const o = callOutcome(c, data.pack)
+    counts.set(o.id, { label: o.label, n: (counts.get(o.id)?.n ?? 0) + 1 })
+  }
   const total = data.contacts.length || 1
 
   const stats = [
     { icon: Zap, value: `${metrics.avgReplySeconds} שנ׳`, label: "זמן מענה ממוצע" },
-    { icon: Moon, value: String(metrics.afterHours), label: "פניות מחוץ לשעות הפעילות" },
+    { icon: Moon, value: String(metrics.afterHours), label: "שיחות מחוץ לשעות הפעילות" },
     { icon: Clock, value: `${metrics.hoursSaved} שע׳`, label: "עבודה שנחסכה (הערכה)" },
   ]
 
   return (
     <SectionCard
-      title="מה הסוכנים עשו"
+      title="מה הסוכן עשה"
       className={className}
       menu={[
-        { label: "מסך הסוכנים", href: `${data.basePath}/agents` },
-        { label: "השיחות", href: `${data.basePath}/inbox` },
+        { label: "מסך הסוכן", href: `${data.basePath}/agents` },
+        { label: "השיחות", href: `${data.basePath}/calls` },
       ]}
     >
       <ul className="grid grid-cols-3 gap-2">
@@ -41,17 +46,17 @@ export function AgentWorkCard({ data, metrics, className }: { data: CrmData; met
         ))}
       </ul>
       <div className="mt-4">
-        <p className="mb-2 text-[11px] text-crm-muted">פניות לפי ערוץ</p>
-        <div className="flex h-2.5 overflow-hidden rounded-full bg-black/[0.06]" role="img" aria-label="התפלגות הפניות לפי ערוץ">
-          {[...counts.entries()].map(([channel, n]) => (
-            <span key={channel} style={{ width: `${(n / total) * 100}%`, backgroundColor: CHANNELS[channel].color }} />
+        <p className="mb-2 text-[11px] text-crm-muted">תוצאות השיחות</p>
+        <div className="flex h-2.5 overflow-hidden rounded-full bg-black/[0.06]" role="img" aria-label="התפלגות תוצאות השיחות">
+          {[...counts.entries()].map(([id, { n }]) => (
+            <span key={id} style={{ width: `${(n / total) * 100}%`, backgroundColor: OUTCOME_COLOR[id] }} />
           ))}
         </div>
         <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
-          {[...counts.entries()].map(([channel, n]) => (
-            <li key={channel} className="flex items-center gap-1.5 text-[11px]">
-              <span className="size-2 rounded-full" style={{ backgroundColor: CHANNELS[channel].color }} />
-              {CHANNELS[channel].label}
+          {[...counts.entries()].map(([id, { label, n }]) => (
+            <li key={id} className="flex items-center gap-1.5 text-[11px]">
+              <span className="size-2 rounded-full" style={{ backgroundColor: OUTCOME_COLOR[id] }} />
+              {id === "booked" ? "נקבעו פגישות" : label}
               <span className="text-crm-muted tabular-nums">{n}</span>
             </li>
           ))}
@@ -90,7 +95,7 @@ export function NeedsYouCard({ data, metrics, base, className, wide }: { data: C
       title={`דורש אתכם${metrics.needsHuman ? ` · ${metrics.needsHuman}` : ""}`}
       className={className}
       actions={
-        <Link href={`${base}/inbox`} className="text-xs font-medium text-crm-ink/70 underline-offset-4 hover:underline">
+        <Link href={`${base}/calls`} className="text-xs font-medium text-crm-ink/70 underline-offset-4 hover:underline">
           לכל השיחות
         </Link>
       }
@@ -101,7 +106,7 @@ export function NeedsYouCard({ data, metrics, base, className, wide }: { data: C
         <ul className={cn("space-y-1.5", wide && "lg:grid lg:grid-cols-[repeat(auto-fit,minmax(260px,1fr))] lg:gap-2 lg:space-y-0")}>
           {waiting.map((c) => (
             <li key={c.id}>
-              <Link href={`${base}/inbox?c=${c.id}`} className="group flex items-center gap-3 rounded-2xl bg-black/[0.045] px-3 py-2.5 transition-colors hover:bg-black/[0.08]">
+              <Link href={`${base}/calls?c=${c.id}`} className="group flex items-center gap-3 rounded-2xl bg-black/[0.045] px-3 py-2.5 transition-colors hover:bg-black/[0.08]">
                 <Avatar name={c.name} size="sm" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13px] font-medium">{c.name}</span>

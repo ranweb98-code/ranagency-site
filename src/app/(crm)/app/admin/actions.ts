@@ -20,7 +20,6 @@ export interface AdminState {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const SLUG = /^[a-z0-9][a-z0-9-]{2,39}$/
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-const CHANNELS: readonly Channel[] = ["whatsapp", "instagram", "voice"]
 
 const text = (formData: FormData, key: string, max: number) => String(formData.get(key) ?? "").trim().replace(/\s+/g, " ").slice(0, max)
 
@@ -50,7 +49,8 @@ export async function createBusiness(_prev: AdminState, formData: FormData): Pro
   const city = text(formData, "city", 60)
   const tagline = text(formData, "tagline", 120)
   const plan = Math.round(Number(formData.get("plan_monthly") ?? 0))
-  const agents = formData.getAll("agents").map(String).filter((a): a is Channel => (CHANNELS as readonly string[]).includes(a))
+  // The product is one voice agent per business.
+  const agents: Channel[] = ["voice"]
 
   if (businessName.length < 2) return { ok: false, error: "כתבו את שם העסק" }
   if (!SLUG.test(slug)) return { ok: false, error: "הכתובת: 3–40 תווים, אותיות קטנות באנגלית, ספרות ומקף" }

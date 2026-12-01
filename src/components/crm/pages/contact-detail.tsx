@@ -67,7 +67,7 @@ export function ContactDetail({ data, contact }: { data: CrmData; contact: Conta
           <SectionCard
             title="שיחה אחרונה"
             actions={
-              <Link href={`${base}/inbox?c=${contact.id}`} className="flex items-center gap-1 text-xs font-medium text-crm-ink/70 underline-offset-4 hover:underline">
+              <Link href={`${base}/calls?c=${contact.id}`} className="flex items-center gap-1 text-xs font-medium text-crm-ink/70 underline-offset-4 hover:underline">
                 לשיחה המלאה <ArrowUpLeft className="size-3.5" aria-hidden />
               </Link>
             }

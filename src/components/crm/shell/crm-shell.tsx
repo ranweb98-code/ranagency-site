@@ -9,8 +9,7 @@ import {
   Images,
   Kanban,
   LayoutDashboard,
-  Mail,
-  MessageCircle,
+  PhoneCall,
   Plus,
   Search,
   Users,
@@ -91,7 +90,7 @@ export function CrmShell({ children, base, account, businessName, logoUrl, owner
 
   const nav: NavItem[] = [
     { key: "overview", href: base, label: "סקירה", icon: LayoutDashboard },
-    { key: "inbox", href: `${base}/inbox`, label: "שיחות", icon: MessageCircle, badge: unread },
+    { key: "calls", href: `${base}/calls`, label: "שיחות", icon: PhoneCall, badge: unread },
     { key: "pipeline", href: `${base}/pipeline`, label: "צינור", icon: Kanban },
     { key: "calendar", href: `${base}/calendar`, label: "יומן", icon: CalendarDays },
     { key: "contacts", href: `${base}/contacts`, label: peopleLabel, icon: Users },
@@ -116,7 +115,7 @@ export function CrmShell({ children, base, account, businessName, logoUrl, owner
   }, [])
 
   const openNewLead = () => setLeadOpen(true)
-  const mobilePrimary = nav.filter((n) => ["overview", "inbox", "pipeline", "calendar"].includes(n.key))
+  const mobilePrimary = nav.filter((n) => ["overview", "calls", "pipeline", "calendar"].includes(n.key))
   const moreActive = !mobilePrimary.some(isActive)
 
   return (
@@ -200,8 +199,8 @@ export function CrmShell({ children, base, account, businessName, logoUrl, owner
             <IconButton label="חיפוש" tone="white" onClick={() => setPaletteOpen(true)} className="md:hidden">
               <Search />
             </IconButton>
-            <IconButton label="הודעות" tone="white" className="hidden sm:inline-grid" onClick={() => router.push(`${base}/inbox`)}>
-              <Mail />
+            <IconButton label="שיחות" tone="white" className="hidden sm:inline-grid" onClick={() => router.push(`${base}/calls`)}>
+              <PhoneCall />
               {unread ? <span className="absolute end-2.5 top-2.5 size-2 rounded-full bg-crm-accent ring-2 ring-white" /> : null}
             </IconButton>
             <NotificationsMenu feed={notifications} base={base} markSeen={markNotificationsSeen} sendTest={sendTestNotification} />
@@ -249,8 +248,8 @@ export function CrmShell({ children, base, account, businessName, logoUrl, owner
         <DockButton label="הסוכנים" onClick={() => router.push(`${base}/agents`)}>
           <Bot />
         </DockButton>
-        <DockButton label="שיחות" onClick={() => router.push(`${base}/inbox`)}>
-          <MessageCircle />
+        <DockButton label="שיחות" onClick={() => router.push(`${base}/calls`)}>
+          <PhoneCall />
           {unread ? <span className="absolute end-2 top-2 size-2 rounded-full bg-[#ff4d2e]" /> : null}
         </DockButton>
       </aside>

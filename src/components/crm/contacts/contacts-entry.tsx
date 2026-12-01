@@ -6,7 +6,7 @@ import { Suspense } from "react"
 import type { CrmData } from "@/lib/crm/types"
 import { ContactsView } from "./contacts-view"
 
-// See inbox-entry.tsx: `?temp=hot`, `?stage=` and `?sort=value` are applied in the browser so the route
+// See calls-entry.tsx: `?temp=hot`, `?stage=` and `?sort=value` are applied in the browser so the route
 // stays static, with the full list as the Suspense fallback.
 function WithParams({ data }: { data: CrmData }) {
   const params = useSearchParams()

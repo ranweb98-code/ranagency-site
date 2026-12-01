@@ -10,7 +10,8 @@ import type { BusinessProfile } from "./profile"
 // code, and `live.ts` reads a real business from Supabase for /app. The screens
 // never know which one they got.
 
-export type Channel = "whatsapp" | "instagram" | "voice"
+/** The business sells one thing: a voice agent that answers the phone. */
+export type Channel = "voice"
 export type Temperature = "hot" | "warm" | "cold"
 
 /** How the business earns: repeat bookings, one-off projects, or inventory. */
@@ -184,8 +185,6 @@ export interface Contact {
   id: string
   name: string
   phone: string
-  /** Instagram username without the @, "" when the lead did not come through Instagram. */
-  instagram: string
   email: string
   channel: Channel
   temperature: Temperature

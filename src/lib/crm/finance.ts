@@ -327,6 +327,6 @@ export const EXPENSE_SUGGESTIONS: { name: string; category: ExpenseCategory; cur
   { name: "Grow (סליקה והוראת קבע)", category: "messaging", currency: "ILS", period: "monthly", url: "https://grow.business" },
   { name: "ElevenLabs", category: "voice", currency: "USD", period: "monthly", url: "https://elevenlabs.io/app/subscription" },
   { name: "Resend", category: "messaging", currency: "USD", period: "monthly", url: "https://resend.com/settings/billing" },
-  { name: "WhatsApp Business (Meta)", category: "messaging", currency: "USD", period: "monthly", url: "https://business.facebook.com/billing_hub" },
+  { name: "Twilio (מספרי טלפון)", category: "voice", currency: "USD", period: "monthly", url: "https://console.twilio.com" },
   { name: "דומיין (MyNames)", category: "domain", currency: "ILS", period: "yearly", url: "https://www.mynames.co.il" },
 ]

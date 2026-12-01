@@ -3,7 +3,6 @@
 import { Check, Plus } from "lucide-react"
 import { useActionState, useId } from "react"
 
-import { ChoiceChip } from "@/components/crm/ui/choice-chip"
 import { fieldClass, primaryButtonClass } from "@/components/crm/ui/field"
 import { Select } from "@/components/crm/ui/select"
 import { cn } from "@/lib/utils"
@@ -11,12 +10,6 @@ import { createBusiness, inviteUser, type AdminState } from "./actions"
 
 
 const initial: AdminState = { ok: false }
-
-const AGENT_OPTIONS = [
-  { value: "whatsapp", label: "וואטסאפ" },
-  { value: "instagram", label: "אינסטגרם" },
-  { value: "voice", label: "טלפון" },
-]
 
 function Status({ state }: { state: AdminState }) {
   return (
@@ -81,14 +74,6 @@ export function NewBusinessForm({ industries }: { industries: { id: string; labe
             <input name="plan_monthly" inputMode="numeric" pattern="[0-9]{1,6}" maxLength={6} defaultValue="0" className={cn(fieldClass, "ps-11")} />
           </span>
         </label>
-        <fieldset>
-          <legend className="mb-1 px-1 text-[11px] text-crm-muted">סוכנים שנרכשו</legend>
-          <div className="flex flex-wrap items-center gap-2 py-0.5">
-            {AGENT_OPTIONS.map((a) => (
-              <ChoiceChip key={a.value} name="agents" value={a.value} defaultChecked label={a.label} />
-            ))}
-          </div>
-        </fieldset>
       </div>
       <button type="submit" disabled={pending} className={primaryButtonClass}>
         <Plus className="size-4" aria-hidden />

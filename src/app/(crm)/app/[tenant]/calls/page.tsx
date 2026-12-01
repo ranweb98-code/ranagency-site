@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation"
 
-import { InboxEntry } from "@/components/crm/inbox/inbox-entry"
+import { CallsEntry } from "@/components/crm/calls/calls-entry"
 import { EmptyWorkspace } from "@/components/crm/live/empty-workspace"
 import { getLiveCrmWithThreads } from "@/lib/crm/live"
 
 export const metadata = { title: "שיחות" }
 
-export default async function InboxPage({ params }: { params: Promise<{ tenant: string }> }) {
+export default async function CallsPage({ params }: { params: Promise<{ tenant: string }> }) {
   const { tenant } = await params
   const data = await getLiveCrmWithThreads(tenant)
   if (!data) notFound()
@@ -16,11 +16,11 @@ export default async function InboxPage({ params }: { params: Promise<{ tenant: 
       <EmptyWorkspace
         title="שיחות"
         heading="עוד אין שיחות"
-        text="כל שיחה שהסוכנים מנהלים בוואטסאפ, באינסטגרם ובטלפון תופיע כאן, עם האפשרות להיכנס ולקחת אותה."
+        text="כל שיחה שהסוכן הקולי עונה עליה תופיע כאן, עם סיכום, תמלול והקלטה, ואפשרות להתקשר חזרה."
         addLabel={`הוספת ${data.pack.vocab.person}`}
         agentsHref={`${data.basePath}/agents`}
       />
     )
   }
-  return <InboxEntry data={data} />
+  return <CallsEntry data={data} />
 }

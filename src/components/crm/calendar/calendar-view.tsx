@@ -5,7 +5,6 @@ import Link from "next/link"
 import { useMemo, useState } from "react"
 
 import { Avatar } from "@/components/crm/ui/avatar"
-import { ChannelDot } from "@/components/crm/ui/channel"
 import { Glass } from "@/components/crm/ui/glass"
 import { IconButton } from "@/components/crm/ui/icon-button"
 import { PageHeader } from "@/components/crm/ui/page-header"
@@ -187,7 +186,6 @@ function AgendaRow({ appointment, contact, base }: { appointment: Appointment; c
         <p className="truncate text-[11px] text-crm-muted">{appointment.label}</p>
       </div>
       <span className="flex flex-col items-end gap-1.5">
-        <ChannelDot channel={contact.channel} className="size-5 [&_svg]:size-3" />
         {appointment.status === "pending" ? <Pill tone="warm">ממתין</Pill> : null}
       </span>
     </li>

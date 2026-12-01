@@ -1,18 +1,16 @@
 import { ArrowUpLeft } from "lucide-react"
 import Link from "next/link"
 
-import { ChannelDot } from "@/components/crm/ui/channel"
 import { Glass } from "@/components/crm/ui/glass"
 import { Pill } from "@/components/crm/ui/pill"
 import { PACKS } from "@/lib/crm/industries"
-import type { Channel, IndustryId } from "@/lib/crm/types"
+import type { IndustryId } from "@/lib/crm/types"
 import { signOut } from "../actions"
 import { revokeInvitation } from "./actions"
 import { InviteForm, NewBusinessForm } from "./forms"
 import { ManageBusiness } from "./manage-business"
 
 const ROLE = { owner: "בעלים", staff: "צוות" } as const
-const channelOf = (a: string): a is Channel => a === "whatsapp" || a === "instagram" || a === "voice"
 
 export interface AdminTenant {
   id: string
@@ -92,9 +90,6 @@ export function AdminView({ email, tenants, memberships, profiles, invitations }
                         {t.plan_monthly ? ` · ₪${t.plan_monthly.toLocaleString("he-IL")} לחודש` : ""}
                       </p>
                       <div className="mt-2 flex items-center gap-1.5">
-                        {t.agents.filter(channelOf).map((a) => (
-                          <ChannelDot key={a} channel={a} />
-                        ))}
                         {t.internal ? <Pill tone="ink">העסק שלי</Pill> : null}
                         {t.archived_at ? <Pill tone="soft">בארכיון</Pill> : null}
                       </div>

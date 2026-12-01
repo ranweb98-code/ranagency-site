@@ -1,10 +1,9 @@
 "use client"
 
-import { Check, Info, Plus, X } from "lucide-react"
+import { Check, Info, Phone, Plus, X } from "lucide-react"
 import { useState, type FormEvent } from "react"
 
 import { useToast } from "@/components/crm/shell/toast"
-import { CHANNELS } from "@/components/crm/ui/channel"
 import { fieldClass, primaryButtonClass } from "@/components/crm/ui/field"
 import { Glass } from "@/components/crm/ui/glass"
 import { IconButton } from "@/components/crm/ui/icon-button"
@@ -21,20 +20,16 @@ import { cn } from "@/lib/utils"
 type Tone = "warm" | "pro" | "light"
 type Hours = "always" | "after"
 
-const AGENT_NAME: Record<Channel, string> = { whatsapp: "סוכן וואטסאפ", instagram: "סוכן אינסטגרם", voice: "סוכן טלפוני" }
-const CONNECTION: Record<Channel, string> = {
-  whatsapp: "מספר וואטסאפ עסקי",
-  instagram: "חשבון אינסטגרם עסקי",
-  voice: "מספר טלפון + סוכן קולי",
-}
+const AGENT_NAME: Record<Channel, string> = { voice: "הסוכן הקולי" }
+const CONNECTION: Record<Channel, string> = { voice: "מספר טלפון + סוכן קולי" }
 
 // What an owner decides before going live — the order a real onboarding takes.
-const CHECKLIST = ["חיבור חשבון הערוץ", "העלאת קטלוג ומחירון", "הגדרת שעות פעילות וטון", "שיחת ניסיון עם הסוכן", "עלייה לאוויר"]
+const CHECKLIST = ["חיבור מספר הטלפון", "העלאת קטלוג ומחירון", "הגדרת שעות פעילות וטון", "שיחת ניסיון עם הסוכן", "עלייה לאוויר"]
 
 export function AgentsView({ data }: { data: CrmData }) {
   const { pack, tenant, contacts, appointments } = data
   const toast = useToast()
-  const [active, setActive] = useState<Record<Channel, boolean>>({ whatsapp: true, instagram: true, voice: true })
+  const [active, setActive] = useState<Record<Channel, boolean>>({ voice: true })
   const [tone, setTone] = useState<Record<string, Tone>>({})
   const [hours, setHours] = useState<Record<string, Hours>>({})
   const [rules, setRules] = useState({ price: true, angry: true, owner: true, big: false })
@@ -55,12 +50,12 @@ export function AgentsView({ data }: { data: CrmData }) {
 
   return (
     <div>
-      <PageHeader title="הסוכנים" eyebrow="מה כל סוכן יודע, מתי הוא עונה, ומתי הוא קורא לך" />
+      <PageHeader title="הסוכנים" eyebrow="מה הסוכן יודע, מתי הוא עונה, ומתי הוא קורא לך" />
 
       <Glass className="mb-3 flex items-start gap-3 p-4 md:mb-4 md:items-center md:p-5">
         <Info className="mt-0.5 size-5 shrink-0 md:mt-0" aria-hidden />
         <p className="text-[13px] leading-relaxed text-crm-ink/80">
-          זהו מצב הדגמה: הנתונים כאן הם נתוני דוגמה. בלקוח אמיתי כל כרטיס מחובר לערוץ החי (וואטסאפ, אינסטגרם, טלפון) והמספרים מגיעים מהשיחות עצמן.
+          זהו מצב הדגמה: הנתונים כאן הם נתוני דוגמה. בלקוח אמיתי הסוכן מחובר לקו הטלפון של העסק והמספרים מגיעים מהשיחות עצמן.
         </p>
       </Glass>
 
@@ -70,7 +65,8 @@ export function AgentsView({ data }: { data: CrmData }) {
             const mine = contacts.filter((c) => c.channel === channel)
             const booked = appointments.filter((a) => mine.some((c) => c.id === a.contactId)).length
             const avg = mine.length ? Math.round(mine.reduce((s, c) => s + c.firstReplySeconds, 0) / mine.length) : 0
-            const { icon: Icon, color } = CHANNELS[channel]
+            const Icon = Phone
+            const color = "#334155"
             const on = active[channel]
             return (
               <Glass key={channel} className={cn("p-4 transition-opacity md:p-5", !on && "opacity-70")}>
@@ -142,7 +138,7 @@ export function AgentsView({ data }: { data: CrmData }) {
         </div>
 
         <div className="grid grid-cols-1 gap-3 md:gap-4 lg:col-span-4 lg:content-start">
-          <SectionCard title="מה הסוכנים יודעים" actions={<Pill tone="soft">{sources.length} מקורות</Pill>}>
+          <SectionCard title="מה הסוכן יודע" actions={<Pill tone="soft">{sources.length} מקורות</Pill>}>
             <ul className="space-y-1.5">
               {sources.map((k) => (
                 <li key={k} className="flex items-center gap-2.5 rounded-2xl bg-black/[0.045] px-3.5 py-2.5 text-[13px]">

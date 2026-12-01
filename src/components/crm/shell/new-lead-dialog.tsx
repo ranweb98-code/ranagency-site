@@ -1,29 +1,15 @@
 "use client"
 
-import { AtSign, Check, Footprints, Phone, User, UserPlus, X, type LucideIcon } from "lucide-react"
+import { Phone, User, UserPlus, X } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useState, useTransition, type FormEvent, type ReactNode } from "react"
 
-import { CHANNELS } from "@/components/crm/ui/channel"
 import { fieldClass, primaryButtonClass } from "@/components/crm/ui/field"
 import { IconButton } from "@/components/crm/ui/icon-button"
 import { Modal } from "@/components/crm/ui/modal"
 import { Select } from "@/components/crm/ui/select"
 import { cn } from "@/lib/utils"
 import { useToast } from "./toast"
-
-// The demo also offers "walk-in"; a real lead needs one of the three channels
-// the database knows, so a walk-in who leaves a number is entered as a phone lead.
-const DEMO_SOURCES = ["וואטסאפ", "אינסטגרם", "טלפון", "הגיע ישירות"]
-const LIVE_SOURCES = ["וואטסאפ", "אינסטגרם", "טלפון"]
-
-// Each source wears the colour and glyph of its channel everywhere else in the product.
-const SOURCE_LOOK: Record<string, { icon: LucideIcon; color: string }> = {
-  וואטסאפ: CHANNELS.whatsapp,
-  אינסטגרם: CHANNELS.instagram,
-  טלפון: CHANNELS.voice,
-  "הגיע ישירות": { icon: Footprints, color: "#b45309" },
-}
 
 function Labeled({ label, optional, children }: { label: string; optional?: boolean; children: ReactNode }) {
   return (
@@ -40,13 +26,11 @@ function Labeled({ label, optional, children }: { label: string; optional?: bool
 export interface LeadInput {
   name: string
   phone: string
-  instagram: string
   itemId: string
-  source: string
 }
 export type CreateLead = (input: LeadInput) => Promise<{ ok: true } | { ok: false; error: string }>
 
-/** Manual lead entry — for the walk-in or the phone call no agent took. */
+/** Manual lead entry — for the walk-in or the call no agent took. */
 export function NewLeadDialog({
   open,
   onClose,
@@ -63,9 +47,6 @@ export function NewLeadDialog({
 }) {
   const toast = useToast()
   const router = useRouter()
-  const SOURCES = createLead ? LIVE_SOURCES : DEMO_SOURCES
-  const [source, setSource] = useState(SOURCES[0])
-  const instagram = source === "אינסטגרם"
   const [error, setError] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
 
@@ -85,9 +66,7 @@ export function NewLeadDialog({
       const result = await createLead({
         name: String(data.get("name") ?? ""),
         phone: String(data.get("phone") ?? ""),
-        instagram: source === "אינסטגרם" ? String(data.get("instagram") ?? "") : "",
         itemId: String(data.get("item") ?? ""),
-        source,
       })
       if (!result.ok) {
         setError(result.error)
@@ -121,64 +100,16 @@ export function NewLeadDialog({
         </div>
 
         <div className="space-y-4">
-          <Labeled label="מאיפה הגיע">
-            <div className={cn("grid gap-2", SOURCES.length === 4 ? "grid-cols-2" : "grid-cols-3")} role="radiogroup" aria-label="מקור">
-              {SOURCES.map((s) => {
-                const look = SOURCE_LOOK[s]
-                const Icon = look.icon
-                const on = source === s
-                return (
-                  <button
-                    key={s}
-                    type="button"
-                    role="radio"
-                    aria-checked={on}
-                    onClick={() => setSource(s)}
-                    className={cn(
-                      "relative flex items-center gap-2.5 rounded-full border px-3 py-2 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crm-ink",
-                      on ? "border-transparent text-crm-ink" : "border-black/10 bg-white/60 text-crm-ink/75 hover:bg-white",
-                    )}
-                    style={on ? { backgroundColor: `color-mix(in srgb, ${look.color} 14%, white)`, boxShadow: `inset 0 0 0 1.5px ${look.color}` } : undefined}
-                  >
-                    <span className="grid size-7 shrink-0 place-items-center rounded-full text-white" style={{ backgroundColor: look.color }}>
-                      <Icon className="size-3.5" aria-hidden />
-                    </span>
-                    <span className="min-w-0 flex-1 truncate text-start">{s}</span>
-                    {on ? <Check className="size-4 shrink-0" style={{ color: look.color }} aria-hidden /> : null}
-                  </button>
-                )
-              })}
-            </div>
-          </Labeled>
           <Labeled label={`שם ה${personLabel}`}>
             <div className="relative">
               <User aria-hidden className="pointer-events-none absolute start-4 top-1/2 size-[18px] -translate-y-1/2 text-crm-muted" />
               <input name="name" required placeholder="דנה כהן" className={cn(fieldClass, "ps-12")} aria-label="שם" autoComplete="off" />
             </div>
           </Labeled>
-          {instagram ? (
-            <Labeled label="שם משתמש באינסטגרם">
-              <div className="relative">
-                <AtSign aria-hidden className="pointer-events-none absolute start-4 top-1/2 size-[18px] -translate-y-1/2 text-crm-muted" />
-                <input
-                  name="instagram"
-                  required
-                  dir="ltr"
-                  placeholder="dana.cohen"
-                  className={cn(fieldClass, "pe-12 text-end")}
-                  aria-label="שם משתמש באינסטגרם"
-                  autoComplete="off"
-                  autoCapitalize="none"
-                  spellCheck={false}
-                />
-              </div>
-              <p className="px-2 text-[11.5px] leading-snug text-crm-muted">בלי הקישור: רק מה שאחרי ה-@. לפי השם הזה הסוכן יזהה אותו כשיכתוב.</p>
-            </Labeled>
-          ) : null}
-          <Labeled label="טלפון" optional={instagram}>
+          <Labeled label="טלפון">
             <div className="relative">
               <Phone aria-hidden className="pointer-events-none absolute start-4 top-1/2 size-[18px] -translate-y-1/2 text-crm-muted" />
-              <input name="phone" required={!instagram} type="tel" inputMode="tel" dir="ltr" placeholder="050-000-0000" className={cn(fieldClass, "pe-12 text-end")} aria-label="טלפון" />
+              <input name="phone" required type="tel" inputMode="tel" dir="ltr" placeholder="050-000-0000" className={cn(fieldClass, "pe-12 text-end")} aria-label="טלפון" />
             </div>
           </Labeled>
           <Labeled label="מתעניין ב" optional>

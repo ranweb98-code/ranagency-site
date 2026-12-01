@@ -1,7 +1,6 @@
-// The one event shape every agent sends to the CRM — WhatsApp, Instagram and
-// the voice agent alike. It is defined now, before any agent is wired, so that
-// connecting the first client is "point the channel at /api/ingest" and never
-// "change the CRM". Nothing consumes this yet; there is no endpoint.
+// The one event shape the voice agent sends to the CRM. It is defined now,
+// before any agent is wired, so that connecting the first client is "point the
+// phone line at /api/ingest" and never "change the CRM". Nothing consumes this yet; there is no endpoint.
 //
 // Every request carries the client's secret key (the tenant is resolved from
 // it, never from the payload), and is idempotent on `eventId`.
@@ -14,18 +13,8 @@ interface BaseEvent {
   channel: Channel
   /** ISO timestamp from the source system. */
   occurredAt: string
-  /** The customer, as the channel knows them. Phone is the merge key. */
-  customer: { phone?: string; instagramHandle?: string; name?: string }
-}
-
-export interface MessageEvent extends BaseEvent {
-  type: "message"
-  direction: "inbound" | "outbound"
-  /** Who wrote an outbound message. */
-  author?: "agent" | "human"
-  text: string
-  /** Catalog items the agent attached (photos, price card). */
-  attachmentItemIds?: string[]
+  /** The caller, as the phone line knows them. Phone is the merge key. */
+  customer: { phone?: string; name?: string }
 }
 
 export interface CallEvent extends BaseEvent {
@@ -53,4 +42,4 @@ export interface AppointmentEvent extends BaseEvent {
   label: string
 }
 
-export type IngestEvent = MessageEvent | CallEvent | LeadQualifiedEvent | AppointmentEvent
+export type IngestEvent = CallEvent | LeadQualifiedEvent | AppointmentEvent

@@ -8,7 +8,7 @@ import {
   CalendarDays,
   Flame,
   Mail,
-  MessageCircle,
+  PhoneCall,
   Plus,
   Search,
   UserPlus,
@@ -20,7 +20,6 @@ import { memo, useEffect, useRef, useState } from "react"
 
 import { Avatar } from "@/components/crm/ui/avatar"
 import { AutoScrollRow } from "@/components/crm/ui/auto-scroll"
-import { ChannelDot, CHANNELS } from "@/components/crm/ui/channel"
 import { IconButton } from "@/components/crm/ui/icon-button"
 import { Ltr } from "@/components/crm/ui/ltr"
 import { Pill } from "@/components/crm/ui/pill"
@@ -138,7 +137,7 @@ export function CrmPreview({
 
   const nav: NavTab[] = [
     { key: "overview", href: base, label: "סקירה" },
-    { key: "inbox", href: `${base}/inbox`, label: "שיחות", badge: unread },
+    { key: "calls", href: `${base}/calls`, label: "שיחות", badge: unread },
     { key: "pipeline", href: `${base}/pipeline`, label: "צינור" },
     { key: "calendar", href: `${base}/calendar`, label: "יומן" },
     { key: "contacts", href: `${base}/contacts`, label: vocab.people },
@@ -288,7 +287,7 @@ export function CrmPreview({
           <DockIcon icon={Flame} />
           <DockIcon icon={CalendarDays} />
           <DockIcon icon={Bot} />
-          <DockIcon icon={MessageCircle} dot ping={Boolean(notice)} />
+          <DockIcon icon={PhoneCall} dot ping={Boolean(notice)} />
         </div>
 
         {/* ── the frame ends in a fade, so the app reads as continuing ────── */}
@@ -298,7 +297,7 @@ export function CrmPreview({
           style={{ background: "linear-gradient(to top, var(--crm-bg-to) 8%, transparent)" }}
         />
 
-        {/* ── a customer writes in ────────────────────────────────────────── */}
+        {/* ── a customer calls ────────────────────────────────────────── */}
         <div aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-6 z-30 flex justify-center px-4">
           <AnimatePresence>
             {notice ? (
@@ -310,9 +309,9 @@ export function CrmPreview({
                 transition={{ type: "spring", stiffness: 340, damping: 26 }}
                 className="flex max-w-full items-center gap-3 rounded-full bg-white py-2 pe-5 ps-2 shadow-[0_24px_50px_-18px_rgba(17,17,17,0.5)] ring-1 ring-black/[0.06]"
               >
-                <ChannelDot channel={notice.channel} className="size-9 [&_svg]:size-4" />
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#334155] text-white"><PhoneCall className="size-4" aria-hidden /></span>
                 <div className="min-w-0 text-start">
-                  <p className="text-[11px] text-crm-muted">פנייה חדשה ב{CHANNELS[notice.channel].label}</p>
+                  <p className="text-[11px] text-crm-muted">שיחה חדשה נענתה</p>
                   <p className="truncate text-[13px] font-medium">
                     {notice.name} · {itemById.get(notice.itemId)?.title ?? notice.summary}
                   </p>
