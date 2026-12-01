@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/site/navbar";
 import { HeroSection } from "@/components/site/hero-section";
 import { AgentsSection } from "@/components/site/agents-section";
+import { VoiceExamplesSection } from "@/components/site/voice-examples-section";
 import { CrmDashboardSection } from "@/components/site/crm-dashboard-section";
 import { MarqueeTape } from "@/components/site/marquee-tape";
 import { FeaturesSection } from "@/components/site/features-section";
@@ -23,6 +24,7 @@ export default function Home() {
       <Navbar />
       <HeroSection />
       <AgentsSection />
+      <VoiceExamplesSection />
       <CrmDashboardSection />
       <MarqueeTape />
       <FeaturesSection />
