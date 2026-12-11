@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/site/navbar";
 import { HeroSection } from "@/components/site/hero-section";
+import { HearAgentsSection } from "@/components/site/hear-agents-section";
 import { AgentsSection } from "@/components/site/agents-section";
 import { VoiceExamplesSection } from "@/components/site/voice-examples-section";
 import { CrmDashboardSection } from "@/components/site/crm-dashboard-section";
@@ -23,6 +24,7 @@ export default function Home() {
     <main id="main-content" className="flex min-h-screen flex-col">
       <Navbar />
       <HeroSection />
+      <HearAgentsSection />
       <AgentsSection />
       <VoiceExamplesSection />
       <CrmDashboardSection />
