@@ -7,7 +7,7 @@ import { handleGlareMove } from "@/lib/utils"
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-ran-surface-light pb-24 pt-36 md:pb-32 md:pt-44">
+    <section className="relative flex min-h-svh items-center overflow-hidden bg-ran-surface-light pb-24 pt-36 md:pb-32 md:pt-44">
       <SectionContainer className="relative flex flex-col items-center text-center">
         <p
           className="hero-rise [--d:0.1s] text-xs font-semibold uppercase tracking-[0.14em] text-ran-text-on-light-muted"
