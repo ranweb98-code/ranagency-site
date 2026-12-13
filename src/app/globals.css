@@ -993,3 +993,15 @@ html[data-curtain="skip"] .hero-rise {
     animation: none;
   }
 }
+
+/* Grey sections fade in from and out to the white ones around them over 200px,
+   so scrolling between sections shows a soft colour change, not a hard line. */
+.section-subtle {
+  background-image: linear-gradient(
+    to bottom,
+    var(--surface-base) 0,
+    var(--surface-subtle) 200px,
+    var(--surface-subtle) calc(100% - 200px),
+    var(--surface-base) 100%
+  );
+}

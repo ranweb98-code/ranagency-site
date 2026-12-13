@@ -60,7 +60,7 @@ const EXAMPLES: VoiceExample[] = [
 
 export function VoiceExamplesSection() {
   return (
-    <section id="examples" className="bg-ran-surface-subtle py-24 md:py-28">
+    <section id="examples" className="section-subtle py-24 md:py-28">
       <SectionContainer>
         <Reveal className="mx-auto mb-14 max-w-2xl space-y-3 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ran-text-on-light-muted">

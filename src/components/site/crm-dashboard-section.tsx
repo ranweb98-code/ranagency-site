@@ -25,7 +25,7 @@ export async function CrmDashboardSection() {
   const preview = trimForPreview(data, metrics)
 
   return (
-    <section id="dashboard" className="relative overflow-hidden bg-ran-surface-subtle py-24 text-ran-text-on-light">
+    <section id="dashboard" className="section-subtle relative overflow-hidden py-24 text-ran-text-on-light">
       <SectionContainer className="relative">
         <Reveal className="mx-auto mb-14 max-w-2xl space-y-3 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ran-text-on-light-muted">תראו את זה בפעולה</p>
