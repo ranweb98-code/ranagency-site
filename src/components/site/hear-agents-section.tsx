@@ -38,7 +38,7 @@ const AGENTS: HearAgent[] = [
       { from: "agent", text: "מצאתי, מחר ב-11:00. פנוי ביום חמישי ב-16:00, מתאים?" },
       { from: "caller", text: "כן, חמישי." },
     ],
-    still: "/images/agents/dental-still.png",
+    still: "/images/agents/dental-still.jpg",
     video: "/videos/agents/dental-wave.mp4",
   },
   {
@@ -51,7 +51,7 @@ const AGENTS: HearAgent[] = [
       { from: "agent", text: "בטח. באיזו עיר ומה הכתובת?" },
       { from: "agent", text: "יש ביקור פנוי מחר ב-10:00 או ב-15:30." },
     ],
-    still: "/images/agents/contractor-still.png",
+    still: "/images/agents/contractor-still.jpg",
     video: "/videos/agents/contractor-wave.mp4",
   },
 ]
