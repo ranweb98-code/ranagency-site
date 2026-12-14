@@ -86,12 +86,13 @@ function Character({ agent, active }: { agent: HearAgent; active: boolean }) {
 
   return (
     <div className="relative mx-auto aspect-[3/4] w-full max-w-[300px] md:max-w-[340px]">
-      {/* Poster underneath; the clip sits on top once it can play. */}
+      {/* Poster underneath; the clip sits on top, fully opaque. Never blend the
+          two: where the poses differ a multiply shows both figures at once. */}
       {/* eslint-disable-next-line @next/next/no-img-element -- fixed-ratio art, no srcset needed */}
       <img
         src={agent.still}
         alt={agent.title}
-        className="absolute inset-0 h-full w-full object-contain mix-blend-multiply"
+        className="absolute inset-0 h-full w-full object-contain"
         draggable={false}
       />
       {!videoFailed && (
@@ -102,8 +103,9 @@ function Character({ agent, active }: { agent: HearAgent; active: boolean }) {
           playsInline
           preload="metadata"
           aria-hidden
+          poster={agent.still}
           onError={() => setVideoFailed(true)}
-          className="absolute inset-0 h-full w-full object-contain mix-blend-multiply"
+          className="absolute inset-0 h-full w-full object-contain"
         />
       )}
     </div>
