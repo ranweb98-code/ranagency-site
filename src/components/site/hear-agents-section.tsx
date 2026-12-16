@@ -9,10 +9,11 @@ import {
   useSpring,
   useTransform,
 } from "motion/react"
-import { Check, ChevronLeft, ChevronRight, Headphones, Pause, Play, RotateCcw, X } from "lucide-react"
+import { Check, ChevronLeft, ChevronRight, Headphones, Mic, Pause, Play, RotateCcw, X } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
 import { Band, Heading, Tag } from "@/components/site/kit"
+import { PillLink } from "@/components/site/pill-link"
 import { cn } from "@/lib/utils"
 
 interface HearAgent {
@@ -1004,6 +1005,31 @@ export function HearAgentsSection() {
             />
           )}
         </div>
+
+        <Reveal className="mt-4 md:mt-6">
+          <div className="n-card-dark relative flex flex-col gap-5 overflow-hidden p-6 md:flex-row md:items-center md:justify-between md:gap-8 md:p-8">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -start-16 -top-24 size-72 rounded-full bg-[radial-gradient(closest-side,rgba(242,73,28,0.5),transparent)]"
+            />
+            <div className="relative flex items-start gap-4 md:items-center md:gap-5">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-ran-brand-hi to-ran-brand shadow-[0_12px_24px_-12px_rgba(242,73,28,0.9),inset_0_1px_0_rgba(255,255,255,0.4)]">
+                <Mic className="size-5 text-white" aria-hidden />
+              </span>
+              <div>
+                <h3 className="text-[clamp(1.35rem,1.1rem+0.9vw,1.9rem)] font-medium leading-tight tracking-[-0.02em] text-white">
+                  רוצים קול משלכם?
+                </h3>
+                <p className="mt-1.5 max-w-xl text-balance text-[14.5px] leading-[1.7] text-white/65 md:text-[15.5px]">
+                  אפשר ליצור לסוכן כל קול שתרצו. מספיקה הקלטה של שלוש דקות של האדם שמדבר, בהסכמתו.
+                </p>
+              </div>
+            </div>
+            <PillLink variant="brand" arrow href="#contact" className="relative shrink-0 self-start md:self-center">
+              לבירור
+            </PillLink>
+          </div>
+        </Reveal>
       </div>
     </Band>
   )
