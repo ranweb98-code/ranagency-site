@@ -9,53 +9,125 @@ import { SectionContainer } from "@/components/site/section-container"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { cn } from "@/lib/utils"
 
-interface UseCase {
-  audience: string
+interface Story {
+  /** Shown as a chip when a tab holds more than one story. */
+  label?: string
   challenge: string
   solution: string
   result: string
 }
 
+interface UseCase {
+  audience: string
+  stories: Story[]
+}
+
 const USE_CASES: UseCase[] = [
   {
     audience: "מסעדות ומעדניות",
-    challenge: "מקבלים עשרות הודעות ביום על שעות פתיחה, תפריט, הזמנות ומיקום",
-    solution: "סוכן קולי שיענה אוטומטית על כל השאלות בטלפון, יאסוף הזמנות ויקבע שולחנות",
-    result:
-      "פחות זמן על שאלות חוזרות, לקוחות לא ממתינים למענה, והזמנות ממשיכות להיכנס גם בשעות העומס",
+    stories: [
+      {
+        challenge: "מקבלים עשרות הודעות ביום על שעות פתיחה, תפריט, הזמנות ומיקום",
+        solution: "סוכן קולי שיענה אוטומטית על כל השאלות בטלפון, יאסוף הזמנות ויקבע שולחנות",
+        result:
+          "פחות זמן על שאלות חוזרות, לקוחות לא ממתינים למענה, והזמנות ממשיכות להיכנס גם בשעות העומס",
+      },
+    ],
   },
   {
     audience: "מכוני יופי וקוסמטיקה",
-    challenge: "לקוחות מתקשרים ושולחים הודעות כל היום לקביעת תורים",
-    solution: "סוכן קולי שיאפשר קביעת תורים אוטומטית 24/7 עם Google Calendar",
-    result:
-      "הלקוחות קובעים תורים לבד, אתה מקבל התראה מיידית, ואין יותר פספוסים או תורים כפולים",
+    stories: [
+      {
+        challenge: "לקוחות מתקשרים ושולחים הודעות כל היום לקביעת תורים",
+        solution: "סוכן קולי שיאפשר קביעת תורים אוטומטית 24/7 עם Google Calendar",
+        result:
+          "הלקוחות קובעים תורים לבד, אתה מקבל התראה מיידית, ואין יותר פספוסים או תורים כפולים",
+      },
+    ],
   },
   {
     audience: "עסקי שירותים ויועצים",
-    challenge: "מבזבז זמן על מענה לפניות ראשוניות ותיאום פגישות",
-    solution: "סוכן שיאסוף פרטים, יענה על שאלות נפוצות ויקבע פגישות ייעוץ אוטומטית",
-    result: "רק לידים איכותיים מגיעים אליך, כבר עם כל הפרטים הרלוונטיים",
+    stories: [
+      {
+        challenge: "מבזבז זמן על מענה לפניות ראשוניות ותיאום פגישות",
+        solution: "סוכן שיאסוף פרטים, יענה על שאלות נפוצות ויקבע פגישות ייעוץ אוטומטית",
+        result: "רק לידים איכותיים מגיעים אליך, כבר עם כל הפרטים הרלוונטיים",
+      },
+    ],
   },
   {
     audience: "חנויות אונליין",
-    challenge: "לקוחות שואלים על מוצרים, מחירים, זמני אספקה ומלאי",
-    solution: "סוכן שישלח קטלוג מוצרים, יענה על שאלות ויעדכן במבצעים",
-    result: "המרה גבוהה יותר, פחות נטישת עגלה, ויותר מכירות",
+    stories: [
+      {
+        challenge: "לקוחות שואלים על מוצרים, מחירים, זמני אספקה ומלאי",
+        solution: "סוכן שישלח קטלוג מוצרים, יענה על שאלות ויעדכן במבצעים",
+        result: "המרה גבוהה יותר, פחות נטישת עגלה, ויותר מכירות",
+      },
+    ],
   },
   {
     audience: "קבלנים ובעלי מקצוע",
-    challenge: "עובדים באתר ולא יכולים לענות לטלפון, וכל שיחה שלא נענית היא עבודה שהולכת למתחרה",
-    solution: "סוכן קולי שעונה במקומכם, אוסף פרטי עבודה וכתובת, וקובע ביקור להצעת מחיר",
-    result: "חוזרים מהאתר עם רשימת פניות מסודרת וביקורים ביומן, במקום שיחות שהוחמצו",
+    stories: [
+      {
+        label: "קבלן שיפוצים",
+        challenge: "עובדים באתר ולא יכולים לענות לטלפון, וכל שיחה שלא נענית היא עבודה שהולכת למתחרה",
+        solution: "סוכן קולי שעונה במקומכם, אוסף פרטי עבודה וכתובת, וקובע ביקור להצעת מחיר",
+        result: "חוזרים מהאתר עם רשימת פניות מסודרת וביקורים ביומן, במקום שיחות שהוחמצו",
+      },
+      {
+        label: "חלונות ודלתות",
+        challenge:
+          "מתקשרים לבקש הצעת מחיר על חלונות בזמן שאתם באמצע התקנה אצל לקוח אחר, ומי שלא נענה מתקשר למתקין הבא",
+        solution:
+          "הסוכן שואל כמה חלונות, איזה סוג ובאיזו עיר, וקובע ביקור מדידה. לקוח קיים מזוהה בשמו, ואתם מקבלים בוואטסאפ הודעה שהוא ביקש שתחזרו אליו",
+        result:
+          "יומן מדידות מסודר, פניות חדשות עם כל הפרטים, ולקוחות קיימים שמקבלים שיחה חוזרת במקום להמתין",
+      },
+      {
+        label: "חשמלאים",
+        challenge: "תקלה בלוח או חשמל שנפל קורים בכל שעה, ואתם בתוך קיר או על סולם ולא יכולים לענות",
+        solution:
+          "הסוכן מברר מה קרה, מסמן פניות דחופות ושולח לכם אותן מיד. עבודות רגילות נקבעות ביומן",
+        result: "אתם יודעים מה דחוף וממה אפשר לחכות, בלי להפסיק עבודה כדי לבדוק הודעה",
+      },
+      {
+        label: "טכנאי מזגנים",
+        challenge: "בקיץ הטלפון לא מפסיק: תקלות, ניקוי והתקנות. אי אפשר לענות לכולם, והלקוח מתקשר למי שעונה",
+        solution:
+          "הסוכן מברר את סוג המזגן והתקלה, שואל אם זה דחוף וקובע ביקור. לקוחות קבועים מזוהים, והבקשה שתחזרו אליהם מגיעה אליכם בוואטסאפ",
+        result: "מתחילים את היום עם סדר ברור לפי עיר ודחיפות, ולא עם רשימה של שיחות שפספסתם",
+      },
+      {
+        label: "אינסטלטורים",
+        challenge: "צנרת שנסדקת לא מחכה לשעות עבודה, ואתם כבר מתחת לכיור אצל לקוח אחר",
+        solution:
+          "הסוכן מברר אם יש נזילה פעילה, אוסף כתובת וטלפון ומסמן את הפנייה כדחופה. פניות שאינן דחופות נקבעות לביקור",
+        result: "הפניות הדחופות מגיעות אליכם ראשונות, והלקוח לא נשאר לבד עם נזילה וטלפון שמצלצל",
+      },
+    ],
   },
   {
     audience: 'סוכנויות נדל"ן',
-    challenge: "מתקשרים ושואלים על נכסים, מחירים וזמינות לצפייה בכל שעה",
-    solution: "סוכן ששולח פרטי נכסים, תמונות ומחירים, ומתאם צפיות בלוח הזמנים שלך אוטומטית",
-    result: "יותר צפיות בפועל, פחות זמן על מענה טלפוני, ולידים ממוינים לפי רצינות",
+    stories: [
+      {
+        challenge: "מתקשרים ושואלים על נכסים, מחירים וזמינות לצפייה בכל שעה",
+        solution: "סוכן ששולח פרטי נכסים, תמונות ומחירים, ומתאם צפיות בלוח הזמנים שלך אוטומטית",
+        result: "יותר צפיות בפועל, פחות זמן על מענה טלפוני, ולידים ממוינים לפי רצינות",
+      },
+    ],
   },
 ]
+
+// Every story gets its own slide, so autoplay and the tabs share one index.
+interface Slide extends Story {
+  tab: number
+  audience: string
+}
+
+const SLIDES: Slide[] = USE_CASES.flatMap((useCase, tab) =>
+  useCase.stories.map((story) => ({ ...story, tab, audience: useCase.audience })),
+)
+const TAB_START = USE_CASES.map((_, tab) => SLIDES.findIndex((slide) => slide.tab === tab))
 
 const STEPS: { key: "challenge" | "solution" | "result"; label: string; icon: LucideIcon }[] = [
   { key: "challenge", label: "האתגר", icon: AlertTriangle },
@@ -75,12 +147,12 @@ export function UseCasesSection() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)")
-  const active = USE_CASES[activeIndex]
+  const active = SLIDES[activeIndex]
 
   useEffect(() => {
     if (isPaused || prefersReducedMotion) return
     const id = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % USE_CASES.length)
+      setActiveIndex((prev) => (prev + 1) % SLIDES.length)
     }, AUTOPLAY_INTERVAL_MS)
     return () => clearInterval(id)
     // Re-armed on every activeIndex change — including a manual tab click —
@@ -109,12 +181,12 @@ export function UseCasesSection() {
               narrow viewport without wrapping into a second, misaligned row */}
           <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
             {USE_CASES.map((useCase, index) => {
-              const isActive = index === activeIndex
+              const isActive = index === active.tab
               return (
                 <button
                   key={useCase.audience}
                   type="button"
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => setActiveIndex(TAB_START[index])}
                   aria-current={isActive}
                   className={cn(
                     "relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors",
@@ -140,9 +212,35 @@ export function UseCasesSection() {
           onMouseLeave={() => setIsPaused(false)}
           className="relative mt-8 overflow-hidden rounded-3xl border border-ran-glass-border-light bg-ran-surface-light-raised p-6 shadow-[0_24px_60px_-24px_rgba(17,17,17,0.16)] md:p-10"
         >
+          {/* trade picker, only on a tab that holds several stories */}
+          {USE_CASES[active.tab].stories.length > 1 && (
+            <div className="-mx-1 mb-6 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {USE_CASES[active.tab].stories.map((story, i) => {
+                const slideIndex = TAB_START[active.tab] + i
+                const isOn = slideIndex === activeIndex
+                return (
+                  <button
+                    key={story.label}
+                    type="button"
+                    onClick={() => setActiveIndex(slideIndex)}
+                    aria-current={isOn}
+                    className={cn(
+                      "shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                      isOn
+                        ? "border-ran-text-on-light bg-ran-text-on-light text-white"
+                        : "border-ran-glass-border-light text-ran-text-on-light-muted hover:text-ran-text-on-light"
+                    )}
+                  >
+                    {story.label}
+                  </button>
+                )
+              })}
+            </div>
+          )}
+
           <AnimatePresence mode="wait">
             <motion.div
-              key={active.audience}
+              key={activeIndex}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
@@ -209,6 +307,7 @@ export function UseCasesSection() {
 
               <p dir="rtl" className="mt-6 text-sm font-semibold text-ran-text-on-light">
                 {active.audience}
+                {active.label ? ` · ${active.label}` : ""}
               </p>
             </motion.div>
           </AnimatePresence>
