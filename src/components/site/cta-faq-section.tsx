@@ -1,12 +1,12 @@
 "use client"
 
 import { AnimatePresence, motion } from "motion/react"
-import { ChevronDown, ChevronUp } from "lucide-react"
+import { Plus } from "lucide-react"
 import { useState } from "react"
 
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
+import { Reveal } from "@/components/motion/reveal"
 import { ConsultationCard } from "@/components/site/consultation-card"
-import { SectionContainer } from "@/components/site/section-container"
+import { Band, Heading, Tag } from "@/components/site/kit"
 
 interface FaqItem {
   question: string
@@ -61,78 +61,66 @@ export function CtaFaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="bg-ran-surface-light py-24">
-      <SectionContainer>
-        <div className="grid items-stretch gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
-          {/* CTA card — animated gradient */}
-          <Reveal>
-            <ConsultationCard />
-          </Reveal>
+    <Band id="faq" className="py-6 md:py-10">
+      <div className="grid items-stretch gap-3 md:gap-4 lg:grid-cols-[1.05fr_1fr]">
+        {/* CTA card */}
+        <Reveal className="h-full">
+          <ConsultationCard />
+        </Reveal>
 
-          {/* FAQ accordion */}
-          <div className="flex flex-col justify-center">
-            <div className="mb-4 space-y-2 text-center lg:text-right">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ran-text-on-light-muted">שאלות נפוצות</p>
-              <h3 className="font-bold text-ran-text-on-light" style={{ fontSize: "var(--text-h3)" }}>
-                עוד לא בטוח? נענה לך
-              </h3>
-            </div>
-            <RevealGroup className="flex flex-col gap-3">
+        {/* FAQ accordion */}
+        <Reveal delay={0.08} className="h-full">
+          <div className="n-panel flex h-full flex-col p-5 md:p-8">
+            <Tag tone="soft" className="self-start">שאלות נפוצות</Tag>
+            <Heading lead="עוד לא בטוח?" faded="נענה לך" size="h3" className="mt-4" />
+            <div className="mt-6 flex flex-col gap-2">
               {FAQ_ITEMS.map((item, index) => {
                 const isOpen = openIndex === index
                 return (
-                  <RevealItem key={item.question}>
-                    <div
-                      className={`rounded-2xl border bg-ran-surface-light-raised px-5 py-4 transition-all duration-200 ${
-                        isOpen
-                          ? "border-ran-primary/35 shadow-[0_4px_20px_-4px_rgba(17,17,17,0.25)]"
-                          : "border-ran-glass-border-light shadow-[0_2px_12px_-6px_rgba(17,17,17,0.08)] hover:border-ran-primary/25"
-                      }`}
+                  <div
+                    key={item.question}
+                    className={`rounded-[1.25rem] px-4 py-3.5 transition-colors duration-200 md:px-5 ${
+                      isOpen ? "bg-[#f1f1f1]" : "bg-[#f7f7f7] hover:bg-[#f1f1f1]"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenIndex(isOpen ? null : index)}
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center justify-between gap-3 text-right"
                     >
-                      <button
-                        type="button"
-                        onClick={() => setOpenIndex(isOpen ? null : index)}
-                        aria-expanded={isOpen}
-                        className="flex w-full items-center justify-between gap-3 text-right"
+                      <span className="text-[15px] font-medium text-ran-text-on-light">{item.question}</span>
+                      <span
+                        aria-hidden
+                        className={`flex size-7 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                          isOpen ? "rotate-45 bg-ran-brand text-white" : "bg-white text-ran-text-on-light shadow-[0_2px_6px_rgba(17,17,17,0.12)]"
+                        }`}
                       >
-                        <span
-                          className="font-semibold text-ran-text-on-light"
-                          style={{ fontSize: "var(--text-body)" }}
+                        <Plus className="size-4" strokeWidth={2.4} />
+                      </span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.25 }}
+                          className="overflow-hidden"
                         >
-                          {item.question}
-                        </span>
-                        {isOpen ? (
-                          <ChevronUp className="h-4 w-4 shrink-0 text-ran-primary" />
-                        ) : (
-                          <ChevronDown className="h-4 w-4 shrink-0 text-ran-text-on-light-muted" />
-                        )}
-                      </button>
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.25 }}
-                            className="overflow-hidden"
-                          >
-                            <p
-                              className="mt-3 leading-relaxed text-ran-text-on-light-muted"
-                              style={{ fontSize: "var(--text-body)" }}
-                            >
-                              {item.answer}
-                            </p>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  </RevealItem>
+                          <p className="pb-1 pt-3 text-[14.5px] leading-[1.75] text-ran-text-on-light-muted">
+                            {item.answer}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
                 )
               })}
-            </RevealGroup>
+            </div>
           </div>
-        </div>
-      </SectionContainer>
-    </section>
+        </Reveal>
+      </div>
+    </Band>
   )
 }

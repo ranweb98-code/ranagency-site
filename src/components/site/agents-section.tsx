@@ -5,8 +5,8 @@ import { AnimatePresence, motion, useInView } from "motion/react"
 import { Check, Phone, type LucideIcon } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
-import { RecordedCallPlaceholder } from "@/components/site/recorded-call-placeholder"
-import { SectionContainer } from "@/components/site/section-container"
+import { Band, Heading, Tag } from "@/components/site/kit"
+import { PillLink } from "@/components/site/pill-link"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { cn } from "@/lib/utils"
 
@@ -51,7 +51,7 @@ const AGENTS: Agent[] = [
     uid: "voice",
     title: "סוכן קולי",
     subtitle: "Voice Agent",
-    accent: "#2563eb",
+    accent: "#f2491c",
     icon: Phone,
     status: "שיחה נכנסת",
     isCall: true,
@@ -121,36 +121,44 @@ const REPLY_LAG_MS = 350
 const PRELOADED_BEATS = 2
 
 export function AgentsSection() {
+  const agent = AGENTS[0]
   return (
-    <section id="agents" className="bg-ran-surface-light py-24 md:py-32">
-      <SectionContainer>
-        <Reveal className="mx-auto mb-14 max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ran-text-on-light-muted">
-            סוכן קולי אחד, כל סוגי העסקים
-          </p>
-          <h2
-            className="mt-4 font-extrabold text-ran-text-on-light"
-            style={{ fontSize: "var(--text-h2)", letterSpacing: "-0.025em", lineHeight: 1.1 }}
-          >
-            ככה זה נשמע מהצד של הלקוח
-          </h2>
-          <p
-            className="mt-4 text-ran-text-on-light-muted"
-            style={{ fontSize: "var(--text-body-lg)", lineHeight: 1.65 }}
-          >
-            אותן שיחות שאתם עונים עליהן היום ידנית — מחירים, שעות, תורים, הזמנות —
-            רק שהפעם הן נענות מיד, ונגמרות בתור ביומן.
-          </p>
-        </Reveal>
+    <Band id="agents">
+      <div className="n-panel-dark relative overflow-hidden px-5 py-12 md:px-14 md:py-20">
+        {/* warm glow behind the phone */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -start-24 top-1/2 size-[560px] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(242,73,28,0.34),rgba(242,73,28,0.08)_60%,transparent)]"
+        />
+        <div className="relative grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-20">
+          <Reveal>
+            <Tag tone="dark">סוכן קולי אחד, כל סוגי העסקים</Tag>
+            <Heading tone="dark" lead="ככה זה נשמע" faded="מהצד של הלקוח" className="mt-5" />
+            <p className="mt-5 max-w-md text-[15px] leading-[1.75] text-white/60 md:text-[17px]">
+              אותן שיחות שאתם עונים עליהן היום ידנית: מחירים, שעות, תורים, הזמנות. רק שהפעם הן נענות מיד,
+              ונגמרות בתור ביומן.
+            </p>
+            <ul className="mt-7 flex max-w-md flex-wrap gap-2.5">
+              {agent.traits.map((trait) => (
+                <li
+                  key={trait}
+                  className="rounded-full bg-white/[0.07] px-4 py-2.5 text-[13.5px] font-medium text-white/85 ring-1 ring-white/10"
+                >
+                  {trait}
+                </li>
+              ))}
+            </ul>
+            <PillLink href="#contact" variant="brand" arrow className="mt-9">
+              רוצים סוכן כזה
+            </PillLink>
+          </Reveal>
 
-        <div className="grid items-center justify-items-center gap-12 md:grid-cols-2 md:gap-10">
-          {AGENTS.map((agent) => (
-            <AgentCard key={agent.uid} agent={agent} startDelay={0} />
-          ))}
-          <RecordedCallPlaceholder />
+          <div className="flex justify-center lg:justify-end">
+            <AgentCard agent={agent} startDelay={0} />
+          </div>
         </div>
-      </SectionContainer>
-    </section>
+      </div>
+    </Band>
   )
 }
 
@@ -350,37 +358,6 @@ function AgentCard({ agent, startDelay }: { agent: Agent; startDelay: number }) 
         </div>
       </div>
 
-      {/* label + capabilities, off the device — deliberately quiet: the
-          phone above is the argument, this is the footnote */}
-      <div className="mt-6 w-full">
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="text-xl font-bold tracking-tight text-ran-text-on-light">
-            {agent.title}
-          </h3>
-          <span
-            dir="ltr"
-            className="shrink-0 font-anton text-[11px] tracking-[0.12em]"
-            style={{ color: agent.accent }}
-          >
-            {agent.subtitle}
-          </span>
-        </div>
-
-        <ul className="mt-3 grid gap-2">
-          {agent.traits.map((trait) => (
-            <li key={trait} className="flex items-start gap-2.5">
-              <span
-                aria-hidden
-                className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
-                style={{ backgroundColor: agent.accent }}
-              />
-              <span className="text-[14px] leading-relaxed text-ran-text-on-light-muted">
-                {trait}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
     </motion.article>
   )
 }

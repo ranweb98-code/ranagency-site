@@ -8,6 +8,7 @@ import useEmblaCarousel from "embla-carousel-react"
 import Autoplay from "embla-carousel-autoplay"
 
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
+import { Heading, Tag } from "@/components/site/kit"
 import { SectionContainer } from "@/components/site/section-container"
 import { cn } from "@/lib/utils"
 
@@ -90,7 +91,7 @@ export function GrowthTimelineSection() {
     // NOTE: no `overflow-hidden` here — it breaks `position: sticky` on the
     // pinned panel below (an ancestor with overflow other than visible
     // constrains the sticky containing block). Inner elements clip themselves.
-    <section className="relative bg-ran-surface-light">
+    <section className="relative">
       <div ref={pinRef} className="relative h-[200vh] md:h-[280vh]">
         <div className="sticky top-0 flex h-[92dvh] items-center pt-6 md:h-[100dvh] md:pt-20">
           <SectionContainer className="w-full">
@@ -146,21 +147,25 @@ function BenefitsPanel() {
 }
 
 function BenefitsIntro({ compact = false }: { compact?: boolean }) {
+  if (compact) {
+    return (
+      <div>
+        <Tag>מה קורה כשעובדים איתנו</Tag>
+        <h2 className="mt-3 text-[1.35rem] font-medium leading-[1.2] tracking-[-0.02em] text-ran-text-on-light">
+          בונים אוטומציות שמגדילות את העסק שלכם
+        </h2>
+      </div>
+    )
+  }
   return (
     <div>
-      <p className={cn("font-semibold uppercase tracking-[0.14em] text-ran-text-on-light-muted", compact ? "text-[10px]" : "text-xs")}>
-        מה קורה כשאתם עובדים איתנו
-      </p>
-      <h2
-        className="mt-2 font-extrabold text-ran-text-on-light md:mt-3"
-        style={{
-          fontSize: compact ? "clamp(1.15rem, 0.95rem + 2.4vw, 1.5rem)" : "clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)",
-          letterSpacing: "-0.015em",
-          lineHeight: 1.2,
-        }}
-      >
-        בונים אוטומציות שמגדילות את העסק שלכם, בזמן שאתם מתמקדים במה שחשוב
-      </h2>
+      <Tag>מה קורה כשעובדים איתנו</Tag>
+      <Heading
+        lead="בונים אוטומציות שמגדילות את העסק,"
+        faded="בזמן שאתם מתמקדים במה שחשוב"
+        size="h3"
+        className="mt-5"
+      />
     </div>
   )
 }
@@ -246,8 +251,8 @@ function BenefitsDetails() {
           const Icon = benefit.icon
           return (
             <RevealItem key={benefit.title} className="flex gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ran-glass-border-light bg-ran-surface-light-raised text-ran-text-on-light">
-                <Icon className="h-5 w-5" />
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#2a2a2a] to-[#0e0e0e] text-white shadow-[0_10px_20px_-10px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]">
+                <Icon className="size-5" />
               </span>
               <div>
                 <p className="font-bold text-ran-text-on-light">{benefit.title}</p>
@@ -283,7 +288,7 @@ const CURVE_P2 = { x: 270, y: 34 }
 const CURVE_P3 = { x: 394, y: 12 }
 const CURVE_D = `M${CURVE_P0.x},${CURVE_P0.y} C${CURVE_P1.x},${CURVE_P1.y} ${CURVE_P2.x},${CURVE_P2.y} ${CURVE_P3.x},${CURVE_P3.y}`
 const CURVE_AREA_D = `${CURVE_D} L${CURVE_P3.x},${CHART_H} L${CURVE_P0.x},${CHART_H} Z`
-const CHART_ACCENT = "#16a34a" // growth = green, the same read as a positive number anywhere else
+const CHART_ACCENT = "#f2491c" // the site accent: one colour for emphasis everywhere
 
 function cubicPoint(t: number) {
   const u = 1 - t
@@ -328,7 +333,7 @@ function GrowthChart({
   return (
     <div
       ref={wrapRef}
-      className="w-full max-w-md rounded-3xl border border-ran-glass-border-light bg-ran-surface-light-raised p-6 shadow-[0_24px_60px_-24px_rgba(17,17,17,0.18)] md:p-8"
+      className="n-card w-full max-w-md p-6 md:p-8"
     >
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ran-text-on-light-muted">
@@ -342,7 +347,7 @@ function GrowthChart({
       <div className="mt-2 flex items-baseline gap-1.5">
         <span className="text-lg font-bold text-ran-text-on-light-muted">₪</span>
         <motion.p
-          className="whitespace-nowrap font-extrabold tabular-nums text-ran-text-on-light"
+          className="whitespace-nowrap font-medium tabular-nums tracking-[-0.03em] text-ran-text-on-light"
           style={{ fontSize: "clamp(2rem, 1.3rem + 3.2vw, 3.25rem)" }}
         >
           {amount}

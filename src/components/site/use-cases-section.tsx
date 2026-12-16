@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react"
 import { AlertTriangle, ChevronRight, TrendingUp, Wand2, type LucideIcon } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
-import { SectionContainer } from "@/components/site/section-container"
+import { Band, Heading, Tag } from "@/components/site/kit"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { cn } from "@/lib/utils"
 
@@ -161,25 +161,17 @@ export function UseCasesSection() {
   }, [activeIndex, isPaused, prefersReducedMotion])
 
   return (
-    <section id="use-cases" className="bg-ran-surface-light py-24">
-      <SectionContainer>
-        <Reveal className="mb-14 space-y-3 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ran-text-on-light-muted">
-            דוגמאות שימוש
-          </p>
-          <h2
-            className="font-extrabold text-ran-text-on-light"
-            style={{ fontSize: "var(--text-h2)", letterSpacing: "-0.015em" }}
-          >
-            איך זה עוזר בפועל
-          </h2>
-        </Reveal>
-
-        <Reveal>
-          {/* industry picker — a sliding pill (layoutId) tracks the active tab,
-              horizontally scrollable on mobile since 6 labels don't fit a
-              narrow viewport without wrapping into a second, misaligned row */}
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
+    <Band id="use-cases" className="py-6 md:py-10">
+      <div className="n-panel px-4 py-10 md:px-10 md:py-16">
+        <Reveal className="mb-8 flex flex-col items-start justify-between gap-5 md:mb-12 md:flex-row md:items-end">
+          <div>
+            <Tag tone="soft">דוגמאות שימוש</Tag>
+            <Heading lead="איך זה עוזר" faded="בפועל" className="mt-5" />
+          </div>
+          {/* industry picker: a sliding pill (layoutId) tracks the active tab,
+              scrollable on mobile since the labels don't fit a narrow screen
+              without wrapping into a second, misaligned row */}
+          <div className="-mx-1 flex max-w-full gap-1 overflow-x-auto rounded-full bg-[#f1f1f1] p-1 shadow-[inset_0_1px_2px_rgba(17,17,17,0.06)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0">
             {USE_CASES.map((useCase, index) => {
               const isActive = index === active.tab
               return (
@@ -189,14 +181,14 @@ export function UseCasesSection() {
                   onClick={() => setActiveIndex(TAB_START[index])}
                   aria-current={isActive}
                   className={cn(
-                    "relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors",
+                    "relative shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-[13.5px] font-semibold transition-colors",
                     isActive ? "text-white" : "text-ran-text-on-light-muted hover:text-ran-text-on-light"
                   )}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="use-case-pill"
-                      className="absolute inset-0 rounded-full bg-ran-text-on-light"
+                      className="absolute inset-0 rounded-full bg-[#111] shadow-[0_8px_16px_-8px_rgba(0,0,0,0.6)]"
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     />
                   )}
@@ -210,11 +202,11 @@ export function UseCasesSection() {
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="relative mt-8 overflow-hidden rounded-3xl border border-ran-glass-border-light bg-ran-surface-light-raised p-6 shadow-[0_24px_60px_-24px_rgba(17,17,17,0.16)] md:p-10"
+          className="n-card-soft relative overflow-hidden p-4 md:p-8"
         >
           {/* trade picker, only on a tab that holds several stories */}
           {USE_CASES[active.tab].stories.length > 1 && (
-            <div className="-mx-1 mb-6 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="-mx-1 mb-5 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {USE_CASES[active.tab].stories.map((story, i) => {
                 const slideIndex = TAB_START[active.tab] + i
                 const isOn = slideIndex === activeIndex
@@ -225,10 +217,10 @@ export function UseCasesSection() {
                     onClick={() => setActiveIndex(slideIndex)}
                     aria-current={isOn}
                     className={cn(
-                      "shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                      "shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors",
                       isOn
-                        ? "border-ran-text-on-light bg-ran-text-on-light text-white"
-                        : "border-ran-glass-border-light text-ran-text-on-light-muted hover:text-ran-text-on-light"
+                        ? "bg-white text-ran-text-on-light shadow-[0_6px_14px_-8px_rgba(17,17,17,0.4)]"
+                        : "text-ran-text-on-light-muted hover:text-ran-text-on-light"
                     )}
                   >
                     {story.label}
@@ -241,18 +233,16 @@ export function UseCasesSection() {
           <AnimatePresence mode="wait">
             <motion.div
               key={activeIndex}
-              initial={{ opacity: 0, y: 6 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             >
-              {/* left-to-right like the flow diagrams elsewhere on the page —
-                  same convention, same reasoning: a challenge → solution →
-                  result chain reads as a process, and processes read
-                  left-to-right by near-universal convention even on an RTL
-                  page (the reference this whole flow-diagram language is
-                  built on made the identical call). */}
-              <div dir="ltr" className="grid gap-4 md:grid-cols-3">
+              {/* left-to-right like the flow diagrams elsewhere on the page:
+                  a challenge, solution, result chain reads as a process, and
+                  processes read left-to-right by near-universal convention
+                  even on an RTL page. */}
+              <div dir="ltr" className="grid gap-3 md:grid-cols-3 md:gap-4">
                 {STEPS.map((step, i) => {
                   const Icon = step.icon
                   const isResult = step.key === "result"
@@ -261,32 +251,32 @@ export function UseCasesSection() {
                       <div
                         dir="rtl"
                         className={cn(
-                          "flex h-full flex-col gap-3 rounded-2xl border p-5",
+                          "flex h-full min-h-[220px] flex-col gap-3 rounded-[1.5rem] p-5 md:p-6",
                           isResult
-                            ? "border-ran-text-on-light bg-ran-text-on-light text-white"
-                            : "border-ran-glass-border-light bg-ran-surface-subtle text-ran-text-on-light"
+                            ? "bg-gradient-to-b from-ran-brand-hi via-ran-brand to-ran-brand-lo text-white shadow-[0_26px_44px_-26px_rgba(242,73,28,0.9),inset_0_1px_0_rgba(255,255,255,0.4)]"
+                            : "bg-white text-ran-text-on-light shadow-[var(--shadow-card)]"
                         )}
                       >
                         <span
                           className={cn(
-                            "flex h-9 w-9 items-center justify-center rounded-full border",
-                            isResult ? "border-white/25 text-white" : "border-ran-glass-border-light text-ran-text-on-light"
+                            "flex size-10 items-center justify-center rounded-2xl",
+                            isResult ? "bg-white text-ran-brand" : "bg-black/[0.05] text-ran-text-on-light"
                           )}
                         >
-                          <Icon className="h-4 w-4" />
+                          <Icon className="size-[18px]" />
                         </span>
                         <p
                           className={cn(
-                            "text-xs font-semibold uppercase tracking-[0.1em]",
-                            isResult ? "text-white/70" : "text-ran-text-on-light-muted"
+                            "text-[13px] font-semibold",
+                            isResult ? "text-white/80" : "text-ran-text-on-light-muted"
                           )}
                         >
                           {step.label}
                         </p>
                         <p
                           className={cn(
-                            "text-sm leading-relaxed",
-                            isResult ? "text-white/90" : "text-ran-text-on-light-muted"
+                            "text-[15px] leading-[1.7]",
+                            isResult ? "text-white" : "text-ran-text-on-light"
                           )}
                         >
                           {active[step.key]}
@@ -295,9 +285,9 @@ export function UseCasesSection() {
                       {i < STEPS.length - 1 && (
                         <span
                           aria-hidden
-                          className="absolute top-1/2 -right-3 z-10 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border border-ran-glass-border-light bg-ran-surface-light-raised text-ran-text-on-light-muted md:flex"
+                          className="absolute top-1/2 -right-3.5 z-10 hidden size-7 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ran-text-on-light-muted shadow-[0_6px_14px_-6px_rgba(17,17,17,0.35)] md:flex"
                         >
-                          <ChevronRight className="h-3.5 w-3.5" />
+                          <ChevronRight className="size-3.5" />
                         </span>
                       )}
                     </div>
@@ -305,14 +295,14 @@ export function UseCasesSection() {
                 })}
               </div>
 
-              <p dir="rtl" className="mt-6 text-sm font-semibold text-ran-text-on-light">
+              <p dir="rtl" className="mt-5 text-[13.5px] font-semibold text-ran-text-on-light">
                 {active.audience}
                 {active.label ? ` · ${active.label}` : ""}
               </p>
             </motion.div>
           </AnimatePresence>
         </div>
-      </SectionContainer>
-    </section>
+      </div>
+    </Band>
   )
 }

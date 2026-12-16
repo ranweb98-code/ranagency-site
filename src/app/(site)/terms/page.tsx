@@ -158,11 +158,11 @@ const SECTIONS: Section[] = [
 
 export default function TermsOfUsePage() {
   return (
-    <main id="main-content" className="flex min-h-screen flex-col bg-ran-surface-light">
+    <main id="main-content" className="flex min-h-screen flex-col">
       <Navbar />
 
-      <section className="pb-24 pt-36 md:pb-32 md:pt-44">
-        <SectionContainer className="max-w-3xl">
+      <section className="px-3 pb-12 pt-32 md:px-5 md:pb-16 md:pt-40">
+        <SectionContainer className="n-panel max-w-4xl px-6 py-10 md:px-14 md:py-14">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ran-text-on-light-muted">
             נפוץ&apos;
           </p>

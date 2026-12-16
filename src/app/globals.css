@@ -22,8 +22,8 @@
      retuned from the single `:root` block further down this file. `@theme
      inline` is what makes that work: it inlines `var(--x)` into each utility
      rather than freezing the literal value. */
-  --color-ran-primary: var(--accent);
-  --color-ran-primary-light: var(--accent-light);
+  --color-ran-primary: var(--brand);
+  --color-ran-primary-light: var(--brand-hi);
   --color-ran-accent: var(--accent-warm);
   --color-ran-surface-light: var(--surface-base);
   --color-ran-surface-subtle: var(--surface-subtle);
@@ -36,6 +36,10 @@
   --color-ran-text-on-dark-muted: rgba(247, 247, 246, 0.62);
   --color-ran-glass-border-dark: rgba(255, 255, 255, 0.14);
   --color-ran-glass-border-light: var(--border-subtle);
+  --color-ran-canvas: var(--canvas);
+  --color-ran-brand: var(--brand);
+  --color-ran-brand-hi: var(--brand-hi);
+  --color-ran-brand-lo: var(--brand-lo);
 
   --text-display: clamp(2.75rem, 2.1rem + 2.5vw, 5rem);
   --text-h2: clamp(2rem, 1.6rem + 1.6vw, 3rem);
@@ -176,63 +180,7 @@
   }
 }
 
-@layer utilities {
-  @keyframes feature-marquee-slide {
-    100% {
-      translate: 0% calc((var(--index) + var(--outset, 2.5)) * -100%);
-    }
-  }
-}
-
-/* Infinite vertical marquee for FeaturesSection — CSS-only, no duplicated
-   DOM items. Each <li> gets a --index (its row, shared across columns) via
-   inline style; a large negative animation-delay pre-rolls every row to a
-   different phase of the loop so it reads as already-in-motion. Technique
-   adapted from https://codepen.io/jh3y/pen/RwdPvvz — see PR discussion.
-   No `overflow: hidden` on the window on purpose: combined with the 3D
-   `preserve-3d` tilt below, clipping makes some browsers flatten the tilt.
-   The mask fade is what hides the edges instead. */
-.feature-marquee-window {
-  --buff: 3rem;
-  perspective: 1400px;
-  mask: linear-gradient(transparent, white var(--buff), white calc(100% - var(--buff)), transparent),
-    linear-gradient(90deg, transparent, white var(--buff), white calc(100% - var(--buff)), transparent);
-  mask-composite: intersect;
-}
-
-.feature-marquee {
-  transform-style: preserve-3d;
-  transform: rotateX(20deg) rotateZ(-20deg) skewX(20deg);
-}
-
-.feature-marquee > li {
-  transform-style: preserve-3d;
-}
-
-.feature-marquee-card {
-  transition: scale 0.15s, translate 0.15s, box-shadow 0.15s;
-  transform-origin: 50% 0;
-}
-
-.feature-marquee > li:hover .feature-marquee-card {
-  scale: 1.05;
-  translate: 0 0 24px;
-  box-shadow: 0 12px 32px -8px rgba(20, 20, 26, 0.35);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .feature-marquee > li {
-    --duration: var(--speed, 14s);
-    --delay: calc((var(--duration) / var(--count, 3)) * (var(--index, 0) - 8));
-    translate: 0% calc((var(--count, 3) - var(--index, 0) + var(--inset, 0)) * 100%);
-    animation: feature-marquee-slide var(--duration) var(--delay) infinite linear;
-  }
-  .feature-marquee:hover > li {
-    animation-play-state: paused;
-  }
-}
-
-/* Infinite marquee tape — see src/components/site/marquee-tape.tsx */
+/* Infinite marquee tape — used by src/components/site/industries-strip.tsx */
 @keyframes marquee-tape-scroll {
   to {
     transform: translateX(-50%);
@@ -245,68 +193,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-tape-track {
-    animation: none;
-  }
-}
-
-/* 3D rotating testimonial ring — see src/components/site/testimonials-section.tsx.
-   Adapted from https://codepen.io/Ran-Elgabsi/pen/QwdQwee — a cleaner build
-   than the earlier version: the tile spacing uses the exact trig identity
-   (radius = halfWidth / tan(halfAngleBetweenTiles)) instead of an eyeballed
-   constant, so tiles always tile edge-to-edge with no gap or overlap
-   regardless of count, and the "grid-area: 1/1" stacking trick sizes the
-   ring to the tile itself instead of needing an explicit position:relative
-   box. Edge tiles fade via a mask instead of hard-clipping. Hover/focus
-   pause is a deliberate addition on top of the reference — these cards
-   carry text worth reading, unlike the reference's photo cards. */
-.testimonial-stage {
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  padding-block: 2.5rem 3.5rem;
-  perspective: 56em;
-  mask-image: linear-gradient(90deg, transparent, black 15% 85%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 15% 85%, transparent);
-}
-
-.testimonial-ring {
-  display: grid;
-  place-self: center;
-  transform-style: preserve-3d;
-  animation: testimonial-ring-spin calc(var(--count) * 8s) linear infinite;
-}
-
-.testimonial-stage:hover .testimonial-ring,
-.testimonial-stage:focus-within .testimonial-ring {
-  animation-play-state: paused;
-}
-
-@keyframes testimonial-ring-spin {
-  to {
-    rotate: y 1turn;
-  }
-}
-
-.testimonial-tile {
-  --w: 230px;
-  --ba: 1turn / var(--count);
-  grid-area: 1 / 1;
-  width: var(--w);
-  height: 300px;
-  backface-visibility: hidden;
-  transform: rotateY(calc(var(--i) * var(--ba)))
-    translateZ(calc(-1 * (0.5 * var(--w) + 0.75em) / tan(0.5 * var(--ba))));
-}
-
-@media (min-width: 768px) {
-  .testimonial-tile {
-    --w: 260px;
-    height: 340px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .testimonial-ring {
     animation: none;
   }
 }
@@ -332,6 +218,22 @@
   --accent: #111111;
   --accent-light: #3d3d3d;
   --accent-warm: #111111;
+
+  /* Second design pass (Dec 2026): a soft grey canvas that large rounded
+     white and black cards sit on, and ONE chromatic accent, a red-orange used
+     for dots, highlights and the glossy hero object. `--accent` above stays
+     near-black on purpose: shadcn's hover/ghost states and the CRM read it. */
+  --canvas: #ebebeb;
+  --brand: #f2491c;
+  --brand-hi: #ff7a45;
+  --brand-lo: #b92a0a;
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 26px 48px -30px rgba(17, 17, 17, 0.24),
+    0 3px 10px -4px rgba(17, 17, 17, 0.07);
+  --shadow-dark:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 30px 60px -30px rgba(0, 0, 0, 0.55);
 }
 
 /* Paint the page surface itself, so sections that don't set their own
@@ -339,6 +241,11 @@
 body {
   background-color: var(--surface-base);
   color: var(--text-strong);
+}
+
+/* Only the marketing site sits on the grey canvas; the CRM keeps its own. */
+body.site-canvas {
+  background-color: var(--canvas);
 }
 
 /* Floating glass pill toolbar — see src/components/site/navbar.tsx. Always
@@ -637,8 +544,8 @@ html[data-curtain="skip"] .liquid-curtain {
   position: relative;
   height: 34px;
   border-radius: 999px;
-  background: #f5f5f4;
-  border: 1px solid rgba(17, 17, 17, 0.12);
+  background: #efefef;
+  box-shadow: inset 0 2px 4px rgba(17, 17, 17, 0.08);
   overflow: hidden;
 }
 
@@ -647,7 +554,7 @@ html[data-curtain="skip"] .liquid-curtain {
   inset-block: 0;
   inset-inline-start: 0;
   border-radius: 999px;
-  background-color: #111111;
+  background-color: #f2491c;
   /* The classic four-stop 45° tile: shifting it by one full 22px tile lands
      the pattern exactly back on itself. */
   background-image: linear-gradient(
@@ -997,11 +904,234 @@ html[data-curtain="skip"] .hero-rise {
 /* Grey sections fade in from and out to the white ones around them over 200px,
    so scrolling between sections shows a soft colour change, not a hard line. */
 .section-subtle {
-  background-image: linear-gradient(
-    to bottom,
-    var(--surface-base) 0,
-    var(--surface-subtle) 200px,
-    var(--surface-subtle) calc(100% - 200px),
-    var(--surface-base) 100%
+  background-image: none;
+}
+
+/* ── Second design pass: canvas, cards, glossy hero scene ─────────────────
+   Light grey canvas; big rounded white and black cards with soft shadows; a
+   single red-orange accent (`--brand`). The classes live in the components
+   layer so a utility on the element (a custom radius, a gradient) still wins. */
+@layer components {
+  .n-panel,
+  .n-panel-soft,
+  .n-panel-dark {
+    position: relative;
+    border-radius: 2rem;
+  }
+  .n-panel {
+    background: #fff;
+    box-shadow: var(--shadow-card);
+  }
+  .n-panel-soft {
+    background: #f5f5f5;
+    box-shadow: var(--shadow-card);
+  }
+  .n-panel-dark {
+    color: #f7f7f6;
+    background:
+      radial-gradient(110% 70% at 85% 0%, #2a2a2a 0%, rgba(42, 42, 42, 0) 60%),
+      linear-gradient(165deg, #1a1a1a 0%, #0c0c0c 100%);
+    box-shadow: var(--shadow-dark);
+  }
+  .n-card {
+    background: #fff;
+    border-radius: 1.75rem;
+    box-shadow: var(--shadow-card);
+  }
+  .n-card-soft {
+    background: #f4f4f4;
+    border-radius: 1.75rem;
+    box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(17, 17, 17, 0.05);
+  }
+  .n-card-dark {
+    color: #f7f7f6;
+    border-radius: 1.75rem;
+    background:
+      radial-gradient(90% 60% at 80% 0%, #2c2c2c 0%, rgba(44, 44, 44, 0) 70%),
+      linear-gradient(165deg, #1b1b1b 0%, #0e0e0e 100%);
+    box-shadow: var(--shadow-dark);
+  }
+  @media (min-width: 768px) {
+    .n-panel,
+    .n-panel-soft,
+    .n-panel-dark {
+      border-radius: 2.75rem;
+    }
+    .n-card,
+    .n-card-soft,
+    .n-card-dark {
+      border-radius: 2rem;
+    }
+  }
+}
+
+/* Fading second line of a heading: the lead line is solid ink, the rest
+   dissolves downward, as in the reference. */
+.n-fade {
+  background-image: linear-gradient(to bottom, rgba(17, 17, 17, 0.36), rgba(17, 17, 17, 0.07));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.n-fade-dark {
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.08));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glossy hero scene: a thick red-orange ring (a crescent, because the hole is
+   off-centre) drifting in from one edge, soft chrome spheres, a thin steel
+   ring. Everything is plain gradients; only transforms are animated. */
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  isolation: isolate;
+  background:
+    radial-gradient(70% 60% at 62% 8%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #f1f1f1 0%, #dcdcdc 100%);
+}
+.scene > * {
+  position: absolute;
+  pointer-events: none;
+}
+.scene-ring {
+  --d: min(125vh, 1280px);
+  width: var(--d);
+  height: var(--d);
+  left: calc(var(--d) * -0.75);
+  top: 50%;
+  margin-top: calc(var(--d) * -0.5);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      transparent 0,
+      transparent calc(var(--d) * 0.35),
+      #4a0900 calc(var(--d) * 0.362),
+      #b82609 calc(var(--d) * 0.385),
+      #f2431a calc(var(--d) * 0.415),
+      #ff7a3d calc(var(--d) * 0.445),
+      #ff9a62 calc(var(--d) * 0.455),
+      #f04418 calc(var(--d) * 0.475),
+      #a51d04 calc(var(--d) * 0.5)
+    );
+  -webkit-mask-image: radial-gradient(
+    circle at calc(50% - var(--d) * 0.035) 50%,
+    transparent calc(var(--d) * 0.4067 - 1px),
+    #000 calc(var(--d) * 0.4067)
   );
+  mask-image: radial-gradient(
+    circle at calc(50% - var(--d) * 0.035) 50%,
+    transparent calc(var(--d) * 0.4067 - 1px),
+    #000 calc(var(--d) * 0.4067)
+  );
+  filter: drop-shadow(0 34px 40px rgba(140, 30, 0, 0.32));
+  animation: scene-drift 14s ease-in-out infinite;
+}
+/* A soft white sheen riding along the ring */
+.scene-sheen {
+  --d: min(125vh, 1280px);
+  width: var(--d);
+  height: var(--d);
+  left: calc(var(--d) * -0.75);
+  top: 50%;
+  margin-top: calc(var(--d) * -0.5);
+  border-radius: 50%;
+  background: conic-gradient(
+    from 40deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0) 20deg,
+    rgba(255, 255, 255, 0.75) 38deg,
+    rgba(255, 255, 255, 0) 58deg,
+    transparent 360deg
+  );
+  -webkit-mask-image: radial-gradient(
+    circle,
+    transparent calc(var(--d) * 0.425),
+    #000 calc(var(--d) * 0.4375),
+    #000 calc(var(--d) * 0.4425),
+    transparent calc(var(--d) * 0.455)
+  );
+  mask-image: radial-gradient(
+    circle,
+    transparent calc(var(--d) * 0.425),
+    #000 calc(var(--d) * 0.4375),
+    #000 calc(var(--d) * 0.4425),
+    transparent calc(var(--d) * 0.455)
+  );
+  filter: blur(5px);
+  mix-blend-mode: soft-light;
+  opacity: 0.9;
+  animation: scene-sheen 14s ease-in-out infinite;
+}
+.scene-orb {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #ffffff 0%, #f6f6f6 26%, #d5d5d5 62%, #a9a9a9 100%);
+  box-shadow:
+    inset -18px -26px 50px rgba(0, 0, 0, 0.16),
+    inset 14px 18px 34px rgba(255, 255, 255, 0.95),
+    0 36px 60px -26px rgba(0, 0, 0, 0.3);
+}
+.scene-orb-a {
+  width: clamp(150px, 22vw, 330px);
+  aspect-ratio: 1;
+  right: 4%;
+  bottom: -9%;
+  animation: scene-float 11s ease-in-out infinite;
+}
+.scene-orb-b {
+  width: clamp(70px, 9vw, 130px);
+  aspect-ratio: 1;
+  right: 26%;
+  top: 14%;
+  animation: scene-float 9s ease-in-out -3s infinite reverse;
+}
+.scene-steel {
+  width: clamp(220px, 30vw, 460px);
+  aspect-ratio: 1;
+  right: -6%;
+  top: -14%;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg, #f9f9f9, #bdbdbd 20%, #ffffff 38%, #8d8d8d 58%, #e9e9e9 78%, #f9f9f9);
+  -webkit-mask-image: radial-gradient(circle, transparent 60%, #000 61%);
+  mask-image: radial-gradient(circle, transparent 60%, #000 61%);
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.22));
+  animation: scene-float 13s ease-in-out -5s infinite;
+}
+/* Phone: the ring sweeps through the bottom-left corner, below the copy,
+   instead of crossing the headline. */
+@media (max-width: 767px) {
+  .scene-ring,
+  .scene-sheen {
+    --d: 150vw;
+    left: calc(var(--d) * -0.62);
+    top: calc(100% - var(--d) * 0.28);
+    margin-top: 0;
+  }
+}
+@keyframes scene-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(2.2%, -1.6%, 0) scale(1.025); }
+}
+@keyframes scene-sheen {
+  0%, 100% { transform: rotate(-14deg); opacity: 0.55; }
+  50% { transform: rotate(26deg); opacity: 1; }
+}
+@keyframes scene-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -16px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-ring,
+  .scene-sheen,
+  .scene-orb,
+  .scene-steel {
+    animation: none;
+  }
 }

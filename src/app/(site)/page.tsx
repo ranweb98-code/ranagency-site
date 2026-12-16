@@ -1,10 +1,12 @@
 import { Navbar } from "@/components/site/navbar";
 import { HeroSection } from "@/components/site/hero-section";
 import { HearAgentsSection } from "@/components/site/hear-agents-section";
+import { AboutSection } from "@/components/site/about-section";
 import { AgentsSection } from "@/components/site/agents-section";
+import { ServicesSection } from "@/components/site/services-section";
 import { VoiceExamplesSection } from "@/components/site/voice-examples-section";
 import { CrmDashboardSection } from "@/components/site/crm-dashboard-section";
-import { MarqueeTape } from "@/components/site/marquee-tape";
+import { IndustriesStrip } from "@/components/site/industries-strip";
 import { FeaturesSection } from "@/components/site/features-section";
 import { ProcessSection } from "@/components/site/process-section";
 import { UseCasesSection } from "@/components/site/use-cases-section";
@@ -25,10 +27,12 @@ export default function Home() {
       <Navbar />
       <HeroSection />
       <HearAgentsSection />
+      <AboutSection />
+      <IndustriesStrip />
       <AgentsSection />
+      <ServicesSection />
       <VoiceExamplesSection />
       <CrmDashboardSection />
-      <MarqueeTape />
       <FeaturesSection />
       <ProcessSection />
       <UseCasesSection />

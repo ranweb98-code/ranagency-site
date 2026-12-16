@@ -1,11 +1,8 @@
-"use client"
-
-import { motion, useScroll, useTransform } from "motion/react"
 import { ClipboardList, Hammer, LifeBuoy, PhoneCall, Rocket, type LucideIcon } from "lucide-react"
-import { useRef } from "react"
 
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
-import { SectionContainer } from "@/components/site/section-container"
+import { Band, Heading, Tag } from "@/components/site/kit"
+import { cn } from "@/lib/utils"
 
 interface Step {
   icon: LucideIcon
@@ -45,119 +42,69 @@ const STEPS: Step[] = [
 ]
 
 export function ProcessSection() {
-  const trackRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: ["start 0.75", "end 0.4"],
-  })
-  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1])
-
-  const mobileTrackRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress: mobileScrollYProgress } = useScroll({
-    target: mobileTrackRef,
-    offset: ["start 0.85", "end 0.6"],
-  })
-  const mobileLineScale = useTransform(mobileScrollYProgress, [0, 1], [0, 1])
-
   return (
-    <section id="process" className="bg-ran-surface-light py-24">
-      <SectionContainer>
-        <Reveal className="mb-16 space-y-3 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ran-text-on-light-muted">תהליך העבודה</p>
-          <h2
-            className="font-extrabold text-ran-text-on-light"
-            style={{ fontSize: "var(--text-h2)", letterSpacing: "-0.015em" }}
-          >
-            מהשיחה הראשונה ועד ההשקה
-          </h2>
-        </Reveal>
+    <Band id="process" className="py-6 md:py-10">
+      <Reveal className="mb-8 md:mb-12">
+        <Tag>תהליך העבודה</Tag>
+        <Heading lead="מהשיחה הראשונה" faded="ועד ההשקה" className="mt-5" />
+      </Reveal>
 
-        {/* Desktop / tablet — horizontal timeline, bar fills left as you scroll */}
-        <div ref={trackRef} className="relative hidden sm:block">
-          <div className="absolute inset-x-[10%] top-7 h-[2px] bg-ran-glass-border-light" />
-          <motion.div
-            className="absolute inset-x-[10%] top-7 h-[2px] origin-right bg-ran-text-on-light"
-            style={{ scaleX: lineScale }}
-          />
-
-          {/* Each step spans four shared rows (circle, "step N", title, text) via
-              subgrid, so the same row is the same height in every column. With
-              plain stacked blocks a one-line title ("עולים לאוויר") next to
-              two-line ones pulled its text up and left that column sitting
-              higher than its neighbours. The gap between step-rows is bottom
-              padding rather than `gap-y`, because a row gap would also open up
-              inside every step's four rows. */}
-          <RevealGroup className="relative grid gap-x-8 sm:grid-cols-2 lg:grid-cols-5">
-            {STEPS.map((step, index) => {
-              const Icon = step.icon
-              return (
-                <RevealItem
-                  key={step.title}
-                  className="relative row-span-4 grid grid-rows-subgrid pb-8 text-center lg:pb-0"
-                >
-                  <div className="relative z-10 mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-ran-surface-light-raised shadow-[0_2px_16px_-6px_rgba(17,17,17,0.2)]">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-ran-glass-border-light bg-ran-surface-light-raised text-ran-text-on-light">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                  </div>
-                  <p className="mt-4 text-xs font-semibold text-ran-primary">שלב {index + 1}</p>
+      <RevealGroup className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-5" stagger={0.08}>
+        {STEPS.map((step, index) => {
+          const Icon = step.icon
+          const last = index === STEPS.length - 1
+          return (
+            <RevealItem key={step.title} className="h-full">
+              <article
+                className={cn(
+                  "group relative flex h-full min-h-[220px] md:min-h-[300px] flex-col justify-between overflow-hidden p-5 transition-transform duration-300 hover:-translate-y-1 md:p-6",
+                  last ? "n-card-dark" : "n-card",
+                )}
+              >
+                <div className="flex items-start justify-between">
+                  <span
+                    className={cn(
+                      "flex size-11 items-center justify-center rounded-2xl",
+                      last
+                        ? "bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_10px_20px_-10px_rgba(242,73,28,0.9)]"
+                        : "bg-black/[0.05] text-ran-text-on-light",
+                    )}
+                  >
+                    <Icon className="size-5" aria-hidden />
+                  </span>
+                  <span
+                    dir="ltr"
+                    className={cn(
+                      "text-[44px] font-semibold leading-none tracking-[-0.05em]",
+                      last ? "text-white/[0.14]" : "text-black/[0.07]",
+                    )}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <div className="mt-10">
                   <h3
-                    className="mt-1 font-bold text-ran-text-on-light"
-                    style={{ fontSize: "var(--text-h3)" }}
+                    className={cn(
+                      "text-[19px] font-medium leading-[1.25] tracking-[-0.015em]",
+                      last ? "text-white" : "text-ran-text-on-light",
+                    )}
                   >
                     {step.title}
                   </h3>
                   <p
-                    className="mt-2 leading-relaxed text-ran-text-on-light-muted"
-                    style={{ fontSize: "var(--text-body)" }}
+                    className={cn(
+                      "mt-2.5 text-[14px] leading-[1.7]",
+                      last ? "text-white/60" : "text-ran-text-on-light-muted",
+                    )}
                   >
                     {step.description}
                   </p>
-                </RevealItem>
-              )
-            })}
-          </RevealGroup>
-        </div>
-
-        {/* Mobile — vertical timeline, bar fills down the side as you scroll */}
-        <div ref={mobileTrackRef} className="relative sm:hidden">
-          <div className="absolute inset-y-6 right-6 w-[2px] bg-ran-glass-border-light" />
-          <motion.div
-            className="absolute inset-y-6 right-6 w-[2px] origin-top bg-ran-text-on-light"
-            style={{ scaleY: mobileLineScale }}
-          />
-
-          <RevealGroup className="relative space-y-8">
-            {STEPS.map((step, index) => {
-              const Icon = step.icon
-              return (
-                <RevealItem key={step.title} className="relative flex items-start gap-4">
-                  <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ran-surface-light-raised shadow-[0_2px_16px_-6px_rgba(17,17,17,0.2)]">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-ran-glass-border-light bg-ran-surface-light-raised text-ran-text-on-light">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                  </div>
-                  <div className="pt-1">
-                    <p className="text-xs font-semibold text-ran-primary">שלב {index + 1}</p>
-                    <h3
-                      className="mt-1 font-bold text-ran-text-on-light"
-                      style={{ fontSize: "var(--text-h3)" }}
-                    >
-                      {step.title}
-                    </h3>
-                    <p
-                      className="mt-2 leading-relaxed text-ran-text-on-light-muted"
-                      style={{ fontSize: "var(--text-body)" }}
-                    >
-                      {step.description}
-                    </p>
-                  </div>
-                </RevealItem>
-              )
-            })}
-          </RevealGroup>
-        </div>
-      </SectionContainer>
-    </section>
+                </div>
+              </article>
+            </RevealItem>
+          )
+        })}
+      </RevealGroup>
+    </Band>
   )
 }

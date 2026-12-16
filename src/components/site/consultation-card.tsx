@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 import { sendLeadEmail } from "@/app/actions"
 import { Button } from "@/components/ui/button"
 import { MagneticButton } from "@/components/ui/magnetic-button"
+import { Heading } from "@/components/site/kit"
 
 interface Question {
   question: string
@@ -118,13 +119,11 @@ export function ConsultationCard() {
     <div
       ref={cardRef}
       id="contact"
-      className="relative flex h-full min-h-[440px] flex-col items-center justify-center overflow-hidden rounded-[32px] border border-ran-glass-border-light px-8 py-16 text-center shadow-[0_16px_48px_-12px_rgba(17,17,17,0.25)] sm:px-12"
+      className="n-card relative flex h-full min-h-[440px] flex-col items-center justify-center overflow-hidden px-6 py-14 text-center sm:px-12 md:rounded-[2.2rem]"
       style={{
-        // A soft ink vignette rather than a flat white card — same "more
-        // presence, not a flat wash" gradient treatment as the agent flow
-        // diagrams, just in monochrome ink here since this card has no
-        // channel accent of its own to draw on.
-        background: "radial-gradient(130% 130% at 15% 85%, color-mix(in srgb, var(--text-strong) 12%, var(--surface-raised)) 0%, var(--surface-raised) 65%)",
+        // The site accent as a warm glow rising from one corner of a white card.
+        background:
+          "radial-gradient(90% 70% at 8% 100%, rgba(242,73,28,0.26) 0%, rgba(242,73,28,0.08) 40%, #fff 72%)",
       }}
     >
       {step !== "start" && step !== "done" && (
@@ -147,18 +146,13 @@ export function ConsultationCard() {
         <AnimatePresence mode="wait">
         {step === "start" && (
           <motion.div key="start" {...STEP_MOTION} className="flex flex-col items-center">
-            <h2
-              className="font-extrabold leading-[1.1] text-ran-text-on-light"
-              style={{ fontSize: "var(--text-h2)", letterSpacing: "-0.02em" }}
-            >
-              מוכן להפוך את העסק שלך
-              <br />
-              <span className="bg-ran-text-on-light bg-clip-text text-transparent">
-                לחכם יותר?
-              </span>
-            </h2>
-            <p className="mt-4 max-w-md text-ran-text-on-light-muted" style={{ fontSize: "var(--text-body)" }}>
-              קבע עכשיו ייעוץ חינם וללא התחייבות — ונגלה יחד איך אוטומציות AI יכולות לחסוך לך זמן,
+            <Heading
+              lead="מוכן להפוך את העסק שלך"
+              faded="לחכם יותר?"
+              className="text-balance text-[clamp(1.9rem,1.3rem+1.8vw,2.75rem)]"
+            />
+            <p className="mt-4 max-w-md text-[15px] leading-[1.75] text-ran-text-on-light-muted">
+              קבע עכשיו ייעוץ חינם וללא התחייבות, ונגלה יחד איך אוטומציות AI יכולות לחסוך לך זמן,
               כסף ולהגדיל את ההכנסות
             </p>
 
@@ -167,7 +161,7 @@ export function ConsultationCard() {
                 <Button
                   size="lg"
                   onClick={() => setStep(0)}
-                  className="mt-8 rounded-full bg-ran-text-on-light px-8 text-white shadow-[0_12px_32px_-8px_rgba(17,17,17,0.5)] hover:opacity-90"
+                  className="mt-8 h-11 rounded-full bg-gradient-to-b from-ran-brand-hi to-ran-brand px-8 text-white shadow-[0_16px_30px_-14px_rgba(242,73,28,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] hover:opacity-95"
                 >
                   קבע ייעוץ חינם עכשיו
                 </Button>
@@ -256,7 +250,7 @@ export function ConsultationCard() {
                 type="button"
                 onClick={continueMulti}
                 disabled={selected.length === 0}
-                className="mt-5 w-full rounded-full bg-ran-text-on-light px-8 text-white shadow-[0_12px_32px_-8px_rgba(17,17,17,0.5)] hover:opacity-90 disabled:opacity-40"
+                className="mt-5 h-11 w-full rounded-full bg-gradient-to-b from-ran-brand-hi to-ran-brand px-8 text-white shadow-[0_16px_30px_-14px_rgba(242,73,28,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] hover:opacity-95 disabled:opacity-40"
               >
                 המשך
               </Button>
@@ -355,7 +349,7 @@ export function ConsultationCard() {
               type="submit"
               size="lg"
               disabled={submitting || !consent}
-              className="mt-6 w-full rounded-full bg-ran-text-on-light px-8 text-white shadow-[0_12px_32px_-8px_rgba(17,17,17,0.5)] hover:opacity-90 disabled:opacity-60"
+              className="mt-6 h-11 w-full rounded-full bg-gradient-to-b from-ran-brand-hi to-ran-brand px-8 text-white shadow-[0_16px_30px_-14px_rgba(242,73,28,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] hover:opacity-95 disabled:opacity-60"
             >
               {submitting ? "שולח..." : "שלח לי הצעה"}
             </Button>

@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react"
 import {
   BarChart3,
   Clock,
@@ -9,8 +8,9 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { Reveal } from "@/components/motion/reveal"
-import { SectionContainer } from "@/components/site/section-container"
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
+import { Band, Heading, Tag } from "@/components/site/kit"
+import { cn } from "@/lib/utils"
 
 interface Feature {
   icon: LucideIcon
@@ -22,19 +22,19 @@ const FEATURES: Feature[] = [
   {
     icon: Clock,
     title: "הסוכנים שלך אף פעם לא ישנים",
-    description: "גם בלילה, גם בשבת, גם בחג — הלקוחות שלך יקבלו מענה מיידי בכל זמן",
-  },
-  {
-    icon: TrendingUp,
-    title: "פחות זמן על מענה חוזר",
-    description:
-      "במקום לענות על אותן שאלות שוב ושוב, הסוכנים יעשו את זה בשבילך — ותתפנה להתמקד בגדילה",
+    description: "גם בלילה, גם בשבת, גם בחג, הלקוחות שלך יקבלו מענה מיידי בכל זמן",
   },
   {
     icon: UserCheck,
     title: "כל פנייה נענית, שום ליד לא נעלם",
     description:
-      "כל פנייה נענית מיד, כל ליד מסווג ונאסף, וכל הזדמנות מנוצלת — גם כשאתה לא זמין",
+      "כל פנייה נענית מיד, כל ליד מסווג ונאסף, וכל הזדמנות מנוצלת, גם כשאתה לא זמין",
+  },
+  {
+    icon: TrendingUp,
+    title: "פחות זמן על מענה חוזר",
+    description:
+      "במקום לענות על אותן שאלות שוב ושוב, הסוכנים יעשו את זה בשבילך, ותתפנה להתמקד בגדילה",
   },
   {
     icon: Languages,
@@ -46,7 +46,7 @@ const FEATURES: Feature[] = [
     icon: BarChart3,
     title: "דע הכל על הלקוחות שלך",
     description:
-      "קבל דוחות מפורטים על שיחות, לידים, המרות וביצועים — ותקבל החלטות מבוססות דאטה",
+      "קבל דוחות מפורטים על שיחות, לידים, המרות וביצועים, ותקבל החלטות מבוססות דאטה",
   },
   {
     icon: Palette,
@@ -56,75 +56,70 @@ const FEATURES: Feature[] = [
   },
 ]
 
-// CSS custom properties aren't part of React.CSSProperties — this widens the
-// type just enough to set them from inline style without an `any` cast.
-type MarqueeVars = CSSProperties & Record<`--${string}`, string | number>
-
-const DESKTOP_ROWS = Math.ceil(FEATURES.length / 2)
-const MOBILE_ROWS = FEATURES.length
-
 export function FeaturesSection() {
   return (
-    <section className="overflow-hidden bg-ran-surface-light py-24">
-      <SectionContainer>
-        <Reveal className="mb-14 space-y-3 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ran-text-on-light-muted">היתרונות שלנו</p>
-          <h2
-            className="font-extrabold text-ran-text-on-light"
-            style={{ fontSize: "var(--text-h2)", letterSpacing: "-0.015em" }}
-          >
-            למה עסקים בוחרים בנפוץ&apos;
-          </h2>
-        </Reveal>
+    <Band id="why" className="py-6 md:py-10">
+      <Reveal className="mb-8 md:mb-12">
+        <Tag>היתרונות שלנו</Tag>
+        <Heading lead="למה עסקים" faded="בוחרים בנפוץ'" className="mt-5" />
+      </Reveal>
 
-        {/* Desktop / tablet — 2 columns, each row is an endless upward belt */}
-        <div className="feature-marquee-window hidden h-[600px] md:block">
-          <ul
-            className="feature-marquee grid h-full grid-cols-2 gap-6"
-            style={{ "--count": DESKTOP_ROWS, "--speed": "14s" } as MarqueeVars}
-          >
-            {FEATURES.map((feature, index) => (
-              <li key={feature.title} style={{ "--index": Math.floor(index / 2) } as MarqueeVars}>
-                <FeatureCard feature={feature} />
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Mobile — single column belt; speed doubled to match the doubled row count */}
-        <div className="feature-marquee-window h-[560px] md:hidden">
-          <ul
-            className="feature-marquee grid h-full grid-cols-1 gap-4"
-            style={{ "--count": MOBILE_ROWS, "--speed": "28s" } as MarqueeVars}
-          >
-            {FEATURES.map((feature, index) => (
-              <li key={feature.title} style={{ "--index": index } as MarqueeVars}>
-                <FeatureCard feature={feature} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </SectionContainer>
-    </section>
+      <RevealGroup className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3" stagger={0.07}>
+        {FEATURES.map((feature, index) => (
+          <RevealItem key={feature.title} className="h-full">
+            <FeatureCard feature={feature} highlight={index === 1} />
+          </RevealItem>
+        ))}
+      </RevealGroup>
+    </Band>
   )
 }
 
-function FeatureCard({ feature }: { feature: Feature }) {
+function FeatureCard({ feature, highlight }: { feature: Feature; highlight: boolean }) {
   const Icon = feature.icon
   return (
-    <div className="feature-marquee-card flex h-56 flex-col rounded-3xl border border-ran-glass-border-light bg-ran-surface-light-raised p-6 shadow-[0_2px_20px_-8px_rgba(17,17,17,0.12)]">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-ran-glass-border-light bg-ran-surface-light-raised text-ran-text-on-light">
-        <Icon className="h-5 w-5" />
-      </span>
-      <h3 className="mt-4 font-bold text-ran-text-on-light" style={{ fontSize: "var(--text-h3)" }}>
-        {feature.title}
-      </h3>
-      <p
-        className="mt-2 line-clamp-2 leading-relaxed text-ran-text-on-light-muted"
-        style={{ fontSize: "var(--text-body)" }}
+    <article
+      className={cn(
+        "group relative flex h-full min-h-[190px] flex-col justify-between overflow-hidden p-6 transition-transform duration-300 hover:-translate-y-1 md:min-h-[290px] md:p-7",
+        highlight
+          ? "rounded-[1.75rem] bg-gradient-to-b from-ran-brand-hi via-ran-brand to-ran-brand-lo text-white shadow-[0_30px_50px_-28px_rgba(242,73,28,0.9),inset_0_1px_0_rgba(255,255,255,0.4)] md:rounded-[2rem]"
+          : "n-card",
+      )}
+    >
+      {highlight && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -top-24 end-[-4rem] size-64 rounded-full bg-white/25 blur-3xl"
+        />
+      )}
+      <span
+        className={cn(
+          "relative flex size-12 items-center justify-center rounded-2xl",
+          highlight
+            ? "bg-white text-ran-brand shadow-[0_10px_20px_-10px_rgba(0,0,0,0.4)]"
+            : "bg-gradient-to-b from-[#2a2a2a] to-[#0e0e0e] text-white shadow-[0_10px_20px_-10px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]",
+        )}
       >
-        {feature.description}
-      </p>
-    </div>
+        <Icon className="size-5" aria-hidden />
+      </span>
+      <div className="relative mt-10">
+        <h3
+          className={cn(
+            "text-[21px] font-medium leading-[1.25] tracking-[-0.02em] md:text-[23px]",
+            highlight ? "text-white" : "text-ran-text-on-light",
+          )}
+        >
+          {feature.title}
+        </h3>
+        <p
+          className={cn(
+            "mt-2.5 text-[14.5px] leading-[1.7]",
+            highlight ? "text-white/85" : "text-ran-text-on-light-muted",
+          )}
+        >
+          {feature.description}
+        </p>
+      </div>
+    </article>
   )
 }

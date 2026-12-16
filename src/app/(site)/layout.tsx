@@ -114,7 +114,7 @@ export default function RootLayout({
       dir="rtl"
       className={`${rubik.variable} ${geistMono.variable} ${anton.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="site-canvas min-h-full flex flex-col">
         <script dangerouslySetInnerHTML={{ __html: CURTAIN_SESSION_SCRIPT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }} />
         {/* Keyboard/screen-reader users otherwise have to tab through the

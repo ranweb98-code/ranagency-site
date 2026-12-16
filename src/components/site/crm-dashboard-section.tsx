@@ -1,9 +1,7 @@
-import { ArrowLeft } from "lucide-react"
-
 import { Reveal } from "@/components/motion/reveal"
 import { CrmPreview, type CrmPreviewStats } from "@/components/site/crm-preview"
-import { SectionContainer } from "@/components/site/section-container"
-import { GlowLink } from "@/components/ui/glow-link"
+import { Band, Heading, Tag } from "@/components/site/kit"
+import { PillLink } from "@/components/site/pill-link"
 import { dayDiff } from "@/lib/crm/format"
 import type { Metrics } from "@/lib/crm/metrics"
 import { getCrmWithMetrics } from "@/lib/crm/repository"
@@ -25,35 +23,35 @@ export async function CrmDashboardSection() {
   const preview = trimForPreview(data, metrics)
 
   return (
-    <section id="dashboard" className="section-subtle relative overflow-hidden py-24 text-ran-text-on-light">
-      <SectionContainer className="relative">
-        <Reveal className="mx-auto mb-14 max-w-2xl space-y-3 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ran-text-on-light-muted">תראו את זה בפעולה</p>
-          <h2
-            className="font-extrabold text-ran-text-on-light"
-            style={{ fontSize: "var(--text-h2)", letterSpacing: "-0.025em" }}
-          >
-            כל ליד, מכל שיחה, במקום אחד
-          </h2>
-          <p className="text-ran-text-on-light-muted" style={{ fontSize: "var(--text-body-lg)", lineHeight: 1.6 }}>
-            כל שיחה שהסוכן הקולי מקבל נכנסת אוטומטית לדשבורד אחד — עם סטטוס חם או קר, סיכום
-            שיחה ומצב תור, בלי שתצטרכו לעבור בין אפליקציות.
+    <Band id="dashboard">
+      <div className="n-panel-dark relative overflow-hidden px-3 py-12 md:px-10 md:py-20">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -top-40 end-[-8rem] size-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(242,73,28,0.3),transparent)]"
+        />
+        <Reveal className="relative mx-auto mb-10 max-w-2xl text-center md:mb-14">
+          <Tag tone="dark">תראו את זה בפעולה</Tag>
+          <Heading tone="dark" lead="כל ליד, מכל שיחה," faded="במקום אחד" className="mt-5" />
+          <p className="mx-auto mt-5 max-w-xl text-[15px] leading-[1.75] text-white/60 md:text-[17px]">
+            כל שיחה שהסוכן הקולי מקבל נכנסת אוטומטית לדשבורד אחד, עם סטטוס חם או קר, סיכום שיחה ומצב
+            תור, בלי שתצטרכו לעבור בין אפליקציות.
           </p>
         </Reveal>
 
-        <CrmPreview {...preview} />
+        <div className="relative">
+          <CrmPreview {...preview} />
+        </div>
 
-        <div className="mt-9 flex flex-col items-center gap-3 text-center">
-          <p className="text-sm text-ran-text-on-light-muted">
+        <div className="relative mt-9 flex flex-col items-center gap-4 text-center">
+          <p className="max-w-md text-sm text-white/55">
             זו המערכת עצמה, עם נתוני הדגמה של עסק לדוגמה. אפשר ללחוץ על הכרטיסים ולהחליף פנייה.
           </p>
-          <GlowLink href={data.basePath}>
+          <PillLink href={data.basePath} variant="light" arrow>
             לפתיחת ההדגמה המלאה
-            <ArrowLeft className="size-4" aria-hidden />
-          </GlowLink>
+          </PillLink>
         </div>
-      </SectionContainer>
-    </section>
+      </div>
+    </Band>
   )
 }
 
