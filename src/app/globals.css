@@ -1135,3 +1135,15 @@ html[data-curtain="skip"] .hero-rise {
     animation: none;
   }
 }
+
+/* Carousel pills: the active one fills over the autoplay interval, so it also
+   reads as a timer. Origin is the right edge because the page is RTL. */
+@keyframes snap-dot-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.snap-dot-fill {
+  animation-name: snap-dot-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}

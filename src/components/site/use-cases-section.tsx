@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { AlertTriangle, ChevronRight, TrendingUp, Wand2, type LucideIcon } from "lucide-react"
 
@@ -137,6 +137,13 @@ const STEPS: { key: "challenge" | "solution" | "result"; label: string; icon: Lu
 
 const AUTOPLAY_INTERVAL_MS = 4500
 
+// The story slides in from the side it came from.
+const STORY_VARIANTS = {
+  enter: (direction: number) => ({ opacity: 0, x: direction * -32 }),
+  center: { opacity: 1, x: 0 },
+  exit: (direction: number) => ({ opacity: 0, x: direction * 32 }),
+}
+
 // Replaces the old embla autoplay carousel (dimmed neighbour cards sliding
 // past) with a tab switcher: pick an industry, its 3-step story swaps in.
 // Cycles on its own so the section has life without being asked — but pauses
@@ -147,11 +154,22 @@ export function UseCasesSection() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)")
+  const isPhone = useMediaQuery("(max-width: 767px)")
+  const stripRef = useRef<HTMLDivElement>(null)
+  // +1 after a step forward, -1 after a step back: which way the story slides.
+  const [direction, setDirection] = useState(1)
   const active = SLIDES[activeIndex]
+
+  const goTo = (next: number) => {
+    const target = (next + SLIDES.length) % SLIDES.length
+    setDirection(next >= activeIndex ? 1 : -1)
+    setActiveIndex(target)
+  }
 
   useEffect(() => {
     if (isPaused || prefersReducedMotion) return
     const id = setInterval(() => {
+      setDirection(1)
       setActiveIndex((prev) => (prev + 1) % SLIDES.length)
     }, AUTOPLAY_INTERVAL_MS)
     return () => clearInterval(id)
@@ -160,39 +178,69 @@ export function UseCasesSection() {
     // autoplay silently overriding the choice moments later.
   }, [activeIndex, isPaused, prefersReducedMotion])
 
+  // The tab strip is a carousel: whichever tab is active glides to the middle.
+  // Nothing happens on a screen wide enough to show every tab.
+  useEffect(() => {
+    const strip = stripRef.current
+    if (!strip || strip.scrollWidth <= strip.clientWidth + 2) return
+    const tab = strip.querySelector<HTMLElement>('[aria-current="true"]')
+    if (!tab) return
+    const box = strip.getBoundingClientRect()
+    const rect = tab.getBoundingClientRect()
+    const delta = rect.left + rect.width / 2 - (box.left + box.width / 2)
+    strip.scrollTo({ left: strip.scrollLeft + delta, behavior: prefersReducedMotion ? "auto" : "smooth" })
+  }, [active.tab, prefersReducedMotion])
+
   return (
     <Band id="use-cases" className="py-6 md:py-10">
       <div className="n-panel px-4 py-10 md:px-10 md:py-16">
-        <Reveal className="mb-8 flex flex-col items-start justify-between gap-5 md:mb-12 md:flex-row md:items-end">
+        <Reveal className="mb-8 flex flex-col items-start justify-between gap-5 md:mb-12 xl:flex-row xl:items-end">
           <div>
             <Tag tone="soft">דוגמאות שימוש</Tag>
             <Heading lead="איך זה עוזר" faded="בפועל" className="mt-5" />
           </div>
-          {/* industry picker: a sliding pill (layoutId) tracks the active tab,
-              scrollable on mobile since the labels don't fit a narrow screen
-              without wrapping into a second, misaligned row */}
-          <div className="-mx-1 flex max-w-full gap-1 overflow-x-auto rounded-full bg-[#f1f1f1] p-1 shadow-[inset_0_1px_2px_rgba(17,17,17,0.06)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0">
+          {/* industry picker. Desktop: a capsule with a sliding black pill
+              (layoutId). Phone: a full-bleed carousel, faded at both ends,
+              where the active tab glides to the centre and carries a thin
+              timer for the next auto-advance. */}
+          <div
+            ref={stripRef}
+            className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-[#f1f1f1] p-1 shadow-[inset_0_1px_2px_rgba(17,17,17,0.06)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-md:-mx-4 max-md:w-[calc(100%+2rem)] max-md:max-w-none max-md:snap-x max-md:snap-proximity max-md:gap-2 max-md:rounded-none max-md:bg-transparent max-md:px-[30vw] max-md:py-3 max-md:shadow-none max-md:[mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent)]"
+          >
             {USE_CASES.map((useCase, index) => {
               const isActive = index === active.tab
               return (
                 <button
                   key={useCase.audience}
                   type="button"
-                  onClick={() => setActiveIndex(TAB_START[index])}
+                  onClick={() => goTo(TAB_START[index])}
                   aria-current={isActive}
                   className={cn(
-                    "relative shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-[13.5px] font-semibold transition-colors",
-                    isActive ? "text-white" : "text-ran-text-on-light-muted hover:text-ran-text-on-light"
+                    "relative shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-[13.5px] font-semibold transition-[color,scale,opacity,background-color] duration-300 max-md:snap-center max-md:px-5 max-md:py-3 max-md:text-[14px]",
+                    isActive
+                      ? "text-white max-md:bg-[#111] max-md:shadow-[0_12px_22px_-12px_rgba(0,0,0,0.7)]"
+                      : "text-ran-text-on-light-muted hover:text-ran-text-on-light max-md:scale-[0.94] max-md:bg-[#f1f1f1] max-md:opacity-80",
                   )}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="use-case-pill"
-                      className="absolute inset-0 rounded-full bg-[#111] shadow-[0_8px_16px_-8px_rgba(0,0,0,0.6)]"
+                      className="absolute inset-0 rounded-full bg-[#111] shadow-[0_8px_16px_-8px_rgba(0,0,0,0.6)] max-md:hidden"
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     />
                   )}
                   <span className="relative">{useCase.audience}</span>
+                  {isActive && !prefersReducedMotion && (
+                    <span
+                      key={activeIndex}
+                      aria-hidden
+                      className="snap-dot-fill absolute inset-x-5 bottom-1.5 h-[2px] origin-right rounded-full bg-ran-brand"
+                      style={{
+                        animationDuration: `${AUTOPLAY_INTERVAL_MS}ms`,
+                        animationPlayState: isPaused ? "paused" : "running",
+                      }}
+                    />
+                  )}
                 </button>
               )
             })}
@@ -214,7 +262,7 @@ export function UseCasesSection() {
                   <button
                     key={story.label}
                     type="button"
-                    onClick={() => setActiveIndex(slideIndex)}
+                    onClick={() => goTo(slideIndex)}
                     aria-current={isOn}
                     className={cn(
                       "shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors",
@@ -230,19 +278,34 @@ export function UseCasesSection() {
             </div>
           )}
 
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false} custom={direction}>
             <motion.div
               key={activeIndex}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              custom={direction}
+              variants={STORY_VARIANTS}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              // phone: the story itself can be swiped. In this RTL page a
+              // swipe to the right moves on to the next one, like the other
+              // carousels.
+              drag={isPhone ? "x" : false}
+              dragDirectionLock
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.3}
+              onDragStart={() => setIsPaused(true)}
+              onDragEnd={(_, info) => {
+                setIsPaused(false)
+                if (info.offset.x > 48 || info.velocity.x > 500) goTo(activeIndex + 1)
+                else if (info.offset.x < -48 || info.velocity.x < -500) goTo(activeIndex - 1)
+              }}
             >
               {/* left-to-right like the flow diagrams elsewhere on the page:
                   a challenge, solution, result chain reads as a process, and
                   processes read left-to-right by near-universal convention
                   even on an RTL page. */}
-              <div dir="ltr" className="grid gap-3 md:grid-cols-3 md:gap-4">
+              <div dir="ltr" className="grid gap-2.5 md:grid-cols-3 md:gap-4">
                 {STEPS.map((step, i) => {
                   const Icon = step.icon
                   const isResult = step.key === "result"
@@ -251,28 +314,30 @@ export function UseCasesSection() {
                       <div
                         dir="rtl"
                         className={cn(
-                          "flex h-full min-h-[220px] flex-col gap-3 rounded-[1.5rem] p-5 md:p-6",
+                          "flex h-full flex-col gap-2 rounded-[1.4rem] p-4 md:min-h-[220px] md:gap-3 md:rounded-[1.5rem] md:p-6",
                           isResult
                             ? "bg-gradient-to-b from-ran-brand-hi via-ran-brand to-ran-brand-lo text-white shadow-[0_26px_44px_-26px_rgba(242,73,28,0.9),inset_0_1px_0_rgba(255,255,255,0.4)]"
                             : "bg-white text-ran-text-on-light shadow-[var(--shadow-card)]"
                         )}
                       >
-                        <span
-                          className={cn(
-                            "flex size-10 items-center justify-center rounded-2xl",
-                            isResult ? "bg-white text-ran-brand" : "bg-black/[0.05] text-ran-text-on-light"
-                          )}
-                        >
-                          <Icon className="size-[18px]" />
-                        </span>
-                        <p
-                          className={cn(
-                            "text-[13px] font-semibold",
-                            isResult ? "text-white/80" : "text-ran-text-on-light-muted"
-                          )}
-                        >
-                          {step.label}
-                        </p>
+                        <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-3">
+                          <span
+                            className={cn(
+                              "flex size-9 shrink-0 items-center justify-center rounded-2xl md:size-10",
+                              isResult ? "bg-white text-ran-brand" : "bg-black/[0.05] text-ran-text-on-light"
+                            )}
+                          >
+                            <Icon className="size-[18px]" />
+                          </span>
+                          <p
+                            className={cn(
+                              "text-[13px] font-semibold",
+                              isResult ? "text-white/80" : "text-ran-text-on-light-muted"
+                            )}
+                          >
+                            {step.label}
+                          </p>
+                        </div>
                         <p
                           className={cn(
                             "text-[15px] leading-[1.7]",

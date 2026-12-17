@@ -57,8 +57,13 @@ const FAQ_ITEMS: FaqItem[] = [
   },
 ]
 
+const PHONE_FAQ_COUNT = 5
+
 export function CtaFaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
+  // Phone: the first five questions, the rest behind a button, so the page
+  // does not end in a nine-row list. On wider screens every question shows.
+  const [showAll, setShowAll] = useState(false)
 
   return (
     <Band id="faq" className="py-6 md:py-10">
@@ -81,7 +86,7 @@ export function CtaFaqSection() {
                     key={item.question}
                     className={`rounded-[1.25rem] px-4 py-3.5 transition-colors duration-200 md:px-5 ${
                       isOpen ? "bg-[#f1f1f1]" : "bg-[#f7f7f7] hover:bg-[#f1f1f1]"
-                    }`}
+                    } ${!showAll && index >= PHONE_FAQ_COUNT ? "max-md:hidden" : ""}`}
                   >
                     <button
                       type="button"
@@ -117,6 +122,16 @@ export function CtaFaqSection() {
                   </div>
                 )
               })}
+              {!showAll && (
+                <button
+                  type="button"
+                  onClick={() => setShowAll(true)}
+                  className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#111] px-5 py-3 text-[13.5px] font-semibold text-white md:hidden"
+                >
+                  עוד {FAQ_ITEMS.length - PHONE_FAQ_COUNT} שאלות
+                  <Plus className="size-4" strokeWidth={2.4} aria-hidden />
+                </button>
+              )}
             </div>
           </div>
         </Reveal>

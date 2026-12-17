@@ -32,7 +32,7 @@ export function FoundingOfferSection() {
       <div className="grid gap-3 md:gap-4 lg:grid-cols-2">
         {/* ── the meter ─────────────────────────────────────────── */}
         <Reveal className="h-full">
-          <div className="n-card flex h-full min-h-[360px] flex-col justify-between p-6 md:p-9">
+          <div className="n-card flex h-full flex-col justify-between p-6 md:min-h-[360px] md:p-9">
             <div>
               <p className="text-[clamp(1.7rem,1.3rem+1.6vw,2.6rem)] font-medium leading-[1.12] tracking-[-0.03em] text-ran-text-on-light">
                 נותרו {spotsLeft} מקומות
@@ -71,7 +71,7 @@ export function FoundingOfferSection() {
             the offer. Ran has not set voice-only prices yet, so none are shown
             here; replace this card when he does. */}
         <Reveal delay={0.1} className="h-full">
-          <div className="n-card-dark flex h-full min-h-[360px] flex-col justify-between p-6 text-right md:p-9">
+          <div className="n-card-dark flex h-full flex-col justify-between p-6 text-right md:min-h-[360px] md:p-9">
             <div>
               <div className="flex items-start justify-between gap-4">
                 <h3 className="text-[clamp(1.6rem,1.2rem+1.4vw,2.3rem)] font-medium leading-[1.1] tracking-[-0.025em]">

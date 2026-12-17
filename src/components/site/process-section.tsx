@@ -1,45 +1,8 @@
-import { ClipboardList, Hammer, LifeBuoy, PhoneCall, Rocket, type LucideIcon } from "lucide-react"
-
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { Band, Heading, Tag } from "@/components/site/kit"
+import { PROCESS_STEPS as STEPS } from "@/components/site/process-steps"
+import { ProcessTimeline } from "@/components/site/process-timeline"
 import { cn } from "@/lib/utils"
-
-interface Step {
-  icon: LucideIcon
-  title: string
-  description: string
-}
-
-const STEPS: Step[] = [
-  {
-    icon: PhoneCall,
-    title: "שיחת ייעוץ ללא התחייבות",
-    description:
-      "נכיר, נבין את הצרכים שלך, נזהה הזדמנויות לאוטומציה ונבנה תוכנית פעולה מותאמת",
-  },
-  {
-    icon: ClipboardList,
-    title: "בונים תוכנית עבודה מפורטת",
-    description:
-      "נגדיר יחד את כל השאלות הנפוצות, התהליכים העסקיים והאוטומציות הנדרשות",
-  },
-  {
-    icon: Hammer,
-    title: "מקימים את הסוכן",
-    description:
-      "בונים את הסוכן הקולי, מחברים לדשבורד CRM אחד ובודקים שהכל עובד מושלם",
-  },
-  {
-    icon: Rocket,
-    title: "עולים לאוויר",
-    description: "משיקים את המערכת, מדריכים אותך איך להשתמש, ועומדים לרשותך לכל שאלה",
-  },
-  {
-    icon: LifeBuoy,
-    title: "ממשיכים לצמוח יחד",
-    description: "עוקבים אחרי הביצועים, מנתחים נתונים, משפרים ומשדרגים לפי הצורך",
-  },
-]
 
 export function ProcessSection() {
   return (
@@ -49,7 +12,10 @@ export function ProcessSection() {
         <Heading lead="מהשיחה הראשונה" faded="ועד ההשקה" className="mt-5" />
       </Reveal>
 
-      <RevealGroup className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-5" stagger={0.08}>
+      {/* phone: one black card with a rail that fills as you scroll */}
+      <ProcessTimeline className="md:hidden" />
+
+      <RevealGroup className="hidden gap-4 md:grid md:grid-cols-2 lg:grid-cols-5" stagger={0.08}>
         {STEPS.map((step, index) => {
           const Icon = step.icon
           const last = index === STEPS.length - 1

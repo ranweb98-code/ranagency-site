@@ -1,6 +1,7 @@
 import { Quote } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
+import { SnapCarousel } from "@/components/motion/snap-carousel"
 import { Heading, Tag } from "@/components/site/kit"
 
 interface Testimonial {
@@ -51,13 +52,21 @@ export function TestimonialsSection() {
           <Heading lead="מה שהלקוחות" faded="שלנו אומרים" className="mt-5" />
         </Reveal>
 
-        <ul className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
+        <SnapCarousel
+          label="המלצות לקוחות"
+          className="md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-4"
+          itemClassName="flex md:h-full"
+          slideWidth="82vw"
+          autoplayMs={6000}
+        >
           {TESTIMONIALS.map((testimonial, index) => {
             const tone = TILE_STYLES[index % TILE_STYLES.length]
             const onColor = index === 1 || index === 2
             return (
-              <li key={testimonial.name} className="flex">
-                <figure className={`${tone} flex min-h-[240px] w-full md:min-h-[320px] flex-col justify-between p-6 md:p-7`}>
+              <figure
+                key={testimonial.name}
+                className={`${tone} flex min-h-[260px] w-full flex-col justify-between p-6 md:min-h-[320px] md:p-7`}
+              >
                   <Quote
                     className={`size-9 rotate-180 ${onColor ? "fill-white/25 text-white/25" : "fill-ran-brand/20 text-ran-brand/20"}`}
                     aria-hidden
@@ -84,11 +93,10 @@ export function TestimonialsSection() {
                       </p>
                     </span>
                   </figcaption>
-                </figure>
-              </li>
+              </figure>
             )
           })}
-        </ul>
+        </SnapCarousel>
       </div>
     </section>
   )

@@ -2,48 +2,12 @@
 
 import { useId, useMemo, useRef } from "react"
 import { motion, useInView, useScroll, useTransform, type MotionValue } from "motion/react"
-import { Clock, Rocket, ShieldCheck, TrendingUp, type LucideIcon } from "lucide-react"
-import { useCallback, useEffect, useState } from "react"
-import useEmblaCarousel from "embla-carousel-react"
-import Autoplay from "embla-carousel-autoplay"
 
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
+import { BENEFITS, MONTH_COUNT, clamp01, formatAmount } from "@/components/site/growth-data"
+import { GrowthStory } from "@/components/site/growth-story"
 import { Heading, Tag } from "@/components/site/kit"
 import { SectionContainer } from "@/components/site/section-container"
-import { cn } from "@/lib/utils"
-
-const START_VALUE = 1200
-const END_VALUE = 98000
-const MONTH_COUNT = 13
-
-interface Benefit {
-  icon: LucideIcon
-  title: string
-  description: string
-}
-
-const BENEFITS: Benefit[] = [
-  {
-    icon: Clock,
-    title: "חוסכים לך זמן יקר",
-    description: "מאוטמים משימות חוזרות כדי שאתם והצוות תתפנו לצמיחה של העסק",
-  },
-  {
-    icon: TrendingUp,
-    title: "מגדילים הכנסות",
-    description: "אוטומציות שממירות יותר לידים, סוגרות יותר עסקאות ומגדילות את שווי הלקוח",
-  },
-  {
-    icon: Rocket,
-    title: "גדלים בלי הגבלה",
-    description: "המערכות שלנו גדלות יחד עם העסק שלכם בלי לייקר את העלויות",
-  },
-  {
-    icon: ShieldCheck,
-    title: "אמינות ובטיחות",
-    description: "תשתית ברמה ארגונית, עם אבטחה ואמינות מהשורה הראשונה",
-  },
-]
 
 function useMonthLabels(count: number) {
   return useMemo(() => {
@@ -55,20 +19,6 @@ function useMonthLabels(count: number) {
     }
     return months
   }, [count])
-}
-
-function clamp01(n: number) {
-  return Math.min(1, Math.max(0, n))
-}
-
-function formatAmount(p: number) {
-  // Exponent < 1 eases OUT (quick at first, gentle near the end) instead of
-  // easing IN — the old 1.9 exponent made the count accelerate the closer
-  // it got to the end, which read as "shooting up too fast" right before
-  // the pin released.
-  const eased = Math.pow(clamp01(p), 0.65)
-  const value = START_VALUE + (END_VALUE - START_VALUE) * eased
-  return Math.round(value).toLocaleString("en-US")
 }
 
 export function GrowthTimelineSection() {
@@ -92,37 +42,21 @@ export function GrowthTimelineSection() {
     // pinned panel below (an ancestor with overflow other than visible
     // constrains the sticky containing block). Inner elements clip themselves.
     <section className="relative">
-      <div ref={pinRef} className="relative h-[200vh] md:h-[280vh]">
-        <div className="sticky top-0 flex h-[92dvh] items-center pt-6 md:h-[100dvh] md:pt-20">
+      {/* phone: no pin. A dark story card whose counter, bars and benefit list
+          follow the card's own position on screen (see growth-story.tsx). */}
+      <GrowthStory className="md:hidden" />
+
+      {/* md and up: the pinned chart beside the benefits */}
+      <div ref={pinRef} className="relative hidden h-[280vh] md:block">
+        <div className="sticky top-0 flex h-[100dvh] items-center pt-20">
           <SectionContainer className="w-full">
             <div dir="ltr" className="grid items-center gap-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-20">
-              {/* animated chart — identical composition at every size, Tailwind clamp() handles scale */}
               <div className="flex justify-center md:justify-start">
-                {/* Mobile: benefits carousel lives inside the sticky panel,
-                    right under the chart, instead of appearing as separate
-                    content once the pin released (which meant it was invisible
-                    the whole time you were watching the counter, then
-                    suddenly appeared the moment the pin let go). */}
-                <div dir="rtl" className="flex w-full max-w-xs flex-col items-center gap-4 md:hidden">
-                  <Reveal className="w-full">
-                    <div className="text-center">
-                      <BenefitsIntro compact />
-                    </div>
-                    <div className="mt-5">
-                      <GrowthChart progress={scrollYProgress} activeIndex={activeIndex} amount={amount} months={months} />
-                    </div>
-                    <div className="mt-5">
-                      <BenefitsCarousel />
-                    </div>
-                  </Reveal>
-                </div>
-                <div className="hidden md:block">
-                  <GrowthChart progress={scrollYProgress} activeIndex={activeIndex} amount={amount} months={months} />
-                </div>
+                <GrowthChart progress={scrollYProgress} activeIndex={activeIndex} amount={amount} months={months} />
               </div>
 
-              {/* value proposition — desktop only here, stays fixed for the whole pin */}
-              <div dir="rtl" className="hidden md:block">
+              {/* value proposition: stays fixed for the whole pin */}
+              <div dir="rtl">
                 <Reveal>
                   <BenefitsPanel />
                 </Reveal>
@@ -146,17 +80,7 @@ function BenefitsPanel() {
   )
 }
 
-function BenefitsIntro({ compact = false }: { compact?: boolean }) {
-  if (compact) {
-    return (
-      <div>
-        <Tag>מה קורה כשעובדים איתנו</Tag>
-        <h2 className="mt-3 text-[1.35rem] font-medium leading-[1.2] tracking-[-0.02em] text-ran-text-on-light">
-          בונים אוטומציות שמגדילות את העסק שלכם
-        </h2>
-      </div>
-    )
-  }
+function BenefitsIntro() {
   return (
     <div>
       <Tag>מה קורה כשעובדים איתנו</Tag>
@@ -166,76 +90,6 @@ function BenefitsIntro({ compact = false }: { compact?: boolean }) {
         size="h3"
         className="mt-5"
       />
-    </div>
-  )
-}
-
-// Compact swipeable version of the same 4 benefits, for the mobile sticky
-// panel — one card at a time keeps it short enough to fit alongside the
-// counter instead of needing the full stacked list.
-function BenefitsCarousel() {
-  const autoplay = useRef(Autoplay({ delay: 2000, stopOnInteraction: false }))
-  // direction: "rtl" is not optional here — the page itself is RTL, and
-  // without telling Embla that, its internal scroll-position math assumes
-  // LTR while the actual flex row renders RTL. Confirmed by inspecting a
-  // broken instance directly: every slide's transform landed hundreds of
-  // pixels outside the visible window, consistently, not just jittery —
-  // exactly the signature of this exact mismatch (matches how the
-  // sibling use-cases carousel is configured, which doesn't have this bug).
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    { loop: true, align: "center", direction: "rtl" },
-    [autoplay.current]
-  )
-  const [selectedIndex, setSelectedIndex] = useState(0)
-
-  const onSelect = useCallback(() => {
-    if (!emblaApi) return
-    setSelectedIndex(emblaApi.selectedScrollSnap())
-  }, [emblaApi])
-
-  useEffect(() => {
-    if (!emblaApi) return
-    onSelect()
-    emblaApi.on("select", onSelect)
-    emblaApi.on("reInit", onSelect)
-
-  }, [emblaApi, onSelect])
-
-  return (
-    <div className="w-full">
-      <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex">
-          {BENEFITS.map((benefit) => {
-            const Icon = benefit.icon
-            return (
-              <div key={benefit.title} className="min-w-0 shrink-0 grow-0 basis-full px-2">
-                <div className="flex flex-col items-center gap-2 text-center">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ran-glass-border-light bg-ran-surface-light-raised text-ran-text-on-light">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <p className="font-bold text-ran-text-on-light">{benefit.title}</p>
-                  <p className="text-sm leading-relaxed text-ran-text-on-light-muted">{benefit.description}</p>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      </div>
-      <div className="mt-3 flex items-center justify-center gap-1.5">
-        {BENEFITS.map((benefit, index) => (
-          <button
-            key={benefit.title}
-            type="button"
-            onClick={() => emblaApi?.scrollTo(index)}
-            aria-label={`עבור להיתרון ${index + 1}`}
-            aria-current={index === selectedIndex}
-            className={cn(
-              "h-1.5 rounded-full transition-all",
-              index === selectedIndex ? "w-5 bg-ran-text-on-light" : "w-1.5 bg-ran-glass-border-light"
-            )}
-          />
-        ))}
-      </div>
     </div>
   )
 }

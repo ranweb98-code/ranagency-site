@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/motion/reveal"
+import { SnapCarousel } from "@/components/motion/snap-carousel"
 import { Band, Heading, Tag } from "@/components/site/kit"
 import { PillLink } from "@/components/site/pill-link"
 import { cn } from "@/lib/utils"
@@ -42,7 +43,7 @@ const SERVICES: Service[] = [
 export function ServicesSection() {
   return (
     <Band id="services" className="py-6 md:py-10">
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <Tag>השירותים</Tag>
           <Heading lead="שירות מקצה לקצה," faded="לעסק שמדבר" className="mt-5" />
@@ -54,74 +55,82 @@ export function ServicesSection() {
           </PillLink>
         </Reveal>
 
-        <ol className="relative flex flex-col gap-3 md:gap-4">
-          {SERVICES.map((service, i) => {
-            const dark = service.tone === "dark"
-            return (
-              <li
-                key={service.title}
-                className="md:sticky"
-                style={{ top: `calc(6.5rem + ${i} * 4.4rem)` }}
-              >
-                <Reveal>
-                  <article
-                    className={cn(
-                      "flex min-h-[220px] flex-col justify-between p-6 md:min-h-[300px] md:p-9",
-                      dark ? "n-card-dark" : "n-card",
-                    )}
-                  >
-                    <div className="flex items-start justify-between gap-4">
-                      <h3
-                        className={cn(
-                          "text-[clamp(1.6rem,1.2rem+1.6vw,2.4rem)] font-medium leading-[1.1] tracking-[-0.025em]",
-                          dark ? "text-white" : "text-ran-text-on-light",
-                        )}
-                      >
-                        {service.title}
-                      </h3>
-                      <span
-                        dir="ltr"
-                        className={cn(
-                          "pt-1 text-[15px] font-medium tabular-nums",
-                          dark ? "text-white/45" : "text-black/35",
-                        )}
-                      >
-                        ({String(i + 1).padStart(2, "0")})
-                      </span>
-                    </div>
-
-                    <div>
-                      <p
-                        className={cn(
-                          "max-w-lg text-[15px] leading-[1.75] md:text-[16px]",
-                          dark ? "text-white/60" : "text-ran-text-on-light-muted",
-                        )}
-                      >
-                        {service.text}
-                      </p>
-                      <ul className="mt-5 flex flex-wrap gap-2">
-                        {service.chips.map((chip) => (
-                          <li
-                            key={chip}
-                            className={cn(
-                              "rounded-full px-3.5 py-2 text-[13px] font-medium",
-                              dark
-                                ? "bg-white/[0.08] text-white/85 ring-1 ring-white/10"
-                                : "bg-black/[0.05] text-ran-text-on-light",
-                            )}
-                          >
-                            {chip}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </article>
-                </Reveal>
-              </li>
-            )
-          })}
+        {/* desktop: the numbered cards stack as you scroll */}
+        <ol className="relative hidden flex-col gap-4 md:flex">
+          {SERVICES.map((service, i) => (
+            <li key={service.title} className="md:sticky" style={{ top: `calc(6.5rem + ${i} * 4.4rem)` }}>
+              <Reveal>
+                <ServiceCard service={service} index={i} />
+              </Reveal>
+            </li>
+          ))}
         </ol>
+
+        {/* phone: the same four, as a swipe deck instead of a long column */}
+        <SnapCarousel label="השירותים שלנו" rootClassName="md:hidden" itemClassName="flex" autoplayMs={5200}>
+          {SERVICES.map((service, i) => (
+            <ServiceCard key={service.title} service={service} index={i} />
+          ))}
+        </SnapCarousel>
       </div>
     </Band>
+  )
+}
+
+function ServiceCard({ service, index }: { service: Service; index: number }) {
+  const dark = service.tone === "dark"
+  return (
+    <article
+      className={cn(
+        "flex min-h-[220px] w-full flex-col justify-between gap-8 p-6 md:min-h-[300px] md:p-9",
+        dark ? "n-card-dark" : "n-card",
+      )}
+    >
+      <div className="flex items-start justify-between gap-4">
+        <h3
+          className={cn(
+            "text-[clamp(1.6rem,1.2rem+1.6vw,2.4rem)] font-medium leading-[1.1] tracking-[-0.025em]",
+            dark ? "text-white" : "text-ran-text-on-light",
+          )}
+        >
+          {service.title}
+        </h3>
+        <span
+          dir="ltr"
+          className={cn(
+            "pt-1 text-[15px] font-medium tabular-nums",
+            dark ? "text-white/45" : "text-black/35",
+          )}
+        >
+          ({String(index + 1).padStart(2, "0")})
+        </span>
+      </div>
+
+      <div>
+        <p
+          className={cn(
+            "max-w-lg text-[15px] leading-[1.75] md:text-[16px]",
+            dark ? "text-white/60" : "text-ran-text-on-light-muted",
+          )}
+        >
+          {service.text}
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {service.chips.map((chip) => (
+            <li
+              key={chip}
+              className={cn(
+                "rounded-full px-3.5 py-2 text-[13px] font-medium",
+                dark
+                  ? "bg-white/[0.08] text-white/85 ring-1 ring-white/10"
+                  : "bg-black/[0.05] text-ran-text-on-light",
+              )}
+            >
+              {chip}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
   )
 }
