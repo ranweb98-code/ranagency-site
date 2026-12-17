@@ -203,9 +203,12 @@ export function UseCasesSection() {
               (layoutId). Phone: a full-bleed carousel, faded at both ends,
               where the active tab glides to the centre and carries a thin
               timer for the next auto-advance. */}
+          {/* the strip scrolls sideways, which also clips it vertically: the bottom
+              padding (given back by -mb) is room for the active tab's shadow, or
+              it ends in a hard grey line */}
           <div
             ref={stripRef}
-            className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-[#f1f1f1] p-1 shadow-[inset_0_1px_2px_rgba(17,17,17,0.06)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-md:-mx-4 max-md:w-[calc(100%+2rem)] max-md:max-w-none max-md:snap-x max-md:snap-proximity max-md:gap-2 max-md:rounded-none max-md:bg-transparent max-md:px-[30vw] max-md:py-3 max-md:shadow-none max-md:[mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent)]"
+            className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-[#f1f1f1] p-1 shadow-[inset_0_1px_2px_rgba(17,17,17,0.06)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-md:-mx-4 max-md:w-[calc(100%+2rem)] max-md:max-w-none max-md:snap-x max-md:snap-proximity max-md:gap-2 max-md:rounded-none max-md:bg-transparent max-md:-mb-6 max-md:px-[30vw] max-md:pb-9 max-md:pt-3 max-md:shadow-none max-md:[mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent)]"
           >
             {USE_CASES.map((useCase, index) => {
               const isActive = index === active.tab
@@ -254,7 +257,7 @@ export function UseCasesSection() {
         >
           {/* trade picker, only on a tab that holds several stories */}
           {USE_CASES[active.tab].stories.length > 1 && (
-            <div className="-mx-1 mb-5 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="-mx-1 mb-2 flex gap-2 overflow-x-auto px-1 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {USE_CASES[active.tab].stories.map((story, i) => {
                 const slideIndex = TAB_START[active.tab] + i
                 const isOn = slideIndex === activeIndex

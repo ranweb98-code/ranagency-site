@@ -175,8 +175,9 @@ export function SnapCarousel({
         style={{ "--slide": slideWidth } as React.CSSProperties}
         className={cn(
           // phone: a snapping row that bleeds to the screen edges. The vertical
-          // padding is for the card shadows, which overflow-x would clip.
-          "max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-3 max-md:overflow-x-auto max-md:overscroll-x-contain max-md:px-[calc((100vw-var(--slide))/2)] max-md:pb-12 max-md:pt-3 max-md:-mb-8 max-md:-mt-3 max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden",
+          // padding is for the card shadows (the dark ones reach ~60px below),
+          // which overflow-x would otherwise clip into a hard line.
+          "max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-3 max-md:overflow-x-auto max-md:overscroll-x-contain max-md:px-[calc((100vw-var(--slide))/2)] max-md:pb-16 max-md:pt-3 max-md:-mb-12 max-md:-mt-3 max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden",
           bleed,
           className,
         )}
