@@ -159,10 +159,10 @@ function Lineup({
           <motion.li
             key={agent.id}
             className="group/figure relative w-[min(52vw,300px)] shrink-0 snap-center md:w-[clamp(210px,23vw,310px)] [&:not(:first-child)]:-ms-14 md:[&:not(:first-child)]:-ms-28"
-            initial={reduced ? false : { opacity: 0, y: 56, scale: 0.94 }}
+            initial={{ opacity: 0, y: 56, scale: 0.94 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ ...SPRING, delay: i * 0.07 }}
+            transition={reduced ? { duration: 0 } : { ...SPRING, delay: i * 0.07 }}
             whileHover={reduced ? undefined : { y: -8 }}
             style={{ zIndex: agents.length - i }}
           >

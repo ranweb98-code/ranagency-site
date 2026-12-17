@@ -1,5 +1,6 @@
 import { CalendarCheck, Phone, Sparkles } from "lucide-react"
 
+import { FallingTiles } from "@/components/site/falling-tiles"
 import { Heading, Tag } from "@/components/site/kit"
 import { PillLink } from "@/components/site/pill-link"
 
@@ -21,6 +22,7 @@ function HeadlinePill() {
   return (
     <span
       aria-hidden
+      data-fall-origin
       className="mx-[0.14em] inline-flex h-[0.84em] w-[1.9em] -translate-y-[0.03em] items-center justify-center gap-[0.07em] rounded-full bg-gradient-to-b from-ran-brand-hi via-ran-brand to-ran-brand-lo align-middle shadow-[0_0.3em_0.6em_-0.25em_rgba(185,42,10,0.75),inset_0_0.04em_0_rgba(255,255,255,0.45)]"
     >
       <span className="flex size-[0.5em] -rotate-12 items-center justify-center rounded-[0.15em] bg-white shadow-[0_0.1em_0.2em_rgba(0,0,0,0.18)]">
@@ -84,10 +86,14 @@ export function HeroSection() {
           </p>
         </div>
 
+        {/* Tiles spill out of the headline pill and land on the floor or the notch. */}
+        <FallingTiles />
+
         {/* The notch: a tab in the canvas colour that bites into the card. */}
         <a
           href="#hear"
-          className="absolute bottom-0 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2.5 rounded-t-[1.6rem] bg-ran-canvas px-7 pb-3 pt-3.5 text-[13px] font-medium text-ran-text-on-light-muted transition-colors hover:text-ran-text-on-light"
+          data-fall-solid
+          className="absolute bottom-0 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2.5 rounded-t-[1.6rem] bg-ran-canvas px-7 pb-3 pt-3.5 text-[13px] font-medium text-ran-text-on-light-muted transition-colors hover:text-ran-text-on-light"
         >
           גללו להמשך
           <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-ran-brand" />
