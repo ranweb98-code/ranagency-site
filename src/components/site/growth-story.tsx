@@ -23,11 +23,10 @@ const HEIGHTS = Array.from({ length: BARS }, (_, i) =>
   Math.round((0.14 + 0.86 * Math.pow((i + 1) / BARS, 1.6)) * 100),
 )
 
-// How the card's scroll progress is shared out: the counter and bars run
-// first, then the benefits light up one by one as they arrive on screen.
-const COUNT_END = 0.46
-const LIT_FROM = 0.6
-const LIT_STEP = 0.1
+// The pin's scroll, shared out: the sum counts for the first 86 percent and the
+// last bit holds the finished number before the page moves on. The four
+// benefits take a quarter each, one at a time.
+const COUNT_END = 0.86
 
 function useMonths() {
   return useMemo(() => {
@@ -39,116 +38,135 @@ function useMonths() {
   }, [])
 }
 
-/* The phone version of the growth section. The desktop one pins the page for
- * a long scroll; on a phone that pin was easy to scroll straight past and cost
- * about two screens. This one is a single dark card that plays as it crosses
- * the screen: the counter counts up, the bars rise one by one, and the four
- * benefits switch on in turn. Nothing is pinned, so it works the same on every
- * phone and the page stays short.
+/* The phone version of the growth section: the page holds still on one small
+ * card while you scroll, the sum counts up and the bars rise, and the page only
+ * moves on once the sum has reached its end. One benefit at a time takes the
+ * lower half of the card, in big type. The card is short on purpose, so the
+ * grey canvas stays visible above and below it.
+ *
+ * The pin is a plain `position: sticky` inside a tall wrapper (no ancestor
+ * clips it), with the card centred in `100svh` so it does not jump when the
+ * phone's address bar slides away. With reduced motion the pin is off and the
+ * benefits sit in a normal list under the finished number.
  */
 export function GrowthStory({ className }: { className?: string }) {
-  const cardRef = useRef<HTMLDivElement>(null)
+  const pinRef = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
   const months = useMonths()
-  const { scrollYProgress } = useScroll({ target: cardRef, offset: ["start 88%", "end 64%"] })
+  const { scrollYProgress } = useScroll({ target: pinRef, offset: ["start start", "end end"] })
 
   const count = useTransform(scrollYProgress, (p) => (reduced ? 1 : clamp01(p / COUNT_END)))
   const amount = useTransform(count, formatAmount)
   const month = useTransform(count, (v) => months[Math.round(v * (BARS - 1))] ?? months[0])
 
-  const [lit, setLit] = useState(0)
+  const [active, setActive] = useState(0)
   useMotionValueEvent(scrollYProgress, "change", (p) => {
-    setLit(BENEFITS.filter((_, i) => p >= LIT_FROM + i * LIT_STEP).length)
+    setActive(Math.min(BENEFITS.length - 1, Math.max(0, Math.floor(p * BENEFITS.length))))
   })
-  const litCount = reduced ? BENEFITS.length : lit
 
   return (
     <div className={className}>
-      <Reveal className="mb-6 px-1">
+      <Reveal className="mb-5 px-1">
         <Tag>מה קורה כשעובדים איתנו</Tag>
         <Heading lead="בונים אוטומציות" faded="שמגדילות את העסק שלכם" size="h3" className="mt-4" />
       </Reveal>
 
-      <div ref={cardRef} className="n-card-dark relative overflow-hidden px-5 pb-6 pt-6">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -top-28 start-[-3rem] size-72 rounded-full bg-ran-brand/30 blur-3xl"
-        />
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -bottom-32 end-[-4rem] size-72 rounded-full bg-ran-brand/15 blur-3xl"
-        />
+      <div ref={pinRef} className="relative h-[220vh] motion-reduce:h-auto">
+        <div className="sticky top-0 flex h-[100svh] items-center pb-6 pt-[5.5rem] motion-reduce:static motion-reduce:h-auto motion-reduce:py-0">
+          <div className="n-card-dark relative w-full overflow-hidden px-5 pb-6 pt-5">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -top-24 start-[-3rem] size-64 rounded-full bg-ran-brand/30 blur-3xl"
+            />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -bottom-28 end-[-4rem] size-64 rounded-full bg-ran-brand/15 blur-3xl"
+            />
 
-        <div className="relative">
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-[12px] font-semibold tracking-[0.14em] text-white/55">החיסכון שלך</p>
-            <motion.p
-              dir="ltr"
-              className="whitespace-nowrap rounded-full bg-white/10 px-3 py-1 text-[12px] font-medium tabular-nums text-white/85 ring-1 ring-white/10"
-            >
-              {month}
-            </motion.p>
-          </div>
-
-          <div dir="ltr" className="mt-3 flex items-baseline gap-2">
-            <span className="text-[1.6rem] font-semibold text-ran-brand-hi">₪</span>
-            <motion.p
-              className="whitespace-nowrap bg-gradient-to-b from-white to-white/60 bg-clip-text font-medium tabular-nums leading-none tracking-[-0.04em] text-transparent"
-              style={{ fontSize: "clamp(3.1rem, 17vw, 4.4rem)" }}
-            >
-              {amount}
-            </motion.p>
-          </div>
-
-          <div dir="ltr" className="mt-7 flex h-[128px] items-end gap-[5px]">
-            {HEIGHTS.map((height, index) => (
-              <Bar key={index} count={count} index={index} height={height} />
-            ))}
-          </div>
-          <div dir="ltr" className="mt-2.5 flex justify-between text-[11px] font-medium tabular-nums text-white/35">
-            <span>{months[0]}</span>
-            <span>{months[BARS - 1]}</span>
-          </div>
-          <p className="mt-4 text-[11.5px] text-white/35">להמחשה בלבד, לא נתון אמיתי של לקוח.</p>
-        </div>
-
-        <ul className="relative mt-7 flex flex-col gap-5 border-t border-white/10 pt-7">
-          {BENEFITS.map((benefit, index) => {
-            const Icon = benefit.icon
-            const on = index < litCount
-            return (
-              <li
-                key={benefit.title}
-                className={cn(
-                  "flex items-start gap-3.5 transition-[opacity,translate] duration-500 motion-reduce:transition-none",
-                  on ? "translate-y-0 opacity-100" : "translate-y-1.5 opacity-35",
-                )}
-              >
-                <span
-                  className={cn(
-                    "flex size-11 shrink-0 items-center justify-center rounded-2xl transition-[background-color,box-shadow,color] duration-500 motion-reduce:transition-none",
-                    on
-                      ? "bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_0_0_5px_rgba(242,73,28,0.14),0_12px_22px_-8px_rgba(242,73,28,0.9)]"
-                      : "bg-white/[0.07] text-white/45",
-                  )}
+            <div className="relative">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-[13px] font-semibold text-white/60">החיסכון שלך · להמחשה בלבד</p>
+                <motion.p
+                  dir="ltr"
+                  className="whitespace-nowrap rounded-full bg-white/10 px-3 py-1 text-[13px] font-medium tabular-nums text-white/90 ring-1 ring-white/10"
                 >
-                  <Icon className="size-5" aria-hidden />
-                </span>
-                <div className="min-w-0 pt-0.5">
-                  <p className="text-[16.5px] font-medium leading-snug tracking-[-0.01em] text-white">{benefit.title}</p>
-                  <p className="mt-1 text-[13.5px] leading-[1.65] text-white/60">{benefit.description}</p>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
+                  {month}
+                </motion.p>
+              </div>
 
-        <div className="relative mt-8">
-          <PillLink href="#contact" variant="brand" arrow className="w-full">
-            קבעו ייעוץ חינם
-          </PillLink>
+              <div dir="ltr" className="mt-2 flex items-baseline gap-2">
+                <span className="text-[1.9rem] font-semibold text-ran-brand-hi">₪</span>
+                <motion.p
+                  className="whitespace-nowrap bg-gradient-to-b from-white to-white/65 bg-clip-text font-medium tabular-nums leading-none tracking-[-0.04em] text-transparent"
+                  style={{ fontSize: "clamp(3.6rem, 21vw, 5.2rem)" }}
+                >
+                  {amount}
+                </motion.p>
+              </div>
+
+              <div dir="ltr" className="mt-5 flex h-[76px] items-end gap-[5px]">
+                {HEIGHTS.map((height, index) => (
+                  <Bar key={index} count={count} index={index} height={height} />
+                ))}
+              </div>
+              <div dir="ltr" className="mt-2 flex justify-between text-[12px] font-medium tabular-nums text-white/40">
+                <span>{months[0]}</span>
+                <span>{months[BARS - 1]}</span>
+              </div>
+            </div>
+
+            <div className="relative mt-5 border-t border-white/10 pt-5">
+              {/* four short ticks: which benefit is on, out of four */}
+              <div className="mb-4 flex items-center gap-1.5 motion-reduce:hidden" aria-hidden>
+                {BENEFITS.map((benefit, index) => (
+                  <span
+                    key={benefit.title}
+                    className={cn(
+                      "h-1.5 rounded-full transition-[width,background-color] duration-300",
+                      index === active ? "w-8 bg-ran-brand" : "w-1.5 bg-white/25",
+                    )}
+                  />
+                ))}
+              </div>
+
+              {/* one benefit at a time, stacked in one cell so the card never
+                  changes height; with reduced motion they become a plain list */}
+              <ul className="grid gap-5 [&>*]:[grid-area:1/1] motion-reduce:[&>*]:[grid-area:auto]">
+                {BENEFITS.map((benefit, index) => {
+                  const Icon = benefit.icon
+                  const on = index === active
+                  return (
+                    <li
+                      key={benefit.title}
+                      aria-hidden={!on}
+                      className={cn(
+                        "flex items-start gap-4 transition-[opacity,translate] duration-500 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none",
+                        on ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0",
+                      )}
+                    >
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_0_0_5px_rgba(242,73,28,0.14),0_12px_22px_-8px_rgba(242,73,28,0.9)]">
+                        <Icon className="size-6" aria-hidden />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-[21px] font-medium leading-snug tracking-[-0.015em] text-white">
+                          {benefit.title}
+                        </p>
+                        <p className="mt-1.5 text-[16px] leading-[1.6] text-white/75">{benefit.description}</p>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
+
+      <Reveal className="mt-5 flex justify-center">
+        <PillLink href="#contact" variant="dark" arrow>
+          קבעו ייעוץ חינם
+        </PillLink>
+      </Reveal>
     </div>
   )
 }

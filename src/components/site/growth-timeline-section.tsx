@@ -42,9 +42,9 @@ export function GrowthTimelineSection() {
     // pinned panel below (an ancestor with overflow other than visible
     // constrains the sticky containing block). Inner elements clip themselves.
     <section className="relative">
-      {/* phone: no pin. A dark story card whose counter, bars and benefit list
-          follow the card's own position on screen (see growth-story.tsx). */}
-      <GrowthStory className="md:hidden" />
+      {/* phone: a short pin on one small dark card; the page holds while the sum
+          counts up (see growth-story.tsx). */}
+      <GrowthStory className="px-3 md:hidden" />
 
       {/* md and up: the pinned chart beside the benefits */}
       <div ref={pinRef} className="relative hidden h-[280vh] md:block">
