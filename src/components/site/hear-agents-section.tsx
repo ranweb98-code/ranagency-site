@@ -129,96 +129,111 @@ function Lineup({
 
   return (
     <motion.div
-      className="relative flex min-h-[26rem] items-center justify-center md:min-h-[34rem]"
+      className="relative"
       animate={{ opacity: hidden ? 0 : 1 }}
       transition={{ duration: hidden ? 0.25 : 0.4, delay: hidden ? 0 : 0.15 }}
       style={{ pointerEvents: hidden ? "none" : "auto" }}
       aria-hidden={hidden}
     >
-      {/* a wide soft glow the characters stand in */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[56%] h-[78%] w-[min(92%,860px)] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(242,73,28,0.13),rgba(242,73,28,0.04)_55%,transparent)]"
-      />
-      {overflow && (
-        <button
-          type="button"
-          onClick={() => nudge(1)}
-          aria-label="הבא"
-          className="absolute end-0 top-1/2 z-30 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ran-text-on-light shadow-[var(--shadow-card)] md:flex"
-        >
-          <ChevronLeft className="size-5" aria-hidden />
-        </button>
-      )}
-      <ul
-        ref={row}
-        className="relative flex w-max max-w-full snap-x items-end overflow-x-auto px-4 pb-2 pt-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        aria-label="הסוכנים"
-      >
-        {agents.map((agent, i) => (
-          <motion.li
-            key={agent.id}
-            className="group/figure relative w-[min(52vw,300px)] shrink-0 snap-center md:w-[clamp(210px,23vw,310px)] [&:not(:first-child)]:-ms-14 md:[&:not(:first-child)]:-ms-28"
-            initial={{ opacity: 0, y: 56, scale: 0.94 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={reduced ? { duration: 0 } : { ...SPRING, delay: i * 0.07 }}
-            whileHover={reduced ? undefined : { y: -8 }}
-            style={{ zIndex: agents.length - i }}
+      <div className="relative flex min-h-[24rem] items-center justify-center md:min-h-[31rem]">
+        {/* a wide soft glow the characters stand in */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-[56%] h-[78%] w-[min(92%,860px)] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(242,73,28,0.13),rgba(242,73,28,0.04)_55%,transparent)]"
+        />
+        {overflow && (
+          <button
+            type="button"
+            onClick={() => nudge(1)}
+            aria-label="הבא"
+            className="absolute end-0 top-1/2 z-30 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ran-text-on-light shadow-[var(--shadow-card)] md:flex"
           >
-            {/* "meet me" pill that rises over the head on hover or focus */}
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center opacity-0 transition-all duration-300 group-focus-within/figure:-translate-y-1 group-focus-within/figure:opacity-100 group-hover/figure:-translate-y-1 group-hover/figure:opacity-100"
+            <ChevronLeft className="size-5" aria-hidden />
+          </button>
+        )}
+        <ul
+          ref={row}
+          className="relative -mb-8 flex w-max max-w-full snap-x items-end overflow-x-auto px-4 pb-10 pt-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          aria-label="הסוכנים"
+        >
+          {agents.map((agent, i) => (
+            <motion.li
+              key={agent.id}
+              className="group/figure relative w-[min(52vw,300px)] shrink-0 snap-center md:w-[clamp(210px,23vw,310px)] [&:not(:first-child)]:-ms-14 md:[&:not(:first-child)]:-ms-28"
+              initial={{ opacity: 0, y: 56, scale: 0.94 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={reduced ? { duration: 0 } : { ...SPRING, delay: i * 0.07 }}
+              whileHover={reduced ? undefined : { y: -8 }}
+              style={{ zIndex: agents.length - i }}
             >
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111] px-3.5 py-2 text-[12px] font-semibold text-white shadow-[0_12px_24px_-10px_rgba(0,0,0,0.6)]">
-                <Headphones className="size-3.5 text-ran-brand-hi" />
-                שמעו אותי
-              </span>
-            </span>
-            <motion.div layoutId={`fig-${agent.id}`} transition={MORPH} className="relative aspect-[3/4] w-full">
-              {/* soft floor shadow so the line-up stands on something */}
+              {/* "meet me" pill that rises over the head on hover or focus */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-x-[18%] bottom-[1.5%] h-5 rounded-[50%] bg-black/[0.16] blur-md"
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element -- fixed-ratio cut-out, no srcset needed */}
-              <img
-                src={agent.cutout}
-                alt=""
-                draggable={false}
-                className="pointer-events-none absolute inset-0 h-full w-full object-contain"
-              />
-              {/* hit area: just the figure, so overlapping neighbours stay clickable */}
-              <button
-                type="button"
-                onClick={() => onOpen(agent.id)}
-                aria-label={`${agent.title}. לחצו להכיר`}
-                className="absolute inset-x-[20%] inset-y-0 cursor-pointer rounded-3xl outline-none"
-              />
-            </motion.div>
-            <p className={cn("pointer-events-none mt-3 flex justify-center", i > 0 && "ps-14 md:ps-28")}>
-              <span className="inline-flex max-w-full flex-col items-center rounded-3xl bg-white px-3.5 py-1.5 text-center text-[12.5px] font-semibold leading-tight text-ran-text-on-light shadow-[0_8px_18px_-10px_rgba(17,17,17,0.35)] md:flex-row md:gap-2 md:rounded-full md:text-[13px]">
-                {agent.title}
-                <span className="text-[11.5px] font-normal text-ran-text-on-light-muted md:text-[13px]">
-                  <span className="hidden md:inline">· </span>
-                  {agent.voice}
+                className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center opacity-0 transition-all duration-300 group-focus-within/figure:-translate-y-1 group-focus-within/figure:opacity-100 group-hover/figure:-translate-y-1 group-hover/figure:opacity-100"
+              >
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111] px-3.5 py-2 text-[12px] font-semibold text-white shadow-[0_12px_24px_-10px_rgba(0,0,0,0.6)]">
+                  <Headphones className="size-3.5 text-ran-brand-hi" />
+                  שמעו אותי
                 </span>
               </span>
-            </p>
-          </motion.li>
+              <motion.div layoutId={`fig-${agent.id}`} transition={MORPH} className="relative aspect-[3/4] w-full">
+                {/* soft floor shadow so the line-up stands on something */}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-[18%] bottom-[1.5%] h-5 rounded-[50%] bg-black/[0.16] blur-md"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element -- fixed-ratio cut-out, no srcset needed */}
+                <img
+                  src={agent.cutout}
+                  alt=""
+                  draggable={false}
+                  className="pointer-events-none absolute inset-0 h-full w-full object-contain"
+                />
+                {/* hit area: just the figure, so overlapping neighbours stay clickable */}
+                <button
+                  type="button"
+                  onClick={() => onOpen(agent.id)}
+                  aria-label={`${agent.title}. לחצו להכיר`}
+                  className="absolute inset-x-[20%] inset-y-0 cursor-pointer rounded-3xl outline-none"
+                />
+              </motion.div>
+            </motion.li>
+          ))}
+        </ul>
+        {overflow && (
+          <button
+            type="button"
+            onClick={() => nudge(-1)}
+            aria-label="הקודם"
+            className="absolute start-0 top-1/2 z-30 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ran-text-on-light shadow-[var(--shadow-card)] md:flex"
+          >
+            <ChevronRight className="size-5" aria-hidden />
+          </button>
+        )}
+      </div>
+
+      {/* Names live in their own row, never inside the overlapping figures, so a
+          pill can't be squeezed, wrapped or covered by its neighbour. */}
+      <ul className="relative mt-1 flex flex-wrap items-stretch justify-center gap-2 px-2 md:gap-3">
+        {agents.map((agent) => (
+          <li key={agent.id} className="flex">
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-hidden
+              onClick={() => onOpen(agent.id)}
+              className="inline-flex cursor-pointer flex-col items-center justify-center whitespace-nowrap rounded-3xl bg-white px-4 py-2 text-center text-[12.5px] font-semibold leading-tight text-ran-text-on-light shadow-[0_8px_18px_-10px_rgba(17,17,17,0.35)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_22px_-10px_rgba(17,17,17,0.45)] md:flex-row md:gap-2 md:rounded-full md:px-5 md:text-[13.5px]"
+            >
+              {agent.title}
+              <span className="text-[11.5px] font-normal text-ran-text-on-light-muted md:text-[13px]">
+                <span className="hidden md:inline">· </span>
+                {agent.voice}
+              </span>
+            </button>
+          </li>
         ))}
       </ul>
-      {overflow && (
-        <button
-          type="button"
-          onClick={() => nudge(-1)}
-          aria-label="הקודם"
-          className="absolute start-0 top-1/2 z-30 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ran-text-on-light shadow-[var(--shadow-card)] md:flex"
-        >
-          <ChevronRight className="size-5" aria-hidden />
-        </button>
-      )}
     </motion.div>
   )
 }
@@ -1006,7 +1021,7 @@ export function HearAgentsSection() {
           )}
         </div>
 
-        <Reveal className="mt-4 md:mt-6">
+        <Reveal className="mt-6 md:mt-10">
           <div className="n-card-dark relative flex flex-col gap-5 overflow-hidden p-6 md:flex-row md:items-center md:justify-between md:gap-8 md:p-8">
             <span
               aria-hidden
