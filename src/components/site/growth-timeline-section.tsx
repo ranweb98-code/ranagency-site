@@ -4,7 +4,18 @@ import { useId, useMemo, useRef } from "react"
 import { motion, useInView, useScroll, useTransform, type MotionValue } from "motion/react"
 
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
-import { BENEFITS, MONTH_COUNT, clamp01, formatAmount } from "@/components/site/growth-data"
+import {
+  BENEFITS,
+  CHART_ACCENT,
+  CHART_H,
+  CHART_W,
+  CURVE_AREA_D,
+  CURVE_D,
+  MONTH_COUNT,
+  clamp01,
+  cubicPoint,
+  formatAmount,
+} from "@/components/site/growth-data"
 import { GrowthStory } from "@/components/site/growth-story"
 import { Heading, Tag } from "@/components/site/kit"
 import { SectionContainer } from "@/components/site/section-container"
@@ -134,28 +145,6 @@ function BenefitsDetails() {
 // keeps the whole thing on pure Motion values with no React re-renders per
 // scroll tick, matching how the rest of this file already treats scroll perf
 // as something to protect deliberately, not incidentally.
-const CHART_W = 400
-const CHART_H = 150
-const CURVE_P0 = { x: 6, y: 130 }
-const CURVE_P1 = { x: 150, y: 116 }
-const CURVE_P2 = { x: 270, y: 34 }
-const CURVE_P3 = { x: 394, y: 12 }
-const CURVE_D = `M${CURVE_P0.x},${CURVE_P0.y} C${CURVE_P1.x},${CURVE_P1.y} ${CURVE_P2.x},${CURVE_P2.y} ${CURVE_P3.x},${CURVE_P3.y}`
-const CURVE_AREA_D = `${CURVE_D} L${CURVE_P3.x},${CHART_H} L${CURVE_P0.x},${CHART_H} Z`
-const CHART_ACCENT = "#f2491c" // the site accent: one colour for emphasis everywhere
-
-function cubicPoint(t: number) {
-  const u = 1 - t
-  const b0 = u * u * u
-  const b1 = 3 * u * u * t
-  const b2 = 3 * u * t * t
-  const b3 = t * t * t
-  return {
-    x: b0 * CURVE_P0.x + b1 * CURVE_P1.x + b2 * CURVE_P2.x + b3 * CURVE_P3.x,
-    y: b0 * CURVE_P0.y + b1 * CURVE_P1.y + b2 * CURVE_P2.y + b3 * CURVE_P3.y,
-  }
-}
-
 function GrowthChart({
   progress,
   activeIndex,

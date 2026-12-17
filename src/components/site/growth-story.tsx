@@ -1,8 +1,9 @@
 "use client"
 
-import { useMemo, useRef, useState } from "react"
+import { useId, useMemo, useRef, useState } from "react"
 import {
   motion,
+  useInView,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
@@ -11,17 +12,21 @@ import {
 } from "motion/react"
 
 import { Reveal } from "@/components/motion/reveal"
-import { BENEFITS, clamp01, formatAmount } from "@/components/site/growth-data"
+import {
+  BENEFITS,
+  CHART_ACCENT,
+  CHART_H,
+  CHART_W,
+  CURVE_AREA_D,
+  CURVE_D,
+  MONTH_COUNT,
+  clamp01,
+  cubicPoint,
+  formatAmount,
+} from "@/components/site/growth-data"
 import { Heading, Tag } from "@/components/site/kit"
 import { PillLink } from "@/components/site/pill-link"
 import { cn } from "@/lib/utils"
-
-const BARS = 13
-// A curve that starts low and keeps climbing; it illustrates, it is not data.
-// Whole percents, so the server and the browser print the very same style.
-const HEIGHTS = Array.from({ length: BARS }, (_, i) =>
-  Math.round((0.14 + 0.86 * Math.pow((i + 1) / BARS, 1.6)) * 100),
-)
 
 // The pin's scroll, shared out: the sum counts for the first 86 percent and the
 // last bit holds the finished number before the page moves on. The four
@@ -31,8 +36,8 @@ const COUNT_END = 0.86
 function useMonths() {
   return useMemo(() => {
     const now = new Date()
-    return Array.from({ length: BARS }, (_, i) => {
-      const d = new Date(now.getFullYear(), now.getMonth() - (BARS - 1 - i), 1)
+    return Array.from({ length: MONTH_COUNT }, (_, i) => {
+      const d = new Date(now.getFullYear(), now.getMonth() - (MONTH_COUNT - 1 - i), 1)
       return d.toLocaleDateString("he-IL", { month: "short", year: "numeric" })
     })
   }, [])
@@ -57,7 +62,7 @@ export function GrowthStory({ className }: { className?: string }) {
 
   const count = useTransform(scrollYProgress, (p) => (reduced ? 1 : clamp01(p / COUNT_END)))
   const amount = useTransform(count, formatAmount)
-  const month = useTransform(count, (v) => months[Math.round(v * (BARS - 1))] ?? months[0])
+  const month = useTransform(count, (v) => months[Math.round(v * (MONTH_COUNT - 1))] ?? months[0])
 
   const [active, setActive] = useState(0)
   useMotionValueEvent(scrollYProgress, "change", (p) => {
@@ -104,14 +109,12 @@ export function GrowthStory({ className }: { className?: string }) {
                 </motion.p>
               </div>
 
-              <div dir="ltr" className="mt-5 flex h-[76px] items-end gap-[5px]">
-                {HEIGHTS.map((height, index) => (
-                  <Bar key={index} count={count} index={index} height={height} />
-                ))}
+              <div dir="ltr" className="mt-4">
+                <CurveChart count={count} />
               </div>
-              <div dir="ltr" className="mt-2 flex justify-between text-[12px] font-medium tabular-nums text-white/40">
+              <div dir="ltr" className="mt-1.5 flex justify-between text-[12px] font-medium tabular-nums text-white/40">
                 <span>{months[0]}</span>
-                <span>{months[BARS - 1]}</span>
+                <span>{months[MONTH_COUNT - 1]}</span>
               </div>
             </div>
 
@@ -171,19 +174,52 @@ export function GrowthStory({ className }: { className?: string }) {
   )
 }
 
-function Bar({ count, index, height }: { count: MotionValue<number>; index: number; height: number }) {
-  // Bar `index` is full once the count has passed it.
-  const reach = useTransform(count, (v) => clamp01(v * BARS - index))
+/* The line chart from before: one hand-drawn curve that draws itself in with
+ * the count, a faint area under it, and a marker riding the leading edge. The
+ * marker position is the textbook cubic point, computed from the count, so no
+ * DOM measuring happens while scrolling. */
+function CurveChart({ count }: { count: MotionValue<number> }) {
+  const clipId = useId()
+  const ref = useRef<SVGSVGElement>(null)
+  // the pulse loops forever, so freeze it while the card is off screen
+  const inView = useInView(ref, { margin: "200px" })
+  const dotX = useTransform(count, (t) => cubicPoint(t).x)
+  const dotY = useTransform(count, (t) => cubicPoint(t).y)
+  const fillWidth = useTransform(count, (t) => t * CHART_W)
+
   return (
-    <div className="relative h-full flex-1">
-      <div
-        className="absolute inset-x-0 bottom-0 rounded-[7px] bg-white/[0.07]"
-        style={{ height: `${height}%` }}
+    <svg ref={ref} viewBox={`0 0 ${CHART_W} ${CHART_H}`} className="h-auto w-full overflow-visible" aria-hidden>
+      <defs>
+        <clipPath id={clipId}>
+          <motion.rect x={0} y={0} height={CHART_H} style={{ width: fillWidth }} />
+        </clipPath>
+      </defs>
+
+      {/* area under the drawn part, revealed by the same clip as the line */}
+      <path d={CURVE_AREA_D} fill={CHART_ACCENT} opacity={0.14} clipPath={`url(#${clipId})`} />
+
+      {/* the whole path, faint, so you can see where it is going */}
+      <path d={CURVE_D} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth={2.5} strokeLinecap="round" />
+
+      <motion.path
+        d={CURVE_D}
+        fill="none"
+        stroke={CHART_ACCENT}
+        strokeWidth={3}
+        strokeLinecap="round"
+        style={{ pathLength: count }}
       />
-      <motion.div
-        className="absolute inset-x-0 bottom-0 origin-bottom rounded-[7px] bg-gradient-to-t from-ran-brand-lo via-ran-brand to-ran-brand-hi shadow-[0_-8px_20px_-8px_rgba(242,73,28,0.75)]"
-        style={{ height: `${height}%`, scaleY: reach }}
+
+      <motion.circle
+        cx={dotX}
+        cy={dotY}
+        r={9}
+        fill={CHART_ACCENT}
+        initial={{ opacity: 0.35 }}
+        animate={inView ? { r: [9, 18], opacity: [0.35, 0] } : undefined}
+        transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
       />
-    </div>
+      <motion.circle cx={dotX} cy={dotY} r={5.5} fill={CHART_ACCENT} stroke="#fff" strokeWidth={2.5} />
+    </svg>
   )
 }
