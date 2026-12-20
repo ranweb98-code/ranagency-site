@@ -1147,3 +1147,20 @@ html[data-curtain="skip"] .hero-rise {
   animation-timing-function: linear;
   animation-fill-mode: both;
 }
+
+/* Voice stage (the three example calls): the waveform bars breathe, and a
+   ticket row flashes once when the agent files a detail in it. */
+@keyframes voice-bar {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+@keyframes voice-flash {
+  0% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+.voice-flash {
+  animation: voice-flash 1.4s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice-flash { animation: none; opacity: 0; }
+}
