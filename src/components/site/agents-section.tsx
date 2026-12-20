@@ -5,6 +5,8 @@ import { AnimatePresence, motion, useInView } from "motion/react"
 import { Check, Phone, type LucideIcon } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
+import { DemoVideo } from "@/components/site/demo-video"
+import { DEMO_VIDEO } from "@/components/site/demo-video-config"
 import { Band, Heading, Tag } from "@/components/site/kit"
 import { PillLink } from "@/components/site/pill-link"
 import { useMediaQuery } from "@/hooks/use-media-query"
@@ -122,6 +124,9 @@ const PRELOADED_BEATS = 2
 
 export function AgentsSection() {
   const agent = AGENTS[0]
+  // With the founder's walkthrough switched on (demo-video-config.ts) the
+  // video takes the visual column; without it the animated phone stays.
+  const wideVideo = DEMO_VIDEO?.orientation === "landscape"
   return (
     <Band id="agents">
       <div className="n-panel-dark relative overflow-hidden px-5 py-12 md:px-14 md:py-20">
@@ -130,7 +135,12 @@ export function AgentsSection() {
           aria-hidden
           className="pointer-events-none absolute -start-24 top-1/2 size-[560px] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(242,73,28,0.34),rgba(242,73,28,0.08)_60%,transparent)]"
         />
-        <div className="relative grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-20">
+        <div
+          className={cn(
+            "relative grid items-center gap-12",
+            wideVideo ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12" : "lg:grid-cols-[1fr_auto] lg:gap-20",
+          )}
+        >
           <Reveal>
             <Tag tone="dark">סוכן קולי אחד, כל סוגי העסקים</Tag>
             <Heading tone="dark" lead="ככה זה נשמע" faded="מהצד של הלקוח" className="mt-5" />
@@ -154,7 +164,7 @@ export function AgentsSection() {
           </Reveal>
 
           <div className="flex justify-center lg:justify-end">
-            <AgentCard agent={agent} startDelay={0} />
+            {DEMO_VIDEO ? <DemoVideo video={DEMO_VIDEO} /> : <AgentCard agent={agent} startDelay={0} />}
           </div>
         </div>
       </div>
