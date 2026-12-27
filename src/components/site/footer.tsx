@@ -24,7 +24,7 @@ export function Footer() {
       <div className="n-panel-dark relative mx-auto w-full max-w-[1320px] overflow-hidden px-6 pt-12 md:px-14 md:pt-16">
         <span
           aria-hidden
-          className="pointer-events-none absolute -bottom-40 start-1/2 size-[640px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(242,73,28,0.28),transparent)]"
+          className="pointer-events-none absolute -bottom-40 start-1/2 size-[640px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(36,87,230,0.28),transparent)]"
         />
 
         <div className="relative flex flex-col gap-10 sm:flex-row sm:justify-between">

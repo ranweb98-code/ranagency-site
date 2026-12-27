@@ -2,7 +2,7 @@ import { Quote } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
 import { SnapCarousel } from "@/components/motion/snap-carousel"
-import { Heading, Tag } from "@/components/site/kit"
+import { Heading } from "@/components/site/kit"
 
 interface Testimonial {
   quote: string
@@ -48,7 +48,6 @@ export function TestimonialsSection() {
     <section id="testimonials" className="px-3 py-6 md:px-5 md:py-10">
       <div className="mx-auto w-full max-w-[1320px]">
         <Reveal className="mb-6 md:mb-10">
-          <Tag>לקוחות מספרים</Tag>
           <Heading lead="מה שהלקוחות" faded="שלנו אומרים" className="mt-5" />
         </Reveal>
 

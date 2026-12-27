@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react"
 import { AlertTriangle, ChevronRight, TrendingUp, Wand2, type LucideIcon } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
-import { Band, Heading, Tag } from "@/components/site/kit"
+import { Band, Heading } from "@/components/site/kit"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { cn } from "@/lib/utils"
 
@@ -196,7 +196,6 @@ export function UseCasesSection() {
       <div className="n-panel px-4 py-10 md:px-10 md:py-16">
         <Reveal className="mb-8 flex flex-col items-start justify-between gap-5 md:mb-12 xl:flex-row xl:items-end">
           <div>
-            <Tag tone="soft">דוגמאות שימוש</Tag>
             <Heading lead="איך זה עוזר" faded="בפועל" className="mt-5" />
           </div>
           {/* industry picker. Desktop: a capsule with a sliding black pill
@@ -319,7 +318,7 @@ export function UseCasesSection() {
                         className={cn(
                           "flex h-full flex-col gap-2 rounded-[1.4rem] p-4 md:min-h-[220px] md:gap-3 md:rounded-[1.5rem] md:p-6",
                           isResult
-                            ? "bg-gradient-to-b from-ran-brand-hi via-ran-brand to-ran-brand-lo text-white shadow-[0_26px_44px_-26px_rgba(242,73,28,0.9),inset_0_1px_0_rgba(255,255,255,0.4)]"
+                            ? "bg-gradient-to-b from-ran-brand-hi via-ran-brand to-ran-brand-lo text-white shadow-[0_26px_44px_-26px_rgba(36,87,230,0.9),inset_0_1px_0_rgba(255,255,255,0.4)]"
                             : "bg-white text-ran-text-on-light shadow-[var(--shadow-card)]"
                         )}
                       >

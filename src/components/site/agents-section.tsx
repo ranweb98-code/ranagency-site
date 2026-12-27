@@ -7,7 +7,7 @@ import { Check, Phone, type LucideIcon } from "lucide-react"
 import { Reveal } from "@/components/motion/reveal"
 import { DemoVideo } from "@/components/site/demo-video"
 import { DEMO_VIDEO } from "@/components/site/demo-video-config"
-import { Band, Heading, Tag } from "@/components/site/kit"
+import { Band, Heading } from "@/components/site/kit"
 import { PillLink } from "@/components/site/pill-link"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { cn } from "@/lib/utils"
@@ -53,7 +53,7 @@ const AGENTS: Agent[] = [
     uid: "voice",
     title: "סוכן קולי",
     subtitle: "Voice Agent",
-    accent: "#f2491c",
+    accent: "#2457e6",
     icon: Phone,
     status: "שיחה נכנסת",
     isCall: true,
@@ -133,7 +133,7 @@ export function AgentsSection() {
         {/* warm glow behind the phone */}
         <span
           aria-hidden
-          className="pointer-events-none absolute -start-24 top-1/2 size-[560px] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(242,73,28,0.34),rgba(242,73,28,0.08)_60%,transparent)]"
+          className="pointer-events-none absolute -start-24 top-1/2 size-[560px] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(36,87,230,0.34),rgba(36,87,230,0.08)_60%,transparent)]"
         />
         <div
           className={cn(
@@ -142,7 +142,6 @@ export function AgentsSection() {
           )}
         >
           <Reveal>
-            <Tag tone="dark">סוכן קולי אחד, כל סוגי העסקים</Tag>
             <Heading tone="dark" lead="ככה זה נשמע" faded="מהצד של הלקוח" className="mt-5" />
             <p className="mt-5 max-w-md text-[15px] leading-[1.75] text-white/60 md:text-[17px]">
               אותן שיחות שאתם עונים עליהן היום ידנית: מחירים, שעות, תורים, הזמנות. רק שהפעם הן נענות מיד,

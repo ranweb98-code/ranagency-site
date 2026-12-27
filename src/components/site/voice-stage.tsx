@@ -136,7 +136,7 @@ export function VoiceStage() {
     >
       <span
         aria-hidden
-        className="pointer-events-none absolute -end-28 -top-28 size-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(242,73,28,0.3),rgba(242,73,28,0.07)_60%,transparent)]"
+        className="pointer-events-none absolute -end-28 -top-28 size-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,230,0.3),rgba(36,87,230,0.07)_60%,transparent)]"
       />
       <span
         aria-hidden
@@ -272,7 +272,7 @@ function CallPanel({
   return (
     <section className="flex flex-col rounded-[1.6rem] bg-white/[0.05] p-4 ring-1 ring-white/10 md:rounded-[1.9rem] md:p-6">
       <header className="flex items-center gap-3.5">
-        <span className="relative flex size-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_10px_22px_-8px_rgba(242,73,28,0.9)] md:size-12">
+        <span className="relative flex size-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_10px_22px_-8px_rgba(36,87,230,0.9)] md:size-12">
           <Phone className="size-5" aria-hidden />
           {!ended && (
             <span
@@ -388,7 +388,7 @@ function Bubble({ line, visible }: { line: Line; visible: boolean }) {
         key={pi}
         style={{ "--hd": total * WORD_MS + 250 } as CSSProperties}
         className={cn(
-          "rounded-[3px] bg-transparent bg-[linear-gradient(rgba(242,73,28,0.4),rgba(242,73,28,0.4))] bg-no-repeat text-inherit [background-position:100%_94%]",
+          "rounded-[3px] bg-transparent bg-[linear-gradient(rgba(36,87,230,0.4),rgba(36,87,230,0.4))] bg-no-repeat text-inherit [background-position:100%_94%]",
           visible
             ? "[background-size:100%_44%] transition-[background-size] duration-700 [transition-delay:calc(var(--hd)*1ms)]"
             : "[background-size:0%_44%] duration-0",

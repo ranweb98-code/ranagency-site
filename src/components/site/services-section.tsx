@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/motion/reveal"
 import { SnapCarousel } from "@/components/motion/snap-carousel"
-import { Band, Heading, Tag } from "@/components/site/kit"
+import { Band, Heading } from "@/components/site/kit"
 import { PillLink } from "@/components/site/pill-link"
 import { cn } from "@/lib/utils"
 
@@ -45,7 +45,6 @@ export function ServicesSection() {
     <Band id="services" className="py-6 md:py-10">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
-          <Tag>השירותים</Tag>
           <Heading lead="שירות מקצה לקצה," faded="לעסק שמדבר" className="mt-5" />
           <p className="mt-5 max-w-sm text-[15px] leading-[1.75] text-ran-text-on-light-muted md:text-[17px]">
             מהשיחה הראשונה של הלקוח ועד התור ביומן: הכל מחובר, הכל מתועד, ואתם רק מקבלים את התוצאה.

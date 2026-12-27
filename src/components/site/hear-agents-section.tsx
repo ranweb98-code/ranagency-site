@@ -139,7 +139,7 @@ function Lineup({
         {/* a wide soft glow the characters stand in */}
         <span
           aria-hidden
-          className="pointer-events-none absolute left-1/2 top-[56%] h-[78%] w-[min(92%,860px)] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(242,73,28,0.13),rgba(242,73,28,0.04)_55%,transparent)]"
+          className="pointer-events-none absolute left-1/2 top-[56%] h-[78%] w-[min(92%,860px)] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(36,87,230,0.13),rgba(36,87,230,0.04)_55%,transparent)]"
         />
         {overflow && (
           <button
@@ -430,7 +430,7 @@ function Portrait({
       {/* breathing brand glow */}
       <motion.span
         aria-hidden
-        className="absolute left-1/2 top-[44%] size-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(242,73,28,0.2),rgba(242,73,28,0.06)_60%,transparent)]"
+        className="absolute left-1/2 top-[44%] size-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(36,87,230,0.2),rgba(36,87,230,0.06)_60%,transparent)]"
         animate={reduced ? undefined : { scale: [1, 1.08, 1], opacity: [0.85, 1, 0.85] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -663,7 +663,7 @@ function CallCard({
               initial={reduced ? false : { opacity: 0, scale: 0.85, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 380, damping: 22 }}
-              className="inline-flex items-center gap-2 rounded-full bg-ran-brand px-3.5 py-2 text-[13px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(242,73,28,0.9)]"
+              className="inline-flex items-center gap-2 rounded-full bg-ran-brand px-3.5 py-2 text-[13px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(36,87,230,0.9)]"
             >
               <Check className="size-4" strokeWidth={3} aria-hidden />
               {agent.outcome}
@@ -983,10 +983,6 @@ export function HearAgentsSection() {
     <Band id="hear" className="pt-3 md:pt-4">
       <div className="n-panel overflow-hidden px-3 pb-6 pt-10 md:px-8 md:pb-10 md:pt-16">
         <Reveal className="mx-auto mb-6 max-w-2xl text-center md:mb-8">
-          <Tag tone="soft">
-            <Headphones className="size-3.5 text-ran-brand" aria-hidden />
-            שמעו אותם
-          </Tag>
           <Heading lead="הכירו את הסוכנים," faded="קול אחד לכל עסק" className="mt-5" />
           {!open && (
             <p className="mx-auto mt-4 max-w-md text-[15px] leading-[1.7] text-ran-text-on-light-muted md:text-[17px]">
@@ -1025,10 +1021,10 @@ export function HearAgentsSection() {
           <div className="n-card-dark relative flex flex-col gap-5 overflow-hidden p-6 md:flex-row md:items-center md:justify-between md:gap-8 md:p-8">
             <span
               aria-hidden
-              className="pointer-events-none absolute -start-16 -top-24 size-72 rounded-full bg-[radial-gradient(closest-side,rgba(242,73,28,0.5),transparent)]"
+              className="pointer-events-none absolute -start-16 -top-24 size-72 rounded-full bg-[radial-gradient(closest-side,rgba(36,87,230,0.5),transparent)]"
             />
             <div className="relative flex items-start gap-4 md:items-center md:gap-5">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-ran-brand-hi to-ran-brand shadow-[0_12px_24px_-12px_rgba(242,73,28,0.9),inset_0_1px_0_rgba(255,255,255,0.4)]">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-ran-brand-hi to-ran-brand shadow-[0_12px_24px_-12px_rgba(36,87,230,0.9),inset_0_1px_0_rgba(255,255,255,0.4)]">
                 <Mic className="size-5 text-white" aria-hidden />
               </span>
               <div>

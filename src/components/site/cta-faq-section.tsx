@@ -6,7 +6,7 @@ import { useState } from "react"
 
 import { Reveal } from "@/components/motion/reveal"
 import { ConsultationCard } from "@/components/site/consultation-card"
-import { Band, Heading, Tag } from "@/components/site/kit"
+import { Band, Heading } from "@/components/site/kit"
 
 interface FaqItem {
   question: string
@@ -76,7 +76,6 @@ export function CtaFaqSection() {
         {/* FAQ accordion */}
         <Reveal delay={0.08} className="h-full">
           <div className="n-panel flex h-full flex-col p-5 md:p-8">
-            <Tag tone="soft" className="self-start">שאלות נפוצות</Tag>
             <Heading lead="עוד לא בטוח?" faded="נענה לך" size="h3" className="mt-4" />
             <div className="mt-6 flex flex-col gap-2">
               {FAQ_ITEMS.map((item, index) => {

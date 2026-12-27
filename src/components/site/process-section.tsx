@@ -1,5 +1,5 @@
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
-import { Band, Heading, Tag } from "@/components/site/kit"
+import { Band, Heading } from "@/components/site/kit"
 import { PROCESS_STEPS as STEPS } from "@/components/site/process-steps"
 import { ProcessTimeline } from "@/components/site/process-timeline"
 import { cn } from "@/lib/utils"
@@ -8,7 +8,6 @@ export function ProcessSection() {
   return (
     <Band id="process" className="py-6 md:py-10">
       <Reveal className="mb-8 md:mb-12">
-        <Tag>תהליך העבודה</Tag>
         <Heading lead="מהשיחה הראשונה" faded="ועד ההשקה" className="mt-5" />
       </Reveal>
 
@@ -32,7 +31,7 @@ export function ProcessSection() {
                     className={cn(
                       "flex size-11 items-center justify-center rounded-2xl",
                       last
-                        ? "bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_10px_20px_-10px_rgba(242,73,28,0.9)]"
+                        ? "bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_10px_20px_-10px_rgba(36,87,230,0.9)]"
                         : "bg-black/[0.05] text-ran-text-on-light",
                     )}
                   >

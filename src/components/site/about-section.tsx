@@ -10,7 +10,6 @@ export function AboutSection() {
   return (
     <Band id="about" className="pt-10 md:pt-16">
       <Reveal className="mb-8 md:mb-12">
-        <Tag>למה נפוץ&apos;</Tag>
         <Heading lead="סוכן שנשמע אנושי," faded="בנוי לעסק שלכם" className="mt-5" />
       </Reveal>
 
