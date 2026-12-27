@@ -208,13 +208,13 @@
    weight, size, letter-spacing or a rule instead. */
 :root {
   --surface-base: #ffffff;
-  --surface-subtle: #f5f5f4;
+  --surface-subtle: #f4f6fb;
   --surface-raised: #ffffff;
-  --surface-contrast: #111111;
-  --surface-contrast-raised: #1c1c1c;
-  --text-strong: #111111;
-  --text-muted: #6f6f6f;
-  --border-subtle: rgba(17, 17, 17, 0.12);
+  --surface-contrast: #0b1533;
+  --surface-contrast-raised: #14224a;
+  --text-strong: #0b1533;
+  --text-muted: #566079;
+  --border-subtle: rgba(11, 21, 51, 0.12);
   --accent: #111111;
   --accent-light: #3d3d3d;
   --accent-warm: #111111;
@@ -223,17 +223,15 @@
      white and black cards sit on, and ONE chromatic accent, a red-orange used
      for dots, highlights and the glossy hero object. `--accent` above stays
      near-black on purpose: shadcn's hover/ghost states and the CRM read it. */
-  --canvas: #ebebeb;
-  --brand: #f2491c;
-  --brand-hi: #ff7a45;
-  --brand-lo: #b92a0a;
+  --canvas: #f4f6fb;
+  --brand: #2457e6;
+  --brand-hi: #5b86ff;
+  --brand-lo: #1b3fb3;
   --shadow-card:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 26px 48px -30px rgba(17, 17, 17, 0.24),
-    0 3px 10px -4px rgba(17, 17, 17, 0.07);
+    0 1px 2px rgba(11, 21, 51, 0.04),
+    0 14px 32px -22px rgba(11, 21, 51, 0.2);
   --shadow-dark:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 30px 60px -30px rgba(0, 0, 0, 0.55);
+    0 28px 56px -32px rgba(11, 21, 51, 0.55);
 }
 
 /* Paint the page surface itself, so sections that don't set their own
@@ -916,51 +914,49 @@ html[data-curtain="skip"] .hero-rise {
   .n-panel-soft,
   .n-panel-dark {
     position: relative;
-    border-radius: 2rem;
+    border-radius: 1.25rem;
   }
   .n-panel {
     background: #fff;
+    border: 1px solid rgba(11, 21, 51, 0.08);
     box-shadow: var(--shadow-card);
   }
   .n-panel-soft {
-    background: #f5f5f5;
-    box-shadow: var(--shadow-card);
+    background: #eef2fa;
+    border: 1px solid rgba(11, 21, 51, 0.06);
   }
   .n-panel-dark {
-    color: #f7f7f6;
-    background:
-      radial-gradient(110% 70% at 85% 0%, #2a2a2a 0%, rgba(42, 42, 42, 0) 60%),
-      linear-gradient(165deg, #1a1a1a 0%, #0c0c0c 100%);
+    color: #f4f6fb;
+    background: linear-gradient(180deg, #0f1c44 0%, #0b1533 100%);
     box-shadow: var(--shadow-dark);
   }
   .n-card {
     background: #fff;
-    border-radius: 1.75rem;
+    border: 1px solid rgba(11, 21, 51, 0.08);
+    border-radius: 1rem;
     box-shadow: var(--shadow-card);
   }
   .n-card-soft {
-    background: #f4f4f4;
-    border-radius: 1.75rem;
-    box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(17, 17, 17, 0.05);
+    background: #eef2fa;
+    border: 1px solid rgba(11, 21, 51, 0.05);
+    border-radius: 1rem;
   }
   .n-card-dark {
-    color: #f7f7f6;
-    border-radius: 1.75rem;
-    background:
-      radial-gradient(90% 60% at 80% 0%, #2c2c2c 0%, rgba(44, 44, 44, 0) 70%),
-      linear-gradient(165deg, #1b1b1b 0%, #0e0e0e 100%);
+    color: #f4f6fb;
+    border-radius: 1rem;
+    background: linear-gradient(180deg, #112050 0%, #0b1533 100%);
     box-shadow: var(--shadow-dark);
   }
   @media (min-width: 768px) {
     .n-panel,
     .n-panel-soft,
     .n-panel-dark {
-      border-radius: 2.75rem;
+      border-radius: 1.5rem;
     }
     .n-card,
     .n-card-soft,
     .n-card-dark {
-      border-radius: 2rem;
+      border-radius: 1.125rem;
     }
   }
 }
@@ -968,18 +964,10 @@ html[data-curtain="skip"] .hero-rise {
 /* Fading second line of a heading: the lead line is solid ink, the rest
    dissolves downward, as in the reference. */
 .n-fade {
-  background-image: linear-gradient(to bottom, rgba(17, 17, 17, 0.36), rgba(17, 17, 17, 0.07));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  color: #8a93ab;
 }
 .n-fade-dark {
-  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.08));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  color: rgba(244, 246, 251, 0.55);
 }
 
 /* Glossy hero scene: a thick red-orange ring (a crescent, because the hole is

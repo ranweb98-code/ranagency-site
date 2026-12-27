@@ -24,7 +24,7 @@ import {
   cubicPoint,
   formatAmount,
 } from "@/components/site/growth-data"
-import { Heading, Tag } from "@/components/site/kit"
+import { Heading } from "@/components/site/kit"
 import { PillLink } from "@/components/site/pill-link"
 import { cn } from "@/lib/utils"
 
@@ -72,7 +72,6 @@ export function GrowthStory({ className }: { className?: string }) {
   return (
     <div className={className}>
       <Reveal className="mb-5 px-1">
-        <Tag>מה קורה כשעובדים איתנו</Tag>
         <Heading lead="בונים אוטומציות" faded="שמגדילות את העסק שלכם" size="h3" className="mt-4" />
       </Reveal>
 
@@ -147,7 +146,7 @@ export function GrowthStory({ className }: { className?: string }) {
                         on ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0",
                       )}
                     >
-                      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_0_0_5px_rgba(242,73,28,0.14),0_12px_22px_-8px_rgba(242,73,28,0.9)]">
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_0_0_5px_rgba(36,87,230,0.14),0_12px_22px_-8px_rgba(36,87,230,0.9)]">
                         <Icon className="size-6" aria-hidden />
                       </span>
                       <div className="min-w-0">

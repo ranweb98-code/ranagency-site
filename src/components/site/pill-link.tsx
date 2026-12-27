@@ -6,11 +6,11 @@ import { ArrowUpLeft } from "lucide-react"
 import { cn, handleGlareMove } from "@/lib/utils"
 
 const VARIANTS = {
-  dark: "cta-glow bg-[#111] text-white shadow-[0_14px_26px_-14px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.14)] hover:bg-[#1c1c1c]",
+  dark: "cta-glow bg-ran-brand text-white shadow-[0_10px_22px_-12px_rgba(36,87,230,0.7)] hover:bg-ran-brand-lo",
   light:
-    "bg-white text-ran-text-on-light shadow-[0_10px_22px_-14px_rgba(17,17,17,0.35),inset_0_1px_0_#fff] hover:bg-[#fafafa]",
+    "bg-white text-ran-text-on-light ring-1 ring-[rgba(11,21,51,0.14)] hover:bg-[#f4f6fb]",
   brand:
-    "cta-glow bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_16px_30px_-14px_rgba(242,73,28,0.8),inset_0_1px_0_rgba(255,255,255,0.35)]",
+    "cta-glow bg-ran-brand text-white shadow-[0_10px_22px_-12px_rgba(36,87,230,0.7)] hover:bg-ran-brand-lo",
   ghost: "bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15",
 } as const
 
@@ -27,7 +27,7 @@ export function PillLink({
     <a
       onPointerMove={variant === "dark" || variant === "brand" ? handleGlareMove : undefined}
       className={cn(
-        "inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[14px] font-semibold transition-[transform,background-color] duration-200 active:scale-[0.97]",
+        "inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-[15px] font-semibold transition-[transform,background-color] duration-200 active:scale-[0.97]",
         VARIANTS[variant],
         className,
       )}

@@ -114,13 +114,13 @@ export function DottedGlobe({ className }: { className?: string }) {
       const il = project(ISRAEL.lon, ISRAEL.lat)
       if (il.z > 0.05) {
         const pulse = (time % 2200) / 2200
-        ctx.strokeStyle = `rgba(242,73,28,${(0.7 * (1 - pulse)).toFixed(3)})`
+        ctx.strokeStyle = `rgba(36,87,230,${(0.7 * (1 - pulse)).toFixed(3)})`
         ctx.lineWidth = 1.5
         ctx.beginPath()
         ctx.arc(il.x, il.y, 4 + pulse * 22, 0, Math.PI * 2)
         ctx.stroke()
-        ctx.fillStyle = "#f2491c"
-        ctx.shadowColor = "#f2491c"
+        ctx.fillStyle = "#2457e6"
+        ctx.shadowColor = "#2457e6"
         ctx.shadowBlur = 14
         ctx.beginPath()
         ctx.arc(il.x, il.y, 4.2, 0, Math.PI * 2)

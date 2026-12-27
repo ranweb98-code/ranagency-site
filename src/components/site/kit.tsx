@@ -19,13 +19,13 @@ export function Tag({
     <span
       className={cn(
         "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium leading-none",
-        tone === "light" && "bg-white text-ran-text-on-light shadow-[0_6px_16px_-8px_rgba(17,17,17,0.25),inset_0_1px_0_rgba(255,255,255,1)]",
-        tone === "soft" && "bg-[#f0f0f0] text-ran-text-on-light",
+        tone === "light" && "bg-white text-ran-text-on-light ring-1 ring-[rgba(11,21,51,0.12)]",
+        tone === "soft" && "bg-[#e8eefb] text-ran-brand-lo",
         tone === "dark" && "bg-white/10 text-white ring-1 ring-white/15",
         className,
       )}
     >
-      <span aria-hidden className="size-1.5 rounded-full bg-ran-brand shadow-[0_0_8px_var(--brand)]" />
+      <span aria-hidden className="size-1.5 rounded-full bg-ran-brand" />
       {children}
     </span>
   )
@@ -56,7 +56,7 @@ export function Heading({
   return (
     <Component
       className={cn(
-        "font-medium tracking-[-0.03em]",
+        "font-semibold tracking-[-0.025em]",
         SIZES[size],
         tone === "light" ? "text-ran-text-on-light" : "text-white",
         className,

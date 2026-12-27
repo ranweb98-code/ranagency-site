@@ -17,7 +17,7 @@ import {
   formatAmount,
 } from "@/components/site/growth-data"
 import { GrowthStory } from "@/components/site/growth-story"
-import { Heading, Tag } from "@/components/site/kit"
+import { Heading } from "@/components/site/kit"
 import { SectionContainer } from "@/components/site/section-container"
 
 function useMonthLabels(count: number) {
@@ -94,7 +94,6 @@ function BenefitsPanel() {
 function BenefitsIntro() {
   return (
     <div>
-      <Tag>מה קורה כשעובדים איתנו</Tag>
       <Heading
         lead="בונים אוטומציות שמגדילות את העסק,"
         faded="בזמן שאתם מתמקדים במה שחשוב"

@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/motion/reveal"
 import { CrmPreview, type CrmPreviewStats } from "@/components/site/crm-preview"
-import { Band, Heading, Tag } from "@/components/site/kit"
+import { Band, Heading } from "@/components/site/kit"
 import { PillLink } from "@/components/site/pill-link"
 import { dayDiff } from "@/lib/crm/format"
 import type { Metrics } from "@/lib/crm/metrics"
@@ -27,10 +27,9 @@ export async function CrmDashboardSection() {
       <div className="n-panel-dark relative overflow-hidden px-3 py-12 md:px-10 md:py-20">
         <span
           aria-hidden
-          className="pointer-events-none absolute -top-40 end-[-8rem] size-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(242,73,28,0.3),transparent)]"
+          className="pointer-events-none absolute -top-40 end-[-8rem] size-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,230,0.3),transparent)]"
         />
         <Reveal className="relative mx-auto mb-10 max-w-2xl text-center md:mb-14">
-          <Tag tone="dark">תראו את זה בפעולה</Tag>
           <Heading tone="dark" lead="כל ליד, מכל שיחה," faded="במקום אחד" className="mt-5" />
           <p className="mx-auto mt-5 max-w-xl text-[15px] leading-[1.75] text-white/60 md:text-[17px]">
             כל שיחה שהסוכן הקולי מקבל נכנסת אוטומטית לדשבורד אחד, עם סטטוס חם או קר, סיכום שיחה ומצב

@@ -1,7 +1,7 @@
 import { Check } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
-import { Band, Heading, Tag } from "@/components/site/kit"
+import { Band, Heading } from "@/components/site/kit"
 import { PillLink } from "@/components/site/pill-link"
 
 /* The one number to change when a seat goes. It is a claim about real
@@ -25,7 +25,6 @@ export function FoundingOfferSection() {
   return (
     <Band id="founding" className="py-6 md:py-10">
       <Reveal className="mb-8 md:mb-12">
-        <Tag>מחיר מייסדים</Tag>
         <Heading lead="מחיר מייסדים," faded="לעסקים הראשונים" className="mt-5" />
       </Reveal>
 
@@ -77,7 +76,7 @@ export function FoundingOfferSection() {
                 <h3 className="text-[clamp(1.6rem,1.2rem+1.4vw,2.3rem)] font-medium leading-[1.1] tracking-[-0.025em]">
                   סוכן קולי
                 </h3>
-                <span className="rounded-full bg-ran-brand px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-[0_8px_18px_-8px_rgba(242,73,28,0.9)]">
+                <span className="rounded-full bg-ran-brand px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-[0_8px_18px_-8px_rgba(36,87,230,0.9)]">
                   מחיר מייסדים
                 </span>
               </div>

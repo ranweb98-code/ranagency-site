@@ -1,78 +1,101 @@
-import { CalendarCheck, Phone, Sparkles } from "lucide-react"
+import { CalendarCheck, CheckCircle2, Phone } from "lucide-react"
 
-import { FallingTiles } from "@/components/site/falling-tiles"
-import { Heading, Tag } from "@/components/site/kit"
 import { PillLink } from "@/components/site/pill-link"
 
-/** The glossy object behind the headline: pure CSS (see `.scene` in globals.css). */
-function HeroScene() {
-  return (
-    <div className="scene" aria-hidden>
-      <span className="scene-steel" />
-      <span className="scene-orb scene-orb-a" />
-      <span className="scene-orb scene-orb-b" />
-      <span className="scene-ring" />
-      <span className="scene-sheen" />
-    </div>
-  )
-}
+/** One sample call, written for the page (not a real customer). */
+const TURNS: { who: "agent" | "caller"; text: string }[] = [
+  { who: "agent", text: "היי, מה נשמע? קור מזגנים. צריך עזרה במשהו?" },
+  { who: "caller", text: "המזגן בסלון מטפטף מים, אפשר שיבוא טכנאי?" },
+  { who: "agent", text: "בטח. באיזו עיר אתה, ואיך קוראים לך?" },
+  { who: "caller", text: "יוסי, ברמת גן." },
+  { who: "agent", text: "יש לי מקום מחר ברבע לשלוש. מתאים?" },
+]
 
-/** The red pill inside the headline, with two little app tiles tilted in it. */
-function HeadlinePill() {
+const TICKET: [string, string][] = [
+  ["שם", "יוסי"],
+  ["עיר", "רמת גן"],
+  ["תקלה", "מזגן מטפטף"],
+  ["תור", "מחר, רבע לשלוש"],
+]
+
+/** The product, running: a call on one side and the lead it created on the other. */
+function CallCard() {
   return (
-    <span
-      aria-hidden
-      data-fall-origin
-      className="mx-[0.14em] inline-flex h-[0.84em] w-[1.9em] -translate-y-[0.03em] items-center justify-center gap-[0.07em] rounded-full bg-gradient-to-b from-ran-brand-hi via-ran-brand to-ran-brand-lo align-middle shadow-[0_0.3em_0.6em_-0.25em_rgba(185,42,10,0.75),inset_0_0.04em_0_rgba(255,255,255,0.45)]"
+    <div
+      className="n-panel w-full overflow-hidden"
+      role="img"
+      aria-label="דוגמה לשיחה שהסוכן מנהל, והליד שנוצר ממנה"
     >
-      <span className="flex size-[0.5em] -rotate-12 items-center justify-center rounded-[0.15em] bg-white shadow-[0_0.1em_0.2em_rgba(0,0,0,0.18)]">
-        <Phone className="size-[0.27em] text-ran-brand" strokeWidth={2.6} />
-      </span>
-      <span className="flex size-[0.5em] rotate-[10deg] items-center justify-center rounded-[0.15em] bg-white shadow-[0_0.1em_0.2em_rgba(0,0,0,0.18)]">
-        <CalendarCheck className="size-[0.27em] text-ran-brand" strokeWidth={2.6} />
-      </span>
-    </span>
+      <div className="flex items-center justify-between border-b border-[rgba(11,21,51,0.08)] px-5 py-3.5">
+        <div className="flex items-center gap-2.5">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-ran-brand text-white">
+            <Phone className="size-4" aria-hidden />
+          </span>
+          <div className="leading-tight">
+            <p className="text-[14px] font-semibold text-ran-text-on-light">שיחה נכנסת</p>
+            <p className="text-[12px] text-ran-text-on-light-muted">הסוכן עונה</p>
+          </div>
+        </div>
+        <span className="whitespace-nowrap rounded-md bg-[#eef2fa] px-2.5 py-1 text-[12px] font-medium text-ran-text-on-light-muted">
+          דוגמה להמחשה
+        </span>
+      </div>
+
+      <div className="grid md:grid-cols-[1.25fr_1fr]">
+        <ol className="flex flex-col gap-2.5 px-5 py-5">
+          {TURNS.map((t, i) => (
+            <li
+              key={i}
+              className={
+                t.who === "agent"
+                  ? "max-w-[88%] self-start rounded-xl rounded-ss-sm bg-[#eef2fa] px-3.5 py-2.5 text-[14px] leading-[1.55] text-ran-text-on-light"
+                  : "max-w-[88%] self-end rounded-xl rounded-se-sm bg-ran-brand px-3.5 py-2.5 text-[14px] leading-[1.55] text-white"
+              }
+            >
+              {t.text}
+            </li>
+          ))}
+        </ol>
+
+        <div className="border-t border-[rgba(11,21,51,0.08)] bg-[#f7f9fd] px-5 py-5 md:border-s md:border-t-0">
+          <p className="flex items-center gap-2 text-[13px] font-semibold text-ran-text-on-light">
+            <CheckCircle2 className="size-4 text-ran-brand" aria-hidden />
+            ליד חדש נוצר
+          </p>
+          <dl className="mt-3 divide-y divide-[rgba(11,21,51,0.08)] text-[14px]">
+            {TICKET.map(([k, v]) => (
+              <div key={k} className="flex items-baseline justify-between gap-3 py-2.5">
+                <dt className="whitespace-nowrap text-ran-text-on-light-muted">{k}</dt>
+                <dd className="font-medium text-ran-text-on-light">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 flex items-center gap-2 rounded-lg bg-white px-3 py-2.5 text-[13px] text-ran-text-on-light ring-1 ring-[rgba(11,21,51,0.1)]">
+            <CalendarCheck className="size-4 shrink-0 text-ran-brand" aria-hidden />
+            התור נכנס ליומן, והליד ב-CRM
+          </p>
+        </div>
+      </div>
+    </div>
   )
 }
 
 export function HeroSection() {
   return (
-    <section className="px-3 pt-3 md:px-4 md:pt-4">
-      <div className="n-panel relative flex min-h-[calc(100svh-1.5rem)] flex-col items-center justify-center overflow-hidden px-5 pb-28 pt-32 text-center md:min-h-[min(calc(100svh-2rem),900px)] md:pt-36">
-        <HeroScene />
+    <section className="px-4 pb-10 pt-28 md:px-6 md:pb-16 md:pt-36">
+      <div className="mx-auto grid w-full max-w-[1240px] items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+        <div className="flex flex-col items-start">
+          {/* No entrance animation on the headline: it is the page's largest paint. */}
+          <h1 className="max-w-xl text-balance text-[clamp(2.4rem,1.7rem+3.2vw,4.4rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ran-text-on-light">
+            כל שיחה לעסק שלך נענית. כל ליד נשמר.
+          </h1>
 
-        <div className="relative z-10 flex flex-col items-center">
-          <p className="hero-rise [--d:0.05s]">
-            <Tag className="gap-2">
-              <Sparkles className="size-3.5 text-ran-brand" aria-hidden />
-              הסוכן הקולי של נפוץ&apos;
-            </Tag>
+          <p className="hero-rise [--d:0.15s] mt-5 max-w-lg text-[16px] leading-[1.75] text-ran-text-on-light-muted md:text-[18px]">
+            סוכן קולי בעברית עונה במקומך 24/7, מברר מה הלקוח צריך, קובע תור ביומן, ומעביר הכל לדשבורד
+            CRM אחד.
           </p>
 
-          {/* No entrance of its own: this headline is the page's largest paint,
-              and the intro curtain sweeping away is already its reveal. */}
-          <Heading
-            as="h1"
-            size="display"
-            lead={
-              <>
-                אף לקוח לא הולך לאיבוד
-                <br />
-                בטלפון
-                <HeadlinePill />
-              </>
-            }
-            className="mt-6 max-w-4xl"
-          />
-
-          <p
-            className="hero-rise [--d:0.3s] mt-6 max-w-xl text-[15px] leading-[1.7] text-ran-text-on-light-muted md:text-[17px]"
-          >
-            סוכן קולי עונה במקומכם לכל שיחה, לכל סוג עסק, מסווג כל ליד כחם או קר, וקובע תורים
-            אוטומטית. הכל זורם לדשבורד CRM אחד.
-          </p>
-
-          <div className="hero-rise [--d:0.4s] mt-9 flex flex-wrap items-center justify-center gap-3">
+          <div className="hero-rise [--d:0.25s] mt-8 flex flex-wrap items-center gap-3">
             <PillLink href="#contact" variant="dark">
               קבעו ייעוץ חינם
             </PillLink>
@@ -81,23 +104,14 @@ export function HeroSection() {
             </PillLink>
           </div>
 
-          <p className="hero-rise [--d:0.5s] mt-6 text-sm text-ran-text-on-light-muted">
-            מענה תוך שניות, 24/7, גם בשבת וגם באמצע הלילה
+          <p className="hero-rise [--d:0.35s] mt-6 text-[14px] text-ran-text-on-light-muted">
+            עובד גם בשבת וגם באמצע הלילה. בונים סוכן לכל תחום: מזגנים וחשמל, קבלנים, מסעדות ועוד.
           </p>
         </div>
 
-        {/* Tiles spill out of the headline pill and land on the floor or the notch. */}
-        <FallingTiles />
-
-        {/* The notch: a tab in the canvas colour that bites into the card. */}
-        <a
-          href="#hear"
-          data-fall-solid
-          className="absolute bottom-0 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2.5 rounded-t-[1.6rem] bg-ran-canvas px-7 pb-3 pt-3.5 text-[13px] font-medium text-ran-text-on-light-muted transition-colors hover:text-ran-text-on-light"
-        >
-          גללו להמשך
-          <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-ran-brand" />
-        </a>
+        <div className="hero-rise [--d:0.2s]">
+          <CallCard />
+        </div>
       </div>
     </section>
   )
