@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Anton, Geist_Mono, Rubik } from "next/font/google";
+import { Anton, Geist_Mono, Heebo } from "next/font/google";
 import { CurtainLoader } from "@/components/motion/curtain-loader";
 import { LenisProvider } from "@/components/motion/lenis-provider";
 import { ChatWidget } from "@/components/site/chat/chat-widget";
 import { PrivacyNotice } from "@/components/site/privacy-notice";
 import "../globals.css";
 
-const rubik = Rubik({
+const rubik = Heebo({
   variable: "--font-rubik",
   subsets: ["hebrew", "latin"],
+  weight: ["400", "500", "700", "800", "900"],
 });
 
 const geistMono = Geist_Mono({

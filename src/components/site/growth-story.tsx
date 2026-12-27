@@ -99,7 +99,7 @@ export function GrowthStory({ className }: { className?: string }) {
               </div>
 
               <div dir="ltr" className="mt-2 flex items-baseline gap-2">
-                <span className="text-[1.9rem] font-semibold text-ran-brand-hi">₪</span>
+                <span className="text-[1.9rem] font-semibold text-white/55">₪</span>
                 <motion.p
                   className="whitespace-nowrap bg-gradient-to-b from-white to-white/65 bg-clip-text font-medium tabular-nums leading-none tracking-[-0.04em] text-transparent"
                   style={{ fontSize: "clamp(3.6rem, 21vw, 5.2rem)" }}
@@ -146,7 +146,7 @@ export function GrowthStory({ className }: { className?: string }) {
                         on ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0",
                       )}
                     >
-                      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_0_0_5px_rgba(36,87,230,0.14),0_12px_22px_-8px_rgba(36,87,230,0.9)]">
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_0_0_5px_rgba(10,10,10,0.14),0_12px_22px_-8px_rgba(10,10,10,0.9)]">
                         <Icon className="size-6" aria-hidden />
                       </span>
                       <div className="min-w-0">

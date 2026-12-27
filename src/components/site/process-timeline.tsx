@@ -47,7 +47,7 @@ function Segment({
       <motion.span
         aria-hidden
         style={{ scaleY: reduced ? 1 : fill }}
-        className="absolute -bottom-[22px] start-[21px] top-[22px] w-[2px] origin-top rounded-full bg-gradient-to-b from-ran-brand-hi to-ran-brand shadow-[0_0_12px_rgba(36,87,230,0.8)]"
+        className="absolute -bottom-[22px] start-[21px] top-[22px] w-[2px] origin-top rounded-full bg-gradient-to-b from-ran-brand-hi to-ran-brand shadow-[0_0_12px_rgba(10,10,10,0.8)]"
       />
     </>
   )
@@ -104,7 +104,7 @@ export function ProcessTimeline({ className }: { className?: string }) {
                   className={cn(
                     "relative z-10 flex size-11 shrink-0 items-center justify-center rounded-full ring-4 ring-[#151515] transition-[background-color,color,box-shadow,scale] duration-500 motion-reduce:transition-none",
                     on
-                      ? "scale-100 bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_0_0_6px_rgba(36,87,230,0.16),0_12px_22px_-8px_rgba(36,87,230,0.9)]"
+                      ? "scale-100 bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_0_0_6px_rgba(10,10,10,0.16),0_12px_22px_-8px_rgba(10,10,10,0.9)]"
                       : "scale-90 bg-[#262626] text-white/45",
                   )}
                 >
@@ -125,7 +125,7 @@ export function ProcessTimeline({ className }: { className?: string }) {
                       dir="ltr"
                       className={cn(
                         "shrink-0 text-[13px] font-medium tabular-nums transition-colors duration-500",
-                        on ? "text-ran-brand-hi" : "text-white/30",
+                        on ? "text-white" : "text-white/30",
                       )}
                     >
                       {String(index + 1).padStart(2, "0")}

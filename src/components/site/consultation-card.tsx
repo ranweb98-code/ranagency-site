@@ -123,7 +123,7 @@ export function ConsultationCard() {
       style={{
         // The site accent as a warm glow rising from one corner of a white card.
         background:
-          "radial-gradient(90% 70% at 8% 100%, rgba(36,87,230,0.26) 0%, rgba(36,87,230,0.08) 40%, #fff 72%)",
+          "radial-gradient(90% 70% at 8% 100%, rgba(10,10,10,0.26) 0%, rgba(10,10,10,0.08) 40%, #fff 72%)",
       }}
     >
       {step !== "start" && step !== "done" && (
@@ -161,7 +161,7 @@ export function ConsultationCard() {
                 <Button
                   size="lg"
                   onClick={() => setStep(0)}
-                  className="mt-8 h-11 rounded-full bg-gradient-to-b from-ran-brand-hi to-ran-brand px-8 text-white shadow-[0_16px_30px_-14px_rgba(36,87,230,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] hover:opacity-95"
+                  className="mt-8 h-11 rounded-full bg-gradient-to-b from-ran-brand-hi to-ran-brand px-8 text-white shadow-[0_16px_30px_-14px_rgba(10,10,10,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] hover:opacity-95"
                 >
                   קבע ייעוץ חינם עכשיו
                 </Button>
@@ -250,7 +250,7 @@ export function ConsultationCard() {
                 type="button"
                 onClick={continueMulti}
                 disabled={selected.length === 0}
-                className="mt-5 h-11 w-full rounded-full bg-gradient-to-b from-ran-brand-hi to-ran-brand px-8 text-white shadow-[0_16px_30px_-14px_rgba(36,87,230,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] hover:opacity-95 disabled:opacity-40"
+                className="mt-5 h-11 w-full rounded-full bg-gradient-to-b from-ran-brand-hi to-ran-brand px-8 text-white shadow-[0_16px_30px_-14px_rgba(10,10,10,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] hover:opacity-95 disabled:opacity-40"
               >
                 המשך
               </Button>
@@ -349,7 +349,7 @@ export function ConsultationCard() {
               type="submit"
               size="lg"
               disabled={submitting || !consent}
-              className="mt-6 h-11 w-full rounded-full bg-gradient-to-b from-ran-brand-hi to-ran-brand px-8 text-white shadow-[0_16px_30px_-14px_rgba(36,87,230,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] hover:opacity-95 disabled:opacity-60"
+              className="mt-6 h-11 w-full rounded-full bg-gradient-to-b from-ran-brand-hi to-ran-brand px-8 text-white shadow-[0_16px_30px_-14px_rgba(10,10,10,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] hover:opacity-95 disabled:opacity-60"
             >
               {submitting ? "שולח..." : "שלח לי הצעה"}
             </Button>

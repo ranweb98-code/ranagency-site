@@ -24,7 +24,7 @@ export function AboutSection() {
             <p className="relative mt-6 max-w-md text-[clamp(1.6rem,1.2rem+1.6vw,2.4rem)] font-medium leading-[1.15] tracking-[-0.02em]">
               הטלפון נענה
               <br />
-              <span className="text-ran-brand">בכל שעה, בכל יום בשנה</span>
+              <span className="text-white/55">בכל שעה, בכל יום בשנה</span>
             </p>
             <PillLink href="#contact" variant="ghost" className="relative mt-7 py-3">
               קבעו ייעוץ חינם

@@ -31,7 +31,7 @@ export function ProcessSection() {
                     className={cn(
                       "flex size-11 items-center justify-center rounded-2xl",
                       last
-                        ? "bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_10px_20px_-10px_rgba(36,87,230,0.9)]"
+                        ? "bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_10px_20px_-10px_rgba(10,10,10,0.9)]"
                         : "bg-black/[0.05] text-ran-text-on-light",
                     )}
                   >

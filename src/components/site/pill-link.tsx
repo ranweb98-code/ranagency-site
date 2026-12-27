@@ -6,11 +6,11 @@ import { ArrowUpLeft } from "lucide-react"
 import { cn, handleGlareMove } from "@/lib/utils"
 
 const VARIANTS = {
-  dark: "cta-glow bg-ran-brand text-white shadow-[0_10px_22px_-12px_rgba(36,87,230,0.7)] hover:bg-ran-brand-lo",
+  dark: "cta-glow bg-ran-brand text-white ring-1 ring-white/25 shadow-[0_10px_22px_-12px_rgba(10,10,10,0.7)] hover:bg-[#262626]",
   light:
-    "bg-white text-ran-text-on-light ring-1 ring-[rgba(11,21,51,0.14)] hover:bg-[#f4f6fb]",
+    "bg-white text-ran-text-on-light ring-1 ring-[rgba(10,10,10,0.14)] hover:bg-[#f6f6f6]",
   brand:
-    "cta-glow bg-ran-brand text-white shadow-[0_10px_22px_-12px_rgba(36,87,230,0.7)] hover:bg-ran-brand-lo",
+    "cta-glow bg-ran-brand text-white ring-1 ring-white/25 shadow-[0_10px_22px_-12px_rgba(10,10,10,0.7)] hover:bg-[#262626]",
   ghost: "bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15",
 } as const
 

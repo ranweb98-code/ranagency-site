@@ -4,14 +4,10 @@ import { cn } from "@/lib/utils"
 // picked from the name — stable per person, varied across the list. A person's
 // own uploaded photo takes the same slot through `src`.
 const GRADIENTS = [
-  ["#ffb199", "#ff0844"],
-  ["#a1c4fd", "#c2e9fb"],
-  ["#fbc2eb", "#a6c1ee"],
-  ["#fddb92", "#d1fdff"],
-  ["#84fab0", "#8fd3f4"],
-  ["#f6d365", "#fda085"],
-  ["#c3cfe2", "#8ea6d6"],
-  ["#d4a5ff", "#7f7fd5"],
+  ["#f2f2f2", "#d4d4d4"],
+  ["#e6e6e6", "#bdbdbd"],
+  ["#dcdcdc", "#a8a8a8"],
+  ["#ececec", "#c9c9c9"],
 ] as const
 
 const SIZES = {

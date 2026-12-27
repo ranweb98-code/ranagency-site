@@ -53,7 +53,7 @@ const AGENTS: Agent[] = [
     uid: "voice",
     title: "סוכן קולי",
     subtitle: "Voice Agent",
-    accent: "#2457e6",
+    accent: "#0a0a0a",
     icon: Phone,
     status: "שיחה נכנסת",
     isCall: true,
@@ -133,7 +133,7 @@ export function AgentsSection() {
         {/* warm glow behind the phone */}
         <span
           aria-hidden
-          className="pointer-events-none absolute -start-24 top-1/2 size-[560px] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(36,87,230,0.34),rgba(36,87,230,0.08)_60%,transparent)]"
+          className="pointer-events-none absolute -start-24 top-1/2 size-[560px] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(10,10,10,0.34),rgba(10,10,10,0.08)_60%,transparent)]"
         />
         <div
           className={cn(

@@ -318,7 +318,7 @@ export function UseCasesSection() {
                         className={cn(
                           "flex h-full flex-col gap-2 rounded-[1.4rem] p-4 md:min-h-[220px] md:gap-3 md:rounded-[1.5rem] md:p-6",
                           isResult
-                            ? "bg-gradient-to-b from-ran-brand-hi via-ran-brand to-ran-brand-lo text-white shadow-[0_26px_44px_-26px_rgba(36,87,230,0.9),inset_0_1px_0_rgba(255,255,255,0.4)]"
+                            ? "bg-gradient-to-b from-ran-brand-hi via-ran-brand to-ran-brand-lo text-white shadow-[0_26px_44px_-26px_rgba(10,10,10,0.9),inset_0_1px_0_rgba(255,255,255,0.4)]"
                             : "bg-white text-ran-text-on-light shadow-[var(--shadow-card)]"
                         )}
                       >

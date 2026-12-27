@@ -26,7 +26,7 @@ function CallCard() {
       role="img"
       aria-label="דוגמה לשיחה שהסוכן מנהל, והליד שנוצר ממנה"
     >
-      <div className="flex items-center justify-between border-b border-[rgba(11,21,51,0.08)] px-5 py-3.5">
+      <div className="flex items-center justify-between border-b border-[rgba(10,10,10,0.08)] px-5 py-3.5">
         <div className="flex items-center gap-2.5">
           <span className="flex size-8 items-center justify-center rounded-lg bg-ran-brand text-white">
             <Phone className="size-4" aria-hidden />
@@ -36,7 +36,7 @@ function CallCard() {
             <p className="text-[12px] text-ran-text-on-light-muted">הסוכן עונה</p>
           </div>
         </div>
-        <span className="whitespace-nowrap rounded-md bg-[#eef2fa] px-2.5 py-1 text-[12px] font-medium text-ran-text-on-light-muted">
+        <span className="whitespace-nowrap rounded-md bg-[#f2f2f2] px-2.5 py-1 text-[12px] font-medium text-ran-text-on-light-muted">
           דוגמה להמחשה
         </span>
       </div>
@@ -48,7 +48,7 @@ function CallCard() {
               key={i}
               className={
                 t.who === "agent"
-                  ? "max-w-[88%] self-start rounded-xl rounded-ss-sm bg-[#eef2fa] px-3.5 py-2.5 text-[14px] leading-[1.55] text-ran-text-on-light"
+                  ? "max-w-[88%] self-start rounded-xl rounded-ss-sm bg-[#f2f2f2] px-3.5 py-2.5 text-[14px] leading-[1.55] text-ran-text-on-light"
                   : "max-w-[88%] self-end rounded-xl rounded-se-sm bg-ran-brand px-3.5 py-2.5 text-[14px] leading-[1.55] text-white"
               }
             >
@@ -57,12 +57,12 @@ function CallCard() {
           ))}
         </ol>
 
-        <div className="border-t border-[rgba(11,21,51,0.08)] bg-[#f7f9fd] px-5 py-5 md:border-s md:border-t-0">
+        <div className="border-t border-[rgba(10,10,10,0.08)] bg-[#f7f7f7] px-5 py-5 md:border-s md:border-t-0">
           <p className="flex items-center gap-2 text-[13px] font-semibold text-ran-text-on-light">
             <CheckCircle2 className="size-4 text-ran-brand" aria-hidden />
             ליד חדש נוצר
           </p>
-          <dl className="mt-3 divide-y divide-[rgba(11,21,51,0.08)] text-[14px]">
+          <dl className="mt-3 divide-y divide-[rgba(10,10,10,0.08)] text-[14px]">
             {TICKET.map(([k, v]) => (
               <div key={k} className="flex items-baseline justify-between gap-3 py-2.5">
                 <dt className="whitespace-nowrap text-ran-text-on-light-muted">{k}</dt>
@@ -70,7 +70,7 @@ function CallCard() {
               </div>
             ))}
           </dl>
-          <p className="mt-3 flex items-center gap-2 rounded-lg bg-white px-3 py-2.5 text-[13px] text-ran-text-on-light ring-1 ring-[rgba(11,21,51,0.1)]">
+          <p className="mt-3 flex items-center gap-2 rounded-lg bg-white px-3 py-2.5 text-[13px] text-ran-text-on-light ring-1 ring-[rgba(10,10,10,0.1)]">
             <CalendarCheck className="size-4 shrink-0 text-ran-brand" aria-hidden />
             התור נכנס ליומן, והליד ב-CRM
           </p>
@@ -86,7 +86,7 @@ export function HeroSection() {
       <div className="mx-auto grid w-full max-w-[1240px] items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
         <div className="flex flex-col items-start">
           {/* No entrance animation on the headline: it is the page's largest paint. */}
-          <h1 className="max-w-xl text-balance text-[clamp(2.4rem,1.7rem+3.2vw,4.4rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ran-text-on-light">
+          <h1 className="max-w-xl text-balance text-[clamp(2.4rem,1.7rem+3.2vw,4.4rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-ran-text-on-light">
             כל שיחה לעסק שלך נענית. כל ליד נשמר.
           </h1>
 

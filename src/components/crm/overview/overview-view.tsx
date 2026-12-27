@@ -11,6 +11,7 @@ import { formatMoneyCompact } from "@/lib/crm/format"
 import type { Metrics } from "@/lib/crm/metrics"
 import type { CrmData } from "@/lib/crm/types"
 import { CalendarCard } from "./calendar-card"
+import { CallsCard } from "./calls-card"
 import { DealCards } from "./deal-cards"
 import { FunnelCard } from "./funnel-card"
 import { AgentWorkCard, NeedsYouCard, RoiCard } from "./insight-cards"
@@ -77,14 +78,16 @@ export function OverviewView({ data, metrics }: { data: CrmData; metrics: Metric
           <DetailsCard contact={selected} data={data} base={base} />
         </div>
 
-        <CalendarCard className="order-5 lg:order-none lg:col-span-4" appointments={data.appointments} contacts={data.contacts} now={data.now} base={base} title={vocab.upcoming} />
-        <FunnelCard className="order-6 lg:order-none lg:col-span-4" metrics={metrics} base={base} peopleLabel={vocab.people} />
+        <CallsCard className="order-5 lg:order-none lg:col-span-12" data={data} />
+
+        <CalendarCard className="order-6 lg:order-none lg:col-span-4" appointments={data.appointments} contacts={data.contacts} now={data.now} base={base} title={vocab.upcoming} />
+        <FunnelCard className="order-7 lg:order-none lg:col-span-4" metrics={metrics} base={base} peopleLabel={vocab.people} />
         <div className="contents lg:col-span-4 lg:flex lg:flex-col lg:gap-4 lg:[&>*:last-child]:flex-1">
-          <AgentWorkCard className="order-7 lg:order-none" data={data} metrics={metrics} />
-          <RoiCard className="order-8 lg:order-none" data={data} metrics={metrics} />
+          <AgentWorkCard className="order-8 lg:order-none" data={data} metrics={metrics} />
+          <RoiCard className="order-9 lg:order-none" data={data} metrics={metrics} />
         </div>
 
-        <NeedsYouCard className="order-9 lg:order-none lg:col-span-12" wide data={data} metrics={metrics} base={base} />
+        <NeedsYouCard className="order-10 lg:order-none lg:col-span-12" wide data={data} metrics={metrics} base={base} />
       </div>
     </div>
   )

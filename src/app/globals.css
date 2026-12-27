@@ -208,13 +208,13 @@
    weight, size, letter-spacing or a rule instead. */
 :root {
   --surface-base: #ffffff;
-  --surface-subtle: #f4f6fb;
+  --surface-subtle: #f4f4f4;
   --surface-raised: #ffffff;
-  --surface-contrast: #0b1533;
-  --surface-contrast-raised: #14224a;
-  --text-strong: #0b1533;
-  --text-muted: #566079;
-  --border-subtle: rgba(11, 21, 51, 0.12);
+  --surface-contrast: #0a0a0a;
+  --surface-contrast-raised: #161616;
+  --text-strong: #0a0a0a;
+  --text-muted: #4b4b4b;
+  --border-subtle: rgba(10,10,10, 0.12);
   --accent: #111111;
   --accent-light: #3d3d3d;
   --accent-warm: #111111;
@@ -223,15 +223,15 @@
      white and black cards sit on, and ONE chromatic accent, a red-orange used
      for dots, highlights and the glossy hero object. `--accent` above stays
      near-black on purpose: shadcn's hover/ghost states and the CRM read it. */
-  --canvas: #f4f6fb;
-  --brand: #2457e6;
-  --brand-hi: #5b86ff;
-  --brand-lo: #1b3fb3;
+  --canvas: #ffffff;
+  --brand: #0a0a0a;
+  --brand-hi: #3a3a3a;
+  --brand-lo: #000000;
   --shadow-card:
-    0 1px 2px rgba(11, 21, 51, 0.04),
-    0 14px 32px -22px rgba(11, 21, 51, 0.2);
+    0 1px 2px rgba(10,10,10, 0.04),
+    0 14px 32px -22px rgba(10,10,10, 0.2);
   --shadow-dark:
-    0 28px 56px -32px rgba(11, 21, 51, 0.55);
+    0 28px 56px -32px rgba(10,10,10, 0.55);
 }
 
 /* Paint the page surface itself, so sections that don't set their own
@@ -596,12 +596,12 @@ html[data-curtain="skip"] .liquid-curtain {
    it is a contained box rather than the whole page (see its own rules below). */
 .crm-root,
 .crm-embed {
-  --crm-accent: #2f4bff;
-  --crm-accent-2: #3f8f9e;
-  --crm-warm: #f2e24a;
-  --crm-ink: #0d0d0d;
-  --crm-bg-from: #cbd7f2;
-  --crm-bg-to: #e3efdc;
+  --crm-accent: #0a0a0a;
+  --crm-accent-2: #3d3d3d;
+  --crm-warm: #d4d4d4;
+  --crm-ink: #0a0a0a;
+  --crm-bg-from: #f3f3f3;
+  --crm-bg-to: #fafafa;
   --crm-muted: rgba(17, 17, 17, 0.64);
   position: relative;
   color: #111;
@@ -654,16 +654,14 @@ html[data-curtain="skip"] .liquid-curtain {
    a utility like bg-white/90 on an element that also has .crm-glass is
    silently ignored. Opaque surfaces use .crm-panel instead of overriding. */
 .crm-glass {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.3));
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 24px 48px -32px rgba(24, 32, 64, 0.28);
+  background: #fff;
+  border: 1px solid rgba(10, 10, 10, 0.1);
+  box-shadow: 0 14px 32px -24px rgba(10, 10, 10, 0.25);
 }
 
 .crm-glass-soft {
-  background: rgba(255, 255, 255, 0.34);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: #f1f1f1;
+  border: 1px solid rgba(10, 10, 10, 0.07);
 }
 
 .crm-panel {
@@ -691,7 +689,7 @@ html:has(dialog[open]) {
 }
 
 .crm-dock {
-  background: linear-gradient(180deg, #1d1d17, #12120e);
+  background: #0a0a0a;
   box-shadow:
     0 24px 48px -18px rgba(10, 10, 6, 0.55),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -918,33 +916,33 @@ html[data-curtain="skip"] .hero-rise {
   }
   .n-panel {
     background: #fff;
-    border: 1px solid rgba(11, 21, 51, 0.08);
+    border: 1px solid rgba(10,10,10, 0.08);
     box-shadow: var(--shadow-card);
   }
   .n-panel-soft {
-    background: #eef2fa;
-    border: 1px solid rgba(11, 21, 51, 0.06);
+    background: #f2f2f2;
+    border: 1px solid rgba(10,10,10, 0.06);
   }
   .n-panel-dark {
-    color: #f4f6fb;
-    background: linear-gradient(180deg, #0f1c44 0%, #0b1533 100%);
+    color: #f6f6f6;
+    background: linear-gradient(180deg, #161616 0%, #0a0a0a 100%);
     box-shadow: var(--shadow-dark);
   }
   .n-card {
     background: #fff;
-    border: 1px solid rgba(11, 21, 51, 0.08);
+    border: 1px solid rgba(10,10,10, 0.08);
     border-radius: 1rem;
     box-shadow: var(--shadow-card);
   }
   .n-card-soft {
-    background: #eef2fa;
-    border: 1px solid rgba(11, 21, 51, 0.05);
+    background: #f2f2f2;
+    border: 1px solid rgba(10,10,10, 0.05);
     border-radius: 1rem;
   }
   .n-card-dark {
-    color: #f4f6fb;
+    color: #f6f6f6;
     border-radius: 1rem;
-    background: linear-gradient(180deg, #112050 0%, #0b1533 100%);
+    background: linear-gradient(180deg, #161616 0%, #0a0a0a 100%);
     box-shadow: var(--shadow-dark);
   }
   @media (min-width: 768px) {
@@ -964,7 +962,7 @@ html[data-curtain="skip"] .hero-rise {
 /* Fading second line of a heading: the lead line is solid ink, the rest
    dissolves downward, as in the reference. */
 .n-fade {
-  color: #8a93ab;
+  color: #8c8c8c;
 }
 .n-fade-dark {
   color: rgba(244, 246, 251, 0.55);

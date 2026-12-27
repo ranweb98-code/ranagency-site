@@ -19,8 +19,8 @@ export function Tag({
     <span
       className={cn(
         "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium leading-none",
-        tone === "light" && "bg-white text-ran-text-on-light ring-1 ring-[rgba(11,21,51,0.12)]",
-        tone === "soft" && "bg-[#e8eefb] text-ran-brand-lo",
+        tone === "light" && "bg-white text-ran-text-on-light ring-1 ring-[rgba(10,10,10,0.12)]",
+        tone === "soft" && "bg-[#ececec] text-ran-brand-lo",
         tone === "dark" && "bg-white/10 text-white ring-1 ring-white/15",
         className,
       )}
@@ -56,7 +56,7 @@ export function Heading({
   return (
     <Component
       className={cn(
-        "font-semibold tracking-[-0.025em]",
+        "font-extrabold tracking-[-0.03em]",
         SIZES[size],
         tone === "light" ? "text-ran-text-on-light" : "text-white",
         className,

@@ -24,7 +24,7 @@ export function Footer() {
       <div className="n-panel-dark relative mx-auto w-full max-w-[1320px] overflow-hidden px-6 pt-12 md:px-14 md:pt-16">
         <span
           aria-hidden
-          className="pointer-events-none absolute -bottom-40 start-1/2 size-[640px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(36,87,230,0.28),transparent)]"
+          className="pointer-events-none absolute -bottom-40 start-1/2 size-[640px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(10,10,10,0.28),transparent)]"
         />
 
         <div className="relative flex flex-col gap-10 sm:flex-row sm:justify-between">
@@ -41,7 +41,7 @@ export function Footer() {
               <ul className="space-y-2.5 text-[15px] text-white/75">
                 {PAGE_LINKS.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="transition-colors hover:text-ran-brand-hi">
+                    <Link href={link.href} className="transition-colors hover:text-white">
                       {link.label}
                     </Link>
                   </li>
@@ -54,7 +54,7 @@ export function Footer() {
               <ul className="space-y-2.5 text-[15px] text-white/75">
                 {CONTACT_LINKS.map((link) => (
                   <li key={link.href}>
-                    <a href={link.href} dir="ltr" className="transition-colors hover:text-ran-brand-hi">
+                    <a href={link.href} dir="ltr" className="transition-colors hover:text-white">
                       {link.label}
                     </a>
                   </li>

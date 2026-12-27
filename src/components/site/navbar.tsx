@@ -117,7 +117,7 @@ export function Navbar() {
             <Link
               href="/#contact"
               onPointerMove={handleGlareMove}
-              className="cta-glow rounded-xl bg-ran-brand px-[18px] py-2.5 text-sm font-semibold text-white hover:bg-ran-brand-lo"
+              className="cta-glow rounded-xl bg-ran-brand px-[18px] py-2.5 text-sm font-semibold text-white hover:bg-[#262626]"
             >
               קבעו ייעוץ חינם
             </Link>

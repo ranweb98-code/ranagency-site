@@ -56,7 +56,7 @@ const CURVE_P2 = { x: 270, y: 34 }
 const CURVE_P3 = { x: 394, y: 12 }
 export const CURVE_D = `M${CURVE_P0.x},${CURVE_P0.y} C${CURVE_P1.x},${CURVE_P1.y} ${CURVE_P2.x},${CURVE_P2.y} ${CURVE_P3.x},${CURVE_P3.y}`
 export const CURVE_AREA_D = `${CURVE_D} L${CURVE_P3.x},${CHART_H} L${CURVE_P0.x},${CHART_H} Z`
-export const CHART_ACCENT = "#2457e6" // the site accent: one colour for emphasis everywhere
+export const CHART_ACCENT = "#0a0a0a" // the site accent: one colour for emphasis everywhere
 
 export function cubicPoint(t: number) {
   const u = 1 - t

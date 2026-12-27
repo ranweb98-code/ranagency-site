@@ -27,7 +27,7 @@ export async function CrmDashboardSection() {
       <div className="n-panel-dark relative overflow-hidden px-3 py-12 md:px-10 md:py-20">
         <span
           aria-hidden
-          className="pointer-events-none absolute -top-40 end-[-8rem] size-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,230,0.3),transparent)]"
+          className="pointer-events-none absolute -top-40 end-[-8rem] size-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(10,10,10,0.3),transparent)]"
         />
         <Reveal className="relative mx-auto mb-10 max-w-2xl text-center md:mb-14">
           <Heading tone="dark" lead="כל ליד, מכל שיחה," faded="במקום אחד" className="mt-5" />

@@ -76,7 +76,7 @@ export function FoundingOfferSection() {
                 <h3 className="text-[clamp(1.6rem,1.2rem+1.4vw,2.3rem)] font-medium leading-[1.1] tracking-[-0.025em]">
                   סוכן קולי
                 </h3>
-                <span className="rounded-full bg-ran-brand px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-[0_8px_18px_-8px_rgba(36,87,230,0.9)]">
+                <span className="rounded-full bg-ran-brand px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-[0_8px_18px_-8px_rgba(10,10,10,0.9)]">
                   מחיר מייסדים
                 </span>
               </div>

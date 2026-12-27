@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 import type { Metrics } from "@/lib/crm/metrics"
 import type { CrmData } from "@/lib/crm/types"
 
-const OUTCOME_COLOR: Record<CallOutcomeId, string> = { booked: "#3b5bdb", callback: "#1f2937", hot: "#f59f00", info: "#9ca3af" }
+const OUTCOME_COLOR: Record<CallOutcomeId, string> = { booked: "#0a0a0a", callback: "#4b4b4b", hot: "#8c8c8c", info: "#cfcfcf" }
 
 /** What the agents did while the owner was busy — the "why am I paying" card. */
 export function AgentWorkCard({ data, metrics, className }: { data: CrmData; metrics: Metrics; className?: string }) {

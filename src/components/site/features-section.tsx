@@ -96,7 +96,7 @@ function FeatureCard({ feature }: { feature: Feature }) {
       className={cn(
         "group relative flex h-full min-h-[150px] flex-col justify-between gap-6 overflow-hidden p-4 transition-transform duration-300 hover:-translate-y-1 md:min-h-[290px] md:gap-10 md:p-7",
         brand &&
-          "rounded-[1.75rem] bg-gradient-to-b from-ran-brand-hi via-ran-brand to-ran-brand-lo text-white shadow-[0_30px_50px_-28px_rgba(36,87,230,0.9),inset_0_1px_0_rgba(255,255,255,0.4)] md:rounded-[2rem]",
+          "rounded-[1.75rem] bg-gradient-to-b from-ran-brand-hi via-ran-brand to-ran-brand-lo text-white shadow-[0_30px_50px_-28px_rgba(10,10,10,0.9),inset_0_1px_0_rgba(255,255,255,0.4)] md:rounded-[2rem]",
         dark && "n-card-dark",
         !onColor && "n-card",
         onColor && "p-5",
@@ -129,7 +129,7 @@ function FeatureCard({ feature }: { feature: Feature }) {
           brand
             ? "bg-white text-ran-brand shadow-[0_10px_20px_-10px_rgba(0,0,0,0.4)]"
             : dark
-              ? "bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_10px_20px_-10px_rgba(36,87,230,0.9)]"
+              ? "bg-gradient-to-b from-ran-brand-hi to-ran-brand text-white shadow-[0_10px_20px_-10px_rgba(10,10,10,0.9)]"
               : "bg-gradient-to-b from-[#2a2a2a] to-[#0e0e0e] text-white shadow-[0_10px_20px_-10px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]",
         )}
       >
