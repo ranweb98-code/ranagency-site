@@ -1,0 +1,103 @@
+{
+  "skills": {
+    "remotion-best-practices": {
+      "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+      "computedHash": "d30d4c5fbb8d7cdafb3088bddad1f84c430e61cb1e5bc9333c1e4d544ee7bc14",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-captions": {
+      "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+      "computedHash": "aac169c6d3f72c38d84f419ba2d23e02e3d815c6d1c1b4d03a9ba3a28f40a838",
+      "skillPath": "skills/remotion-captions/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-create": {
+      "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+      "computedHash": "d21a4fb9c04d6786e38ad4df3861d0eeeb90b75d910cef115735d4770de62d99",
+      "skillPath": "skills/remotion-create/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-docs": {
+      "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+      "computedHash": "537f2f8991bdc9cfd3520f694e5ea45f7e31817408a8243bf9a48d556b0f7233",
+      "skillPath": "skills/remotion-docs/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-elements": {
+      "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+      "computedHash": "a16aeba42dbb9eeb502e01028d34565e4b308568b4fb3cc0b7abaead757b7c84",
+      "skillPath": "skills/remotion-elements/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-interactivity": {
+      "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+      "computedHash": "7a2ede9b80f26f1d14feca4568d2e8487faaa2ae5bbc238b0163da63e27047ba",
+      "skillPath": "skills/remotion-interactivity/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-license": {
+      "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+      "computedHash": "f51dac8af342baba3ce990e48e27528921568bb3e9e56ea1e0d37be03b76b68f",
+      "skillPath": "skills/remotion-license/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-maps": {
+      "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+      "computedHash": "2aff51dca2dc0fdb9cda211abf70d5b04f33f7042fd7c96dfd9846621d9192da",
+      "skillPath": "skills/remotion-maps/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-markup": {
+      "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+      "computedHash": "2755166d5a200a78e5c68ca460db4e4cfd76319abd374c4edef7574c5803eaa4",
+      "skillPath": "skills/remotion-markup/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-multimedia": {
+      "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+      "computedHash": "97d6a92209c8145683ac26bdd210b3bf30c9921cc998a66d552fa50b08a2feb2",
+      "skillPath": "skills/remotion-multimedia/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-render": {
+      "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+      "computedHash": "8040dc25eb0db2cc077ca0b9ef2d83f0680ca9939083feaa4cc00f5e952d16b1",
+      "skillPath": "skills/remotion-render/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-saas": {
+      "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+      "computedHash": "c8b6d757137ee5e491fd80cc7bd79770e5ed814b2cd3bfe8a56406d81d51228c",
+      "skillPath": "skills/remotion-saas/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-studio": {
+      "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+      "computedHash": "1dfee59d93f23e63770d4dc46d7e32870110fcd4e07bde7f239f2f9212511cab",
+      "skillPath": "skills/remotion-studio/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-upgrade": {
+      "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+      "computedHash": "326ea762e8eb35828add44ad2536847c75e38cd980509f37a77ce411f408047d",
+      "skillPath": "skills/remotion-upgrade/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
