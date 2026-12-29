@@ -1,5 +1,68 @@
 {
   "skills": {
+    "animated-infographic": {
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "computedHash": "c89149cbaf482128ddfb729d2edf2cef4515d135c53d63501717401ddec320db",
+      "skillPath": "skills/animated-infographic/SKILL.md",
+      "source": "iart-ai/motion-skills",
+      "sourceType": "github"
+    },
+    "animation-principles": {
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "computedHash": "1c80d12f669e3b114ab751663208dea0360178d470015283337bc4f2e2809046",
+      "skillPath": "skills/animation-principles/SKILL.md",
+      "source": "iart-ai/motion-skills",
+      "sourceType": "github"
+    },
+    "chart-animation": {
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "computedHash": "37b4467c67df65371650380f9e77adc53fc31150b219e81d2f7c405bbf0c3520",
+      "skillPath": "skills/chart-animation/SKILL.md",
+      "source": "iart-ai/motion-skills",
+      "sourceType": "github"
+    },
+    "explainer-video": {
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "computedHash": "ba5796ffa26f6a767553d8f790aa78648ff956d481159cd7f3c838733f673b27",
+      "skillPath": "skills/explainer-video/SKILL.md",
+      "source": "iart-ai/motion-skills",
+      "sourceType": "github"
+    },
+    "huashu-motion": {
+      "commit": "eae3d7ff7195b03eba2c386e9c5f163696abc28e",
+      "computedHash": "82bef6c4bb4d044667ae86f5ddc91ee7f7866e84c3691558b9ff7cfa85539cbd",
+      "skillPath": "skills/huashu-motion/SKILL.md",
+      "source": "alchaincyf/huashu-motion",
+      "sourceType": "github"
+    },
+    "javascript-animation": {
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "computedHash": "c1fa5b33e26da174db6ab10b7a831fa13b96e5fd2aa8469bc72211633bef6b11",
+      "skillPath": "skills/javascript-animation/SKILL.md",
+      "source": "iart-ai/motion-skills",
+      "sourceType": "github"
+    },
+    "lower-thirds": {
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "computedHash": "263be3117317f581ebbbae54f1bd4932a36588267270c3c73958f03f5d44f282",
+      "skillPath": "skills/lower-thirds/SKILL.md",
+      "source": "iart-ai/motion-skills",
+      "sourceType": "github"
+    },
+    "motion-art-direction": {
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "computedHash": "5ae2ee239b41f8183b14ae3cbaf0a328a7ed49909e390a93f22ffceff1e0a80e",
+      "skillPath": "skills/motion-art-direction/SKILL.md",
+      "source": "iart-ai/motion-skills",
+      "sourceType": "github"
+    },
+    "reanimate": {
+      "commit": "3f7a55a2986a84ca2173e86ee9127eefe31d046d",
+      "computedHash": "5c7f0f2362037d5a45ae799c54ae427631d797c2b8ce0c32cdfde111883b3e1c",
+      "skillPath": "skills/reanimate/SKILL.md",
+      "source": "NiazMorshed2007/reanimate",
+      "sourceType": "github"
+    },
     "remotion-best-practices": {
       "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
       "computedHash": "d30d4c5fbb8d7cdafb3088bddad1f84c430e61cb1e5bc9333c1e4d544ee7bc14",
@@ -96,6 +159,27 @@
       "computedHash": "326ea762e8eb35828add44ad2536847c75e38cd980509f37a77ce411f408047d",
       "skillPath": "skills/remotion-upgrade/SKILL.md",
       "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-video": {
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "computedHash": "5318fac83164ad31f41b1f4e30e7c132beda8818d2f4e5aa0c670d1b7b6b38b7",
+      "skillPath": "skills/remotion-video/SKILL.md",
+      "source": "iart-ai/motion-skills",
+      "sourceType": "github"
+    },
+    "repo-launch-video": {
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "computedHash": "f6d6b01207bdb6efcbbd7fb85dcb5c45730feeadd4ee2835a134bacc169e93d6",
+      "skillPath": "skills/repo-launch-video/SKILL.md",
+      "source": "iart-ai/motion-skills",
+      "sourceType": "github"
+    },
+    "talking-head-b-roll": {
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "computedHash": "6eba23c4ccaca57f373d97cbbfcfbef9ec12f5fb2c1e4511b7144855ea64f45e",
+      "skillPath": "skills/talking-head-b-roll/SKILL.md",
+      "source": "iart-ai/motion-skills",
       "sourceType": "github"
     }
   },
