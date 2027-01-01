@@ -1,5 +1,6 @@
 "use client"
 
+import type { CSSProperties } from "react"
 import {
   BarChart3,
   Bell,
@@ -162,7 +163,17 @@ export function CrmPreview({
           handsOffUntil.current = Date.now() + HANDS_OFF_MS / 2
         }}
         className="crm-embed relative h-[680px] rounded-[30px] shadow-[0_28px_56px_-28px_rgba(17,17,17,0.4)] ring-1 ring-black/10 md:h-[860px] md:rounded-[40px]"
-        style={themeStyle(data.pack.brand)}
+        style={{
+          ...themeStyle(data.pack.brand),
+          // The marketing page shows the product in the site's own blue, not the
+          // demo tenant's peach, so the section reads as part of one brand.
+          "--crm-accent": "#2457e6",
+          "--crm-accent-2": "#0b1533",
+          "--crm-warm": "#dbe5fb",
+          "--crm-ink": "#0b1533",
+          "--crm-bg-from": "#dfe7f8",
+          "--crm-bg-to": "#f1f4fb",
+        } as CSSProperties}
       >
         <div className="relative z-10">
           {/* ── top bar ─────────────────────────────────────────────── */}

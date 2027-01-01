@@ -33,7 +33,18 @@ function CallCard() {
           </span>
           <div className="leading-tight">
             <p className="text-[14px] font-semibold text-ran-text-on-light">שיחה נכנסת</p>
-            <p className="text-[12px] text-ran-text-on-light-muted">הסוכן עונה</p>
+            <p className="flex items-center gap-2 text-[12px] text-ran-text-on-light-muted">
+              הסוכן עונה
+              <span aria-hidden className="flex h-3.5 items-end gap-[2px]">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <span
+                    key={i}
+                    className="hero-wave-bar w-[2px] rounded-full bg-ran-brand"
+                    style={{ animationDelay: `${i * 0.13}s` }}
+                  />
+                ))}
+              </span>
+            </p>
           </div>
         </div>
         <span className="whitespace-nowrap rounded-md bg-[#eef2fa] px-2.5 py-1 text-[12px] font-medium text-ran-text-on-light-muted">
@@ -80,6 +91,35 @@ function CallCard() {
   )
 }
 
+/** Only things that are true today: no client counts, no logos, no made-up numbers. */
+const PROOF: { title: string; body: string }[] = [
+  { title: "עברית טבעית", body: "מדברת כמו נציג, לא כמו תפריט קולי" },
+  { title: "24/7, גם בשבת", body: "כל שיחה נענית, גם באמצע הלילה" },
+  { title: "CRM כלול", body: "כל ליד וסיכום שיחה במקום אחד" },
+  { title: "הקמה אישית", body: "רן בונה ומכוון את הסוכן איתך" },
+]
+
+function ProofStrip() {
+  return (
+    <ul className="hero-rise [--d:0.45s] mx-auto mt-12 grid w-full max-w-[1240px] grid-cols-2 overflow-hidden rounded-2xl bg-white ring-1 ring-[rgba(11,21,51,0.1)] md:mt-16 lg:grid-cols-4">
+      {PROOF.map((p, i) => (
+        <li
+          key={p.title}
+          className={
+            "px-5 py-5 md:px-7 md:py-6 " +
+            (i % 2 === 1 ? "border-s border-[rgba(11,21,51,0.08)] " : "") +
+            (i > 1 ? "border-t border-[rgba(11,21,51,0.08)] lg:border-t-0 " : "") +
+            (i > 0 ? "lg:border-s" : "")
+          }
+        >
+          <p className="text-[15px] font-semibold text-ran-text-on-light md:text-[17px]">{p.title}</p>
+          <p className="mt-1 text-[13px] leading-[1.6] text-ran-text-on-light-muted md:text-[14px]">{p.body}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function HeroSection() {
   return (
     <section className="px-4 pb-10 pt-28 md:px-6 md:pb-16 md:pt-36">
@@ -113,6 +153,7 @@ export function HeroSection() {
           <CallCard />
         </div>
       </div>
+      <ProofStrip />
     </section>
   )
 }

@@ -7,11 +7,8 @@ import { ServicesSection } from "@/components/site/services-section";
 import { VoiceExamplesSection } from "@/components/site/voice-examples-section";
 import { CrmDashboardSection } from "@/components/site/crm-dashboard-section";
 import { IndustriesStrip } from "@/components/site/industries-strip";
-import { FeaturesSection } from "@/components/site/features-section";
 import { ProcessSection } from "@/components/site/process-section";
 import { UseCasesSection } from "@/components/site/use-cases-section";
-import { GrowthTimelineSection } from "@/components/site/growth-timeline-section";
-import { TestimonialsSection } from "@/components/site/testimonials-section";
 import { FoundingOfferSection } from "@/components/site/founding-offer-section";
 import { CtaFaqSection } from "@/components/site/cta-faq-section";
 import { Footer } from "@/components/site/footer";
@@ -33,11 +30,8 @@ export default function Home() {
       <ServicesSection />
       <VoiceExamplesSection />
       <CrmDashboardSection />
-      <FeaturesSection />
       <ProcessSection />
       <UseCasesSection />
-      <GrowthTimelineSection />
-      <TestimonialsSection />
       <FoundingOfferSection />
       <CtaFaqSection />
       <Footer />

@@ -4,11 +4,14 @@ import { Reveal } from "@/components/motion/reveal"
 import { Band, Heading } from "@/components/site/kit"
 import { PillLink } from "@/components/site/pill-link"
 
-/* The one number to change when a seat goes. It is a claim about real
-   availability, not decoration — a counter that never moves, or one that
-   moves on its own, is worse than no counter at all. */
-const SPOTS_TAKEN = 6
-const SPOTS_TOTAL = 10
+/* The old "6 of 10 spots taken" meter was removed: the business has no signed
+   clients to count yet, and a made-up scarcity counter is the fastest way to
+   look like a fake company. Bring a real counter back only when it is true. */
+const STEPS = [
+  { title: "ייעוץ חינם", body: "שיחה קצרה על העסק, השיחות שמגיעות אליכם ומה הסוכן צריך לדעת." },
+  { title: "הקמה אישית", body: "רן בונה את הסוכן, מחבר אותו ליומן ולדשבורד ומכוון אותו איתכם. 3 עד 7 ימי עבודה." },
+  { title: "עולים לאוויר", body: "הסוכן מתחיל לענות. מעקב צמוד בשבועות הראשונים ועדכונים לפי מה ששומעים בשיחות." },
+]
 
 const INCLUDES = [
   "מענה לשיחות נכנסות תוך שניות, 24/7",
@@ -19,49 +22,34 @@ const INCLUDES = [
 ]
 
 export function FoundingOfferSection() {
-  const spotsLeft = SPOTS_TOTAL - SPOTS_TAKEN
-  const filledPercent = (SPOTS_TAKEN / SPOTS_TOTAL) * 100
-
   return (
     <Band id="founding" className="py-6 md:py-10">
       <Reveal className="mb-8 md:mb-12">
-        <Heading lead="מחיר מייסדים," faded="לעסקים הראשונים" className="mt-5" />
+        <Heading lead="מתחילים בחינם," faded="בלי להסתבך" className="mt-5" />
       </Reveal>
 
       <div className="grid gap-3 md:gap-4 lg:grid-cols-2">
-        {/* ── the meter ─────────────────────────────────────────── */}
+        {/* ── how it starts ─────────────────────────────────────── */}
         <Reveal className="h-full">
-          <div className="n-card flex h-full flex-col justify-between p-6 md:min-h-[360px] md:p-9">
-            <div>
-              <p className="text-[clamp(1.7rem,1.3rem+1.6vw,2.6rem)] font-medium leading-[1.12] tracking-[-0.03em] text-ran-text-on-light">
-                נותרו {spotsLeft} מקומות
-                <br />
-                <span className="n-fade">מתוך {SPOTS_TOTAL}</span>
-              </p>
-              <p className="mt-4 max-w-sm text-[15px] leading-[1.75] text-ran-text-on-light-muted md:text-[16px]">
-                העסקים הראשונים שעולים לאוויר נכנסים במחיר מייסדים, נעול ל-12 חודשים.
-              </p>
-            </div>
-
-            <div className="mt-10">
-              <div className="mb-3 flex items-baseline justify-between">
-                <span className="text-sm font-semibold text-ran-text-on-light">
-                  {SPOTS_TAKEN} מתוך {SPOTS_TOTAL} מקומות נתפסו
-                </span>
-                <span className="text-sm font-medium text-ran-text-on-light-muted">נותרו {spotsLeft}</span>
-              </div>
-
-              <div
-                className="founding-track"
-                role="img"
-                aria-label={`${SPOTS_TAKEN} מתוך ${SPOTS_TOTAL} מקומות נתפסו`}
-              >
-                <div className="founding-fill" style={{ width: `${filledPercent}%` }} />
-              </div>
-              <p className="mt-4 text-xs leading-relaxed text-ran-text-on-light-muted">
-                מחיר המייסדים מותנה בהתחייבות ל-12 חודשים. בתשלום שנתי מראש, חודש נוסף חינם.
-              </p>
-            </div>
+          <div className="n-card flex h-full flex-col p-6 md:min-h-[360px] md:p-9">
+            <p className="text-[clamp(1.7rem,1.3rem+1.6vw,2.6rem)] font-medium leading-[1.12] tracking-[-0.03em] text-ran-text-on-light">
+                מהשיחה הראשונה
+              <br />
+              <span className="n-fade">ועד שהסוכן עונה</span>
+            </p>
+            <ol className="mt-8 divide-y divide-[rgba(11,21,51,0.08)]">
+              {STEPS.map((step, i) => (
+                <li key={step.title} className="flex gap-4 py-4 first:pt-0 last:pb-0">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#e8eefb] text-[14px] font-semibold text-ran-brand-lo">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="text-[16px] font-semibold text-ran-text-on-light">{step.title}</p>
+                    <p className="mt-1 text-[14.5px] leading-[1.7] text-ran-text-on-light-muted">{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </Reveal>
 

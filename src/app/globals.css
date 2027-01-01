@@ -841,9 +841,23 @@ html[data-curtain="skip"] .hero-rise {
   animation-delay: var(--d, 0s);
 }
 
+.hero-wave-bar {
+  height: 40%;
+  animation: hero-wave 1.1s ease-in-out infinite;
+}
+
+@keyframes hero-wave {
+  0%, 100% { height: 30%; }
+  50% { height: 100%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-rise {
     animation: none;
+  }
+  .hero-wave-bar {
+    animation: none;
+    height: 60%;
   }
 }
 

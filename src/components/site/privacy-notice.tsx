@@ -7,7 +7,6 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { ShieldCheck } from "lucide-react"
 
 import { SectionContainer } from "@/components/site/section-container"
-import { handleGlareMove } from "@/lib/utils"
 
 const STORAGE_KEY = "napuch:notice-seen"
 
@@ -90,75 +89,28 @@ export function PrivacyNotice() {
           className="fixed inset-x-0 bottom-0 z-[60] px-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
         >
           <SectionContainer className="max-w-[1140px] px-0">
-            <div
-              className="nav-pill relative overflow-hidden rounded-[28px]"
-              style={{
-                backdropFilter: "blur(20px) saturate(180%)",
-                WebkitBackdropFilter: "blur(20px) saturate(180%)",
-              }}
-            >
-              {/* The same marching-dashes strip that runs under the CRM
-                  window: "data in motion", here as the notice's one signature
-                  rather than another decorative layer. Drawn by CSS, so it is
-                  already stilled under prefers-reduced-motion. */}
-              <div
-                aria-hidden
-                className="crm-flow-line absolute inset-x-0 top-0 h-[3px]"
-                style={{
-                  backgroundImage:
-                    "repeating-linear-gradient(90deg, var(--text-strong) 0px, var(--text-strong) 16px, transparent 16px, transparent 32px)",
-                  opacity: 0.85,
-                }}
-              />
-
-              <div className="flex flex-col gap-5 px-5 pb-5 pt-6 md:flex-row md:items-center md:justify-between md:gap-8 md:px-7 md:py-5">
-                {/* First in the DOM, so it sits on the right in RTL. */}
-                {/* On a phone the icon shares a row with the title and the body
-                    takes the full width beneath; from md up the icon spans
-                    both rows and the copy sits beside it. A flex row with the
-                    icon always beside the copy squeezed the paragraph into
-                    four short lines and ate 28% of the screen. */}
-                <div className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2.5 md:items-start md:gap-y-1">
-                  <span className="relative flex h-9 w-9 shrink-0 items-center justify-center md:row-span-2 md:mt-0.5 md:h-11 md:w-11">
-                    {!prefersReducedMotion && (
-                      <motion.span
-                        aria-hidden
-                        className="absolute inset-0 rounded-full border border-ran-text-on-light"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: [0, 0.35, 0], scale: [0.8, 1.18, 1.38] }}
-                        transition={{ duration: 2.8, repeat: Infinity, ease: "easeOut", delay: 0.6 }}
-                      />
-                    )}
-                    <span className="relative flex h-full w-full items-center justify-center rounded-full border border-ran-glass-border-light bg-ran-surface-light-raised text-ran-text-on-light shadow-[0_2px_14px_-6px_rgba(17,17,17,0.3)]">
-                      <ShieldCheck className="h-[18px] w-[18px] md:h-5 md:w-5" />
-                    </span>
-                  </span>
-
-                  <p className="text-[15px] font-bold text-ran-text-on-light">
-                    האתר הזה לא עוקב אחריך
-                  </p>
-                  <p className="col-span-2 max-w-2xl text-[13.5px] leading-relaxed text-ran-text-on-light-muted md:col-span-1">
-                    אין כאן עוגיות פרסום, פיקסלים או כלי מדידה. נשמרות בדפדפן רק הגדרות טכניות —
-                    כמו זו שמונעת מאנימציית הפתיחה לחזור על עצמה.
-                  </p>
-                </div>
-
-                <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={dismiss}
-                    onPointerMove={handleGlareMove}
-                    className="cta-glow rounded-full bg-ran-text-on-light px-7 py-2.5 text-sm font-bold text-white transition-transform active:scale-[0.97]"
-                  >
-                    הבנתי
-                  </button>
-                  <Link
-                    href="/privacy"
-                    className="rounded-full border border-ran-glass-border-light bg-ran-surface-light-raised px-5 py-2.5 text-sm font-semibold text-ran-text-on-light transition-colors hover:bg-ran-surface-subtle"
-                  >
-                    מדיניות הפרטיות
-                  </Link>
-                </div>
+            <div className="flex flex-col gap-3 rounded-2xl bg-white px-4 py-3.5 shadow-[0_12px_40px_-12px_rgba(11,21,51,0.35)] ring-1 ring-[rgba(11,21,51,0.1)] sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5">
+              <p className="flex items-start gap-3 text-[13.5px] leading-[1.6] text-ran-text-on-light-muted">
+                <ShieldCheck className="mt-0.5 size-[18px] shrink-0 text-ran-brand" aria-hidden />
+                <span>
+                  <strong className="font-semibold text-ran-text-on-light">האתר לא עוקב אחריך.</strong>{" "}
+                  בלי עוגיות פרסום, פיקסלים או כלי מדידה.
+                </span>
+              </p>
+              <div className="flex shrink-0 items-center gap-2">
+                <Link
+                  href="/privacy"
+                  className="whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-semibold text-ran-text-on-light ring-1 ring-[rgba(11,21,51,0.14)] transition-colors hover:bg-[#f4f6fb]"
+                >
+                  מדיניות הפרטיות
+                </Link>
+                <button
+                  type="button"
+                  onClick={dismiss}
+                  className="whitespace-nowrap rounded-full bg-ran-brand px-5 py-2 text-[13px] font-semibold text-white transition-transform active:scale-[0.97]"
+                >
+                  הבנתי
+                </button>
               </div>
             </div>
           </SectionContainer>

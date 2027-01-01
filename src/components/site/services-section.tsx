@@ -81,7 +81,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
   return (
     <article
       className={cn(
-        "flex min-h-[220px] w-full flex-col justify-between gap-8 p-6 md:min-h-[300px] md:p-9",
+        "flex min-h-[200px] w-full flex-col justify-between gap-6 p-6 md:min-h-[240px] md:p-9",
         dark ? "n-card-dark" : "n-card",
       )}
     >
